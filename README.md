@@ -63,8 +63,6 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 │   └── 99_ARSIP_USAHA/                          # prior attempts (v5a red / v5b partial / notes)
 ├── kaggle_v5b2_gate.ipynb                       # n100 gate notebook (repro)
 ├── kaggle_v5b2_n500_gate.ipynb                  # n500 confirm notebook
-├── HANDOFF_HARD10HOP_V5A_2026-12-15.md
-├── HANDOFF_HARD10HOP_V5B_2026-12-19.md
 └── RENCANA_HARD10HOP_FORCED_LATENT.md
 ```
 
