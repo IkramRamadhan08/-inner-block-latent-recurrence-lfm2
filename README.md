@@ -1,49 +1,138 @@
 ﻿# Inner-Block Latent Recurrence on LFM2-350M (Hard 10-Hop ProsQA)
 
-Small mechanistic case study: inner-block latent recurrence on **LFM2-350M** improves hard 10-hop ProsQA causally (n100 + n500), with ablations showing the loop is used; a linear node-level probe remains at chance.
+Small mechanistic case study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
+We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
 
-> Status: technical report / small mechanistic case study (not peer-reviewed, not SOTA). 1 task, 1 model, 1 setup.
+- **Paper (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf)
+- **Paper source (HTML):** [`paper/lfm2_looped_latent_hard10_v5b2.html`](paper/lfm2_looped_latent_hard10_v5b2.html)
+- **Kaggle n100 gate notebook:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2
+- **Kaggle n500 confirm notebook:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500
 
-## Main result (causal ablation)
+> **Status:** technical report / small mechanistic case study (**not peer-reviewed, not SOTA**).  
+> Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
 
-| Condition | n100 acc (200 rows) | n500 acc (1000 rows) |
-|---|---:|---:|
-| `full` (loop k=10, layers 8-15) | **0.615** | **0.601** |
-| `noloop` (single pass) | 0.415 | 0.380 |
-| `zero` (loop state zeroed) | 0.000 | 0.000 |
-| direct baseline (no loop) | 0.525 | 0.525 |
+## TL;DR (what this shows)
 
-- Early-decode answer NLL by loop depth: `k=0: 9.575 -> k=2: 0.192 -> k=4: 0.091 -> k=6: 0.077 -> k=8: 0.075 -> k=10: 0.077` (used progressively).
-- Critical fix: **unfreeze the looped block (layers 8-15)**. Frozen loop (v5a) gave `full == direct == 0.525` (inert).
-- Negative diagnostic: linear per-step node probe stays near chance (~0.017, chance 0.01), node CE 4.17 -> 4.09 (chance ln(100)=4.605). This is a causal/behavioral gain, **not** evidence of linearly readable per-step node representations.
+- A loop over layers **8-15** (`k=10`) in hidden-state space gives a **causal/behavioral gain** on hard 10-hop ProsQA.
+- The critical condition: the looped block must be **unfrozen/trained**. A frozen loop (v5a) was inert (`full == direct == 0.525`).
+- The gain is **not** evidence of linearly readable per-step node representations (linear node probe stays ~chance).
 
-## What's in this repo
+## Main Results (causal ablation)
 
-- `paper/` — publication-style PDF + HTML source (`lfm2_looped_latent_hard10_v5b2.*`)
-- `v5b2_results/` — raw JSON outputs (n100/n500 summaries + per-mode + node-acc sweep + early-decode)
-- `lfm2_research_by_me/` — packaged share folder (success / in-progress note / archive)
-- `kaggle_v5b2_gate.ipynb` — n100 gate notebook (repro)
-- `kaggle_v5b2_n500_gate.ipynb` — n500 confirm notebook
-- `HANDOFF_*.md`, `RENCANA_*.md` — experiment handoffs/plan
+Balanced evaluation: each example scored in original + swapped answer order (`n` examples = `2n` rows), greedy decode (`max_new=32`).
 
-## Reproduce (Kaggle, T4)
+| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows) |
+|---|---:|---:|---:|
+| `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.601** |
+| `noloop` (single pass, no repeated loop) | 0.415 | 0.44 / 0.39 | 0.380 |
+| `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 |
+| `direct` baseline (no-loop, prior run) | 0.525 | - | 0.525 (reference) |
 
-1. Open `kaggle_v5b2_gate.ipynb` on Kaggle (GPU T4, Internet ON).
-2. Run All. The notebook downloads the hard 10-hop data and warm-start checkpoint (gdown) and writes JSON outputs.
-3. n500 confirm uses `kaggle_v5b2_n500_gate.ipynb` with the n100 kernel as a kernel source.
+**Deltas (n500 confirm):** `full - direct = +0.076`, `full - noloop = +0.221`.  
+**Gate (n500):** `full > 0.555` PASS, `full-noloop >= 0.05` PASS, `zero collapse` PASS => **GREEN**.
 
-## Honest limitations
+### Mechanistic diagnostics
 
-- 1 task (hard 10-hop ProsQA synthetic), 1 model (LFM2-350M), 1 setup/seed.
-- No GSM8K / general reasoning benchmark, no multi-seed variance.
-- No ablation isolating the auxiliary node-readout CE contribution.
-- Node probe is linear at one readout position (negative result).
-- No latency/cost benchmark.
+- **Early-decode answer NLL by loop depth** (n100): `k=0: 9.575 -> k=2: 0.192 -> k=4: 0.091 -> k=6: 0.077 -> k=8: 0.075 -> k=10: 0.077` (sharp drop, then plateau) => loop is used progressively.
+- **Node linear probe (negative):** ~`0.013 / 0.016 / 0.016 / 0.017` at steps 100/200/300/400 (chance ~0.01, 100 symbols). Node CE `4.17 -> 4.09` (chance `ln(100)=4.605`). Reported honestly as a failed diagnostic.
 
-## Citation (draft)
+## What is / is not claimed
+
+**Claimed (supported):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this narrow setting when the looped block is trained/unfrozen.
+
+**Not claimed:** general reasoning improvement, GSM8K/math gains, multi-seed robustness, SOTA, or linearly readable per-step node representations.
+
+## Repository Structure
 
 ```text
-Ramadhan, I. (2026). Inner-Block Latent Recurrence on a Small Hybrid LLM:
-A Causal Mechanistic Case Study on Hard 10-Hop ProsQA (LFM2-350M).
-Technical report.
+.
+├── README.md
+├── paper/
+│   ├── lfm2_looped_latent_hard10_v5b2.pdf      # paper (read this first)
+│   └── lfm2_looped_latent_hard10_v5b2.html     # editable source
+├── v5b2_results/                                # raw JSON outputs (source of truth)
+│   ├── hard10_loop_v5b2_4k_n100_summary.json
+│   ├── hard10_loop_v5b2_4k_n100_{full,noloop,zero}.json
+│   ├── hard10_loop_v5b2_4k_n500_summary.json
+│   ├── hard10_loop_v5b2_4k_n500_{full,noloop,zero}.json
+│   ├── hard10_loop_v5b2_4k_ckpt_sweep_nodeacc.json
+│   └── hard10_loop_v5b2_4k_early_decode_loss.json
+├── lfm2_research_by_me/                         # packaged share folder
+│   ├── 01_SUCCESS_v5b2_hard10_n100/
+│   ├── 02_IN_PROGRESS_n500/STATUS.md            # n500 confirm status (GREEN)
+│   └── 99_ARSIP_USAHA/                          # prior attempts (v5a red / v5b partial / notes)
+├── kaggle_v5b2_gate.ipynb                       # n100 gate notebook (repro)
+├── kaggle_v5b2_n500_gate.ipynb                  # n500 confirm notebook
+├── HANDOFF_HARD10HOP_V5A_2026-12-15.md
+├── HANDOFF_HARD10HOP_V5B_2026-12-19.md
+└── RENCANA_HARD10HOP_FORCED_LATENT.md
 ```
+
+## Reproduce
+
+### Option A — Verify numbers without rerunning (fastest)
+
+Compare the tables above with the raw JSONs in [`v5b2_results/`](v5b2_results/):
+
+```bash
+python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n500_summary.json')); print(d)"
+python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n100_summary.json')); print(d)"
+```
+
+### Option B — Rerun on Kaggle (T4, Internet ON)
+
+**n100 gate (training + eval):**
+1. Open https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2
+2. Settings: **GPU T4**, **Internet ON**.
+3. Run All.
+4. The notebook auto-downloads hard 10-hop data (`hard_prosqa_10hop`) and warm-start checkpoint via `gdown` (no Kaggle Dataset required) and writes JSON outputs under `/kaggle/working/v5b2/results/...`.
+
+**n500 confirm (eval-only):**
+1. Open https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500
+2. Settings: **GPU T4**, **Internet ON**.
+3. Run All.
+4. This notebook mounts the n100 kernel as a **kernel source** to load the selected checkpoint (`step0400.pt`) and evaluates `full/noloop/zero` on n500.
+
+### Notes for replication
+
+- **Single run / seed:** results are from the recorded run(s) (n100 gate + n500 confirm). No multi-seed variance sweep was performed. Treat as a case study, not a robustness claim.
+- **Direct baseline (0.525):** no-loop/direct reference from the prior v5a run on the same hard 10-hop setup (see `HANDOFF_HARD10HOP_V5A_2026-12-15.md` / `lfm2_research_by_me/99_ARSIP_USAHA/v5a_red/`).
+- **Environment:** Kaggle default Python image (T4). Dependencies used by notebook: `torch`, `transformers`, `gdown` (installed in-notebook). Exact package versions are not pinned in this repo.
+- **Data/checkpoint download:** handled inside the notebook via `gdown` (requires Internet ON).
+- **Compute note:** n500 full eval is slow (~hours on T4) because it scores 1000 variants across ablations.
+
+## Evaluation Protocol (gate)
+
+Behavioral/causal gate (pre-registered style): `full > 0.555` (> direct + 3pp), `full - noloop >= 0.05`, `zero < 0.05`.  
+Mechanistic diagnostic (reported, not used as behavioral gate): `node_acc >= 0.10`.  
+Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. No GSM8K.
+
+## Limitations
+
+- 1 task (synthetic hard 10-hop ProsQA), 1 model (LFM2-350M), 1 setup/seed.
+- No GSM8K / general reasoning benchmark, no multi-seed variance.
+- No ablation isolating the auxiliary node-readout CE contribution.
+- Node probe is linear at one readout position (negative result; does not rule out nonlinear/distributed state).
+- No latency/cost benchmark (loop adds `k` block passes).
+- Not peer-reviewed.
+
+## Citation
+
+```bibtex
+@misc{ramadhan2026latentloop,
+  author = {Ramadhan, Ikram},
+  title = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Causal Mechanistic Case Study on Hard 10-Hop ProsQA (LFM2-350M)},
+  year = {2026},
+  howpublished = {GitHub repository / technical report},
+  url = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
+}
+```
+
+## Acknowledgments
+
+- Base model: [LiquidAI/LFM2-350M](https://huggingface.co/LiquidAI/LFM2-350M)
+- ProsQA / latent reasoning inspiration: Coconut (Hao et al., 2024) and related latent-reasoning / looped-transformer work (see paper references).
+
+## License
+
+No license file is currently included. Please contact the author before reuse/redistribution.
