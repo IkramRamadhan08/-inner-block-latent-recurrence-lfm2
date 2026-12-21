@@ -1,0 +1,132 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Riset Latent Reasoning - Batch 2 (Inspirasi Next Step)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color:#111; }
+  h1 { font-size: 18pt; margin: 0 0 6px 0; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px 0; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+  h3 { font-size: 11pt; margin: 10px 0 4px 0; }
+  p, li { margin: 3px 0; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  .meta { color:#444; font-size: 9.5pt; margin-bottom: 10px; }
+  .paper { margin: 8px 0 10px 0; }
+  .title { font-weight: bold; }
+  .why { margin-top: 2px; color:#1a3a5c; }
+  .tag { display:inline-block; font-size:9pt; background:#eef3f8; border:1px solid #d6e2ef; padding:0 5px; border-radius:3px; margin-left:4px; }
+  .box { background:#fafafa; border:1px solid #ddd; padding:8px 10px; border-radius:4px; margin-top:8px; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  table { border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; width:100%; }
+  th, td { border:1px solid #ccc; padding:3px 5px; vertical-align:top; }
+  th { background:#f3f3f3; }
+</style>
+</head>
+<body>
+<h1>Riset Latent Reasoning — Batch 2 (Data & Inspirasi Next Step)</h1>
+<div class="meta">Disusun: 17 Des 2026. Fokus: bukti shortcut/necessity pada ProsQA, desain looped-latent yang menutup gap, kontrol pause/filler, dan implikasi ke v5a (LFM2-350M, hard 10-hop ProsQA). Sumber: arXiv/ACL/NeurIPS (hasil web search/fetch).</div>
+
+<h2>1) Bukti baru: shortcut pada ProsQA itu nyata (dan bisa diukur)</h2>
+
+<div class="paper">
+  <div class="title">How Do Latent Reasoning Methods Perform Under Weak and Strong Supervision? <span class="tag">arXiv:2602.22441, Feb 2026</span></div>
+  <div>Membandingkan Coconut/CODI (weak supervision) vs SIM-CoT/CoLaR (strong supervision) di GPT-2 & LLaMA-3.2-1B pada GSM8K dan ProsQA.</div>
+  <ul>
+    <li><b>ProsQA:</b> sebagian besar metode (kecuali CoLaR) akurasinya hampir tidak berubah saat jumlah latent step diubah, bahkan saat latent length = 0. Ini indikasi shortcut (tidak benar-benar pakai latent reasoning).</li>
+    <li><b>GSM8K:</b> akurasi umumnya naik saat latent step bertambah; tapi CODI (LLaMA) masih ~30% saat latent depth 0 &rarr; sebagian performa berasal dari direct answer generation.</li>
+    <li><b>Tradeoff:</b> supervisi kuat mengurangi shortcut tapi membatasi eksplorasi latent; supervisi lemah memberi keragaman tapi shortcut lebih besar.</li>
+  </ul>
+  <div class="why"><b>Implikasi ke kita:</b> gate "latent=0 / noloop" kita tepat sasaran. Untuk hard ProsQA, shortcut risk tinggi; mekanisme v5a (loop recurrence) perlu dibuktikan causal, bukan cuma akurasi. Pertimbangkan tambahkan kontrol "k=0 / no-loop" sebagai baseline wajib (sudah ada) dan uji sweep k.</div>
+</div>
+
+<div class="paper">
+  <div class="title">Are Latent Reasoning Models Easily Interpretable? <span class="tag">arXiv:2604.04902, 2026</span></div>
+  <div>Early-stopping + multi-reasoning model (kontrol data/training sama) pada GSM8K-Aug, PrOntoQA, ProsQA (GPT-2 small, Llama-3.2-1B).</div>
+  <ul>
+    <li><b>Early stopping:</b> pada PrOntoQA/ProsQA, LRM jarang butuh latent token untuk prediksi stabil; pada GSM8K butuh sebagian. ERM butuh 47-98% reasoning token.</li>
+    <li><b>Multi-reasoning control:</b> ketika training data dikontrol sama, keunggulan latent vs no-CoT di logical dataset hampir hilang (Coconut ~sama dengan no-CoT; CODI selisih kecil).</li>
+    <li>Rekomendasi penulis: verifikasi dulu latent token <i>necessary</i> sebelum menginterpretasi "bagaimana" latent dipakai.</li>
+  </ul>
+  <div class="why"><b>Implikasi ke kita:</b> ini mendukung desain gate kita. Tambahkan tes early-stop/early-decode: paksa jawab sebelum loop selesai / dengan k kecil. Kalau akurasi sudah tinggi di k=0, itu sinyal shortcut/inert (bukan kemenangan latent).</div>
+</div>
+
+<div class="paper">
+  <div class="title">Are Latent Reasoning Tokens Unnecessary for Model Performance? <span class="tag">Long et al., BlackboxNLP 2026 (ACL Anthology)</span></div>
+  <div>Reproduksi Dilgren & Wiegreffe (2026) pada GSM8K/ProsQA/PrOntoQA (COCONUT/CODI/ERM, GPT-2 small).</div>
+  <ul>
+    <li>Fixed token budget membuat latent token redundan (terutama saat soal mudah / budget lebih besar dari kebutuhan).</li>
+    <li>ERM cenderung copy hasil step terakhir saat menjawab, sehingga metrik "necessity" bisa bias.</li>
+    <li>ProsQA jadi kasus degenerate di analisis mereka (akurasi flat antar bucket; LRM stable match dekat 0).</li>
+  </ul>
+  <div class="why"><b>Implikasi ke kita:</b> jangan pakai satu metrik saja. Gunakan kombinasi: full vs zero vs noloop vs shuffle/donor + cek early-readability. Hindari klaim dari "model pakai semua k token".</div>
+</div>
+
+<h2>2) Desain looped-latent yang lebih "menutup gap" (inspirasi arsitektur/objective)</h2>
+
+<div class="paper">
+  <div class="title">Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers (LOTUS) <span class="tag">arXiv:2606.31779, 2026</span></div>
+  <div>Looped padded Transformer: proses K latent block paralel selama R iterasi, dengan cross-entropy loss pada tiap posisi latent ke gold CoT-step token (supervisi paralel ala explicit CoT).</div>
+  <ul>
+    <li>Menutup gap ke explicit CoT sampai skala 3B; latency thought-phase turun 2.5x-6.9x.</li>
+    <li>Latent post-loop bisa diproyeksikan lewat LM head dan merekonstruksi step reasoning gold (lebih interpretable / CoT-aligned).</li>
+    <li>Ablasi: looped backbone dan parallel supervision pada gold CoT token sama-sama penting.</li>
+  </ul>
+  <div class="why"><b>Inspirasi kuat buat kita:</b> v5a kita looped tapi loss utamanya CE jawaban akhir (+ metrik contrastive). LOTUS menyarankan supervisi per-step/posisi-latent (align ke step) bisa jadi "one targeted fix" kalau v5a gagal gate: bukan tambah token baru, tapi tambah sinyal step pada latent/loop.</div>
+</div>
+
+<div class="paper">
+  <div class="title">Causal Latent Workspaces for Looped Transformers <span class="tag">arXiv:2610.22796, 2026</span></div>
+  <div>Menambah "workspace" slot kausal antar posisi untuk looped transformer (write/read summary prefix-specific tiap round), melengkapi self-attention.</div>
+  <div class="why"><b>Inspirasi:</b> alternatif ke "append latent token" adalah state/workspace internal per-loop. Relevan secara konsep dengan v5a (inner recurrence), tapi lebih eksplisit soal memori/komunikasi antar posisi.</div>
+</div>
+
+<div class="paper">
+  <div class="title">Think Silently, Think Fast: Dynamic Latent Compression of LLM Reasoning Chains (CoLaR) <span class="tag">arXiv:2505.16552, 2025/2026v6</span></div>
+  <div>Kompresi reasoning ke latent space (next compressed embedding prediction + RL). Bisa atur compression factor saat inference.</div>
+  <div class="why"><b>Inspirasi:</b> bukti bahwa latent reasoning bisa efisien; tapi perlu hati-hati karena paper weak/strong supervision menunjukkan CoLaR lebih sensitif ke latent-step di ProsQA dibanding metode lain (sinyal bagus: bukan shortcut murni).</div>
+</div>
+
+<h2>3) Pause/filler token: bukan "kosong", tapi juga bukan otomatis reasoning</h2>
+
+<div class="paper">
+  <div class="title">Pause Tokens Strictly Increase the Expressivity of Constant-Depth Transformers <span class="tag">NeurIPS 2025</span></div>
+  <div>Hasil teori: pause token bisa meningkatkan ekspresivitas transformer constant-depth (batasan compute/komunikasi global). Empiris: parity lebih mudah dipelajari dengan pause token.</div>
+  <div class="why"><b>Implikasi:</b> pause/extra compute bisa benar-benar berguna secara teori; tapi tetap harus dibedakan dari "content-causal latent reasoning" lewat intervensi.</div>
+</div>
+
+<div class="paper">
+  <div class="title">Reading Between the Dots: Decoding Hidden Computation across Filler Tokens <span class="tag">arXiv:2607.03502, 2026</span></div>
+  <div>Model frontier (DeepSeek V3, Kimi K2) bisa pakai filler token (". . .", counting) untuk hitung/komposisi; nilai intermediate bisa didecode dari hidden states (80-95%) dan KV-cache transplant kausal memindahkan jawaban.</div>
+  <div class="why"><b>Inspirasi:</b> "hidden compute" bisa nyata dan decodable. Untuk kita: coba decode/probe state setelah loop (apakah hop/intermediate entity muncul) &mdash; tapi ingat warning paper EMNLP: decodable != causal-use.</div>
+</div>
+
+<div class="paper">
+  <div class="title">Catch Your Breath: Adaptive Computation for Self-Paced Sequence Production <span class="tag">arXiv:2510.13879</span></div>
+  <div>Model belajar memutuskan kapan butuh compute tambahan (emit token "don't know"/pause adaptif) dengan objective supervised khusus.</div>
+  <div class="why"><b>Inspirasi:</b> alternatif k fixed: biarkan model memilih berapa loop/berapa pause per contoh (budget adaptif).</div>
+</div>
+
+<h2>4) Ide praktis yang bisa langsung dicoba (selaras gate kita)</h2>
+<div class="box">
+  <ol>
+    <li><b>Tambahkan tes necessity ala early-stop:</b> evaluasi v5a pada k=0,2,4,6,8,10 (tanpa retrain) untuk lihat kurva akurasi vs loop count. Kalau datar, latent loop tidak dipakai.</li>
+    <li><b>Tambahkan tes content-sensitivity:</b> donor/mean/noise replacement pada latent state/trajectory (bukan cuma zero/noloop). Target: full turun saat donor/noise tapi bukan karena sekadar "tanpa slot".</li>
+    <li><b>Early-readability probe:</b> decode jawaban dari state sebelum loop selesai. Kalau sudah benar sejak awal, itu inert/shortcut (sesuai taxonomy & illusion-of-superposition).</li>
+    <li><b>Kalau v5a gagal gate:</b> coba "targeted fix" supervisi per-step (inspirasi LOTUS/SIM-CoT): align representasi loop-step ke step CoT/target intermediate, bukan hanya CE jawaban akhir.</li>
+    <li><b>Kontrol penting:</b> PaT/pause-token (slot compute, tanpa recurrence loop) untuk memastikan gain bukan hanya "lebih banyak compute".</li>
+    <li><b>Faithfulness-over-training:</b> simpan/evaluasi beberapa checkpoint (bukan hanya latest) dengan metrik kausal; loss turun bisa bareng faithfulness turun.</li>
+  </ol>
+</div>
+
+<h2>5) Ringkasan cepat (apa yang paling relevan)</h2>
+<table>
+  <tr><th>Temuan dari literatur</th><th>Relevansi ke proyek kita</th><th>Aksi konkret</th></tr>
+  <tr><td>ProsQA sering bisa di-shortcut; latent length=0 kadang tidak ngaruh (weak/strong supervision paper; early-stopping paper).</td><td>Sangat tinggi (ini masalah utama v1-v4/v3fix).</td><td>Jalankan gate zero/noloop + sweep k + donor replacement.</td></tr>
+  <tr><td>Looped transformer + supervisi per-step bisa menutup gap ke explicit CoT (LOTUS).</td><td>Tinggi untuk desain v5b.</td><td>Tambahkan target/supervisi per loop-step (atau InfoNCE step-wise) jika v5a gagal.</td></tr>
+  <tr><td>Decodable pattern bukan bukti causal use (EMNLP causal-geometric, illusion-of-superposition).</td><td>Tinggi untuk cara klaim paper.</td><td>Jangan klaim dari probe saja; pakai intervensi kausal.</td></tr>
+  <tr><td>Faithfulness bisa decay saat training (Final Checkpoints Are Not Enough).</td><td>Menengah-tinggi.</td><td>Eval checkpoint by causal gate, bukan loss saja.</td></tr>
+</table>
+
+</body>
+</html>

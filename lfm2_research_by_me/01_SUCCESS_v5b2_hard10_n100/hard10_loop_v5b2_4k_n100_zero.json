@@ -1,0 +1,1615 @@
+{
+ "acc": 0.0,
+ "acc_orig": 0.0,
+ "acc_swap": 0.0,
+ "n": 200,
+ "n_examples": 100,
+ "avg_tokens": 0.0,
+ "truncated": 0,
+ "mode": "looped_v5b2",
+ "k": 10,
+ "ablate": "zero",
+ "sec": 392.2,
+ "details": [
+  {
+   "i": 0,
+   "which": "orig",
+   "target": "Yara is a klorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 1,
+   "which": "swap",
+   "target": "Yara is a klorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 2,
+   "which": "orig",
+   "target": "Cleo is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 3,
+   "which": "swap",
+   "target": "Cleo is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 4,
+   "which": "orig",
+   "target": "Ivy is a crimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 5,
+   "which": "swap",
+   "target": "Ivy is a crimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 6,
+   "which": "orig",
+   "target": "Tara is a torppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 7,
+   "which": "swap",
+   "target": "Tara is a torppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 8,
+   "which": "orig",
+   "target": "Pia is a zhorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 9,
+   "which": "swap",
+   "target": "Pia is a zhorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 10,
+   "which": "orig",
+   "target": "Jack is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 11,
+   "which": "swap",
+   "target": "Jack is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 12,
+   "which": "orig",
+   "target": "Rosa is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 13,
+   "which": "swap",
+   "target": "Rosa is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 14,
+   "which": "orig",
+   "target": "Gia is a sterpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 15,
+   "which": "swap",
+   "target": "Gia is a sterpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 16,
+   "which": "orig",
+   "target": "Uma is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 17,
+   "which": "swap",
+   "target": "Uma is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 18,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 19,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 20,
+   "which": "orig",
+   "target": "Zane is a tumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 21,
+   "which": "swap",
+   "target": "Zane is a tumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 22,
+   "which": "orig",
+   "target": "Sam is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 23,
+   "which": "swap",
+   "target": "Sam is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 24,
+   "which": "orig",
+   "target": "Ben is a grimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 25,
+   "which": "swap",
+   "target": "Ben is a grimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 26,
+   "which": "orig",
+   "target": "Pia is a flimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 27,
+   "which": "swap",
+   "target": "Pia is a flimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 28,
+   "which": "orig",
+   "target": "Eli is a bompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 29,
+   "which": "swap",
+   "target": "Eli is a bompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 30,
+   "which": "orig",
+   "target": "Wade is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 31,
+   "which": "swap",
+   "target": "Wade is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 32,
+   "which": "orig",
+   "target": "Dan is a blorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 33,
+   "which": "swap",
+   "target": "Dan is a blorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 34,
+   "which": "orig",
+   "target": "Luca is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 35,
+   "which": "swap",
+   "target": "Luca is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 36,
+   "which": "orig",
+   "target": "Luca is a impus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 37,
+   "which": "swap",
+   "target": "Luca is a impus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 38,
+   "which": "orig",
+   "target": "Gia is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 39,
+   "which": "swap",
+   "target": "Gia is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 40,
+   "which": "orig",
+   "target": "Luca is a felpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 41,
+   "which": "swap",
+   "target": "Luca is a felpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 42,
+   "which": "orig",
+   "target": "Wade is a moppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 43,
+   "which": "swap",
+   "target": "Wade is a moppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 44,
+   "which": "orig",
+   "target": "Maya is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 45,
+   "which": "swap",
+   "target": "Maya is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 46,
+   "which": "orig",
+   "target": "Umar is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 47,
+   "which": "swap",
+   "target": "Umar is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 48,
+   "which": "orig",
+   "target": "Noah is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 49,
+   "which": "swap",
+   "target": "Noah is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 50,
+   "which": "orig",
+   "target": "Jack is a hilpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 51,
+   "which": "swap",
+   "target": "Jack is a hilpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 52,
+   "which": "orig",
+   "target": "Seth is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 53,
+   "which": "swap",
+   "target": "Seth is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 54,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 55,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 56,
+   "which": "orig",
+   "target": "Zane is a vropus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 57,
+   "which": "swap",
+   "target": "Zane is a vropus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 58,
+   "which": "orig",
+   "target": "Quinn is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 59,
+   "which": "swap",
+   "target": "Quinn is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 60,
+   "which": "orig",
+   "target": "Ada is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 61,
+   "which": "swap",
+   "target": "Ada is a sorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 62,
+   "which": "orig",
+   "target": "Yara is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 63,
+   "which": "swap",
+   "target": "Yara is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 64,
+   "which": "orig",
+   "target": "Max is a porppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 65,
+   "which": "swap",
+   "target": "Max is a porppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 66,
+   "which": "orig",
+   "target": "Vera is a gerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 67,
+   "which": "swap",
+   "target": "Vera is a gerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 68,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 69,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 70,
+   "which": "orig",
+   "target": "Rosa is a yelpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 71,
+   "which": "swap",
+   "target": "Rosa is a yelpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 72,
+   "which": "orig",
+   "target": "Yara is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 73,
+   "which": "swap",
+   "target": "Yara is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 74,
+   "which": "orig",
+   "target": "Yara is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 75,
+   "which": "swap",
+   "target": "Yara is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 76,
+   "which": "orig",
+   "target": "Noah is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 77,
+   "which": "swap",
+   "target": "Noah is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 78,
+   "which": "orig",
+   "target": "Rex is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 79,
+   "which": "swap",
+   "target": "Rex is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 80,
+   "which": "orig",
+   "target": "Xena is a worppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 81,
+   "which": "swap",
+   "target": "Xena is a worppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 82,
+   "which": "orig",
+   "target": "Rex is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 83,
+   "which": "swap",
+   "target": "Rex is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 84,
+   "which": "orig",
+   "target": "Olga is a snerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 85,
+   "which": "swap",
+   "target": "Olga is a snerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 86,
+   "which": "orig",
+   "target": "Tara is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 87,
+   "which": "swap",
+   "target": "Tara is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 88,
+   "which": "orig",
+   "target": "Luca is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 89,
+   "which": "swap",
+   "target": "Luca is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 90,
+   "which": "orig",
+   "target": "Uma is a humppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 91,
+   "which": "swap",
+   "target": "Uma is a humppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 92,
+   "which": "orig",
+   "target": "Tom is a impus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 93,
+   "which": "swap",
+   "target": "Tom is a impus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 94,
+   "which": "orig",
+   "target": "Gia is a dreppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 95,
+   "which": "swap",
+   "target": "Gia is a dreppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 96,
+   "which": "orig",
+   "target": "Zoe is a crimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 97,
+   "which": "swap",
+   "target": "Zoe is a crimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 98,
+   "which": "orig",
+   "target": "Ned is a flimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 99,
+   "which": "swap",
+   "target": "Ned is a flimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 100,
+   "which": "orig",
+   "target": "Quinn is a jorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 101,
+   "which": "swap",
+   "target": "Quinn is a jorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 102,
+   "which": "orig",
+   "target": "Quinn is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 103,
+   "which": "swap",
+   "target": "Quinn is a vumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 104,
+   "which": "orig",
+   "target": "Liam is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 105,
+   "which": "swap",
+   "target": "Liam is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 106,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 107,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 108,
+   "which": "orig",
+   "target": "Eli is a yelpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 109,
+   "which": "swap",
+   "target": "Eli is a yelpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 110,
+   "which": "orig",
+   "target": "Vera is a rempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 111,
+   "which": "swap",
+   "target": "Vera is a rempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 112,
+   "which": "orig",
+   "target": "Finn is a quamppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 113,
+   "which": "swap",
+   "target": "Finn is a quamppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 114,
+   "which": "orig",
+   "target": "Wade is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 115,
+   "which": "swap",
+   "target": "Wade is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 116,
+   "which": "orig",
+   "target": "Seth is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 117,
+   "which": "swap",
+   "target": "Seth is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 118,
+   "which": "orig",
+   "target": "Jack is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 119,
+   "which": "swap",
+   "target": "Jack is a lempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 120,
+   "which": "orig",
+   "target": "Ivy is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 121,
+   "which": "swap",
+   "target": "Ivy is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 122,
+   "which": "orig",
+   "target": "Ivy is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 123,
+   "which": "swap",
+   "target": "Ivy is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 124,
+   "which": "orig",
+   "target": "Jude is a hilpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 125,
+   "which": "swap",
+   "target": "Jude is a hilpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 126,
+   "which": "orig",
+   "target": "Ben is a gwompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 127,
+   "which": "swap",
+   "target": "Ben is a gwompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 128,
+   "which": "orig",
+   "target": "Vera is a dreppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 129,
+   "which": "swap",
+   "target": "Vera is a dreppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 130,
+   "which": "orig",
+   "target": "Xena is a norppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 131,
+   "which": "swap",
+   "target": "Xena is a norppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 132,
+   "which": "orig",
+   "target": "Ada is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 133,
+   "which": "swap",
+   "target": "Ada is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 134,
+   "which": "orig",
+   "target": "Noah is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 135,
+   "which": "swap",
+   "target": "Noah is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 136,
+   "which": "orig",
+   "target": "Gia is a rorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 137,
+   "which": "swap",
+   "target": "Gia is a rorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 138,
+   "which": "orig",
+   "target": "Max is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 139,
+   "which": "swap",
+   "target": "Max is a shumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 140,
+   "which": "orig",
+   "target": "Xena is a vropus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 141,
+   "which": "swap",
+   "target": "Xena is a vropus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 142,
+   "which": "orig",
+   "target": "Sally is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 143,
+   "which": "swap",
+   "target": "Sally is a jompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 144,
+   "which": "orig",
+   "target": "Noah is a rempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 145,
+   "which": "swap",
+   "target": "Noah is a rempus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 146,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 147,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 148,
+   "which": "orig",
+   "target": "Cleo is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 149,
+   "which": "swap",
+   "target": "Cleo is a urppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 150,
+   "which": "orig",
+   "target": "Wade is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 151,
+   "which": "swap",
+   "target": "Wade is a numpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 152,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 153,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 154,
+   "which": "orig",
+   "target": "Eve is a bompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 155,
+   "which": "swap",
+   "target": "Eve is a bompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 156,
+   "which": "orig",
+   "target": "Nora is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 157,
+   "which": "swap",
+   "target": "Nora is a morppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 158,
+   "which": "orig",
+   "target": "Quinn is a gwompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 159,
+   "which": "swap",
+   "target": "Quinn is a gwompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 160,
+   "which": "orig",
+   "target": "Pia is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 161,
+   "which": "swap",
+   "target": "Pia is a storpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 162,
+   "which": "orig",
+   "target": "Rex is a yumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 163,
+   "which": "swap",
+   "target": "Rex is a yumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 164,
+   "which": "orig",
+   "target": "Sally is a lorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 165,
+   "which": "swap",
+   "target": "Sally is a lorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 166,
+   "which": "orig",
+   "target": "Jude is a yumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 167,
+   "which": "swap",
+   "target": "Jude is a yumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 168,
+   "which": "orig",
+   "target": "Seth is a humppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 169,
+   "which": "swap",
+   "target": "Seth is a humppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 170,
+   "which": "orig",
+   "target": "Sally is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 171,
+   "which": "swap",
+   "target": "Sally is a grompus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 172,
+   "which": "orig",
+   "target": "Max is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 173,
+   "which": "swap",
+   "target": "Max is a vorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 174,
+   "which": "orig",
+   "target": "Vera is a brimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 175,
+   "which": "swap",
+   "target": "Vera is a brimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 176,
+   "which": "orig",
+   "target": "Pia is a chorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 177,
+   "which": "swap",
+   "target": "Pia is a chorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 178,
+   "which": "orig",
+   "target": "Zoe is a grimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 179,
+   "which": "swap",
+   "target": "Zoe is a grimpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 180,
+   "which": "orig",
+   "target": "Kira is a porppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 181,
+   "which": "swap",
+   "target": "Kira is a porppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 182,
+   "which": "orig",
+   "target": "Ava is a tumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 183,
+   "which": "swap",
+   "target": "Ava is a tumpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 184,
+   "which": "orig",
+   "target": "Jack is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 185,
+   "which": "swap",
+   "target": "Jack is a kerpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 186,
+   "which": "orig",
+   "target": "Vera is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 187,
+   "which": "swap",
+   "target": "Vera is a terpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 188,
+   "which": "orig",
+   "target": "Umar is a chorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 189,
+   "which": "swap",
+   "target": "Umar is a chorpus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 190,
+   "which": "orig",
+   "target": "Uma is a quorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 191,
+   "which": "swap",
+   "target": "Uma is a quorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 192,
+   "which": "orig",
+   "target": "Rex is a quamppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 193,
+   "which": "swap",
+   "target": "Rex is a quamppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 194,
+   "which": "orig",
+   "target": "Zane is a zorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 195,
+   "which": "swap",
+   "target": "Zane is a zorppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 196,
+   "which": "orig",
+   "target": "Rosa is a moppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 197,
+   "which": "swap",
+   "target": "Rosa is a moppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 198,
+   "which": "orig",
+   "target": "Nora is a worppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  },
+  {
+   "i": 199,
+   "which": "swap",
+   "target": "Nora is a worppus.",
+   "pred": "",
+   "ok": false,
+   "out": ""
+  }
+ ]
+}

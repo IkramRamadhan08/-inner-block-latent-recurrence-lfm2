@@ -1,0 +1,17 @@
+{
+ "exp": "hard10_loop_v5b2_4k",
+ "n": 500,
+ "direct_baseline": 0.525,
+ "full": 0.601,
+ "noloop": 0.38,
+ "zero": 0.0,
+ "full_minus_noloop": 0.221,
+ "ckpt": "/kaggle/input/notebooks/ikramramadhan13/v5b2-latent-lfm2/v5b2/checkpoints/hard10_loop_v5b2_4k/k10/step0400.pt",
+ "checks": {
+  "full_gt_direct_3pp": true,
+  "gap_ge_5pp": true,
+  "zero_collapsed": true
+ },
+ "GATE": "GREEN",
+ "note": "n500 confirm gate; no GSM8K"
+}

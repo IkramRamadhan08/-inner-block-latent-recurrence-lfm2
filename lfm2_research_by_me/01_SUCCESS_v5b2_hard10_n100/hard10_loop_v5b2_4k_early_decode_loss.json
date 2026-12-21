@@ -1,0 +1,12 @@
+{
+ "loss_by_k": {
+  "0": 9.57473,
+  "2": 0.19243,
+  "4": 0.09066,
+  "6": 0.07712,
+  "8": 0.07546,
+  "10": 0.0767
+ },
+ "n_examples": 100,
+ "interp": "lower=answer already readable; flat over k=loop inert"
+}

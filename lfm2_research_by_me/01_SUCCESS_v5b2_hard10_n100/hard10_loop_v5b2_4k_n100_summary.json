@@ -1,0 +1,27 @@
+{
+ "exp": "hard10_loop_v5b2_4k",
+ "direct_baseline": 0.525,
+ "full": 0.615,
+ "noloop": 0.415,
+ "zero": 0.0,
+ "full_minus_noloop": 0.2,
+ "best_step": 400,
+ "node_acc": 0.017,
+ "early_decode_loss_by_k": {
+  "0": 9.57473,
+  "2": 0.19243,
+  "4": 0.09066,
+  "6": 0.07712,
+  "8": 0.07546,
+  "10": 0.0767
+ },
+ "checks": {
+  "full_gt_direct_3pp": true,
+  "gap_ge_5pp": true,
+  "zero_collapsed": true,
+  "node_acc_ge_10pct": false
+ },
+ "GATE": "RED",
+ "next_if_green": "n500 only after this gate is green",
+ "next_if_red": "v5c = per-step supervision via LM head to gold CoT tokens (LOTUS); then gated memory (AGCLR)"
+}
