@@ -1,0 +1,98 @@
+{
+ "exp": "hard10_loop_v5b2_4k",
+ "n": 100,
+ "ckpt": "/kaggle/input/notebooks/ikramramadhan13/v5b2-latent-lfm2/v5b2/checkpoints/hard10_loop_v5b2_4k/k10/step0400.pt",
+ "direct_baseline_acc": 0.525,
+ "acc_by_k": {
+  "k0": {
+   "k": 0,
+   "acc": 0.0,
+   "acc_orig": 0.0,
+   "acc_swap": 0.0,
+   "n": 200,
+   "avg_tokens": 30.99,
+   "sec": 382.1,
+   "ms_per_sample": 1910.5
+  },
+  "k2": {
+   "k": 2,
+   "acc": 0.5,
+   "acc_orig": 0.52,
+   "acc_swap": 0.48,
+   "n": 200,
+   "avg_tokens": 10.38,
+   "sec": 329.6,
+   "ms_per_sample": 1648.0
+  },
+  "k4": {
+   "k": 4,
+   "acc": 0.585,
+   "acc_orig": 0.62,
+   "acc_swap": 0.55,
+   "n": 200,
+   "avg_tokens": 10.31,
+   "sec": 526.7,
+   "ms_per_sample": 2633.5
+  },
+  "k6": {
+   "k": 6,
+   "acc": 0.65,
+   "acc_orig": 0.66,
+   "acc_swap": 0.64,
+   "n": 200,
+   "avg_tokens": 13.11,
+   "sec": 2019.4,
+   "ms_per_sample": 10097.0
+  },
+  "k8": {
+   "k": 8,
+   "acc": 0.61,
+   "acc_orig": 0.62,
+   "acc_swap": 0.6,
+   "n": 200,
+   "avg_tokens": 13.33,
+   "sec": 2594.8,
+   "ms_per_sample": 12974.0
+  },
+  "k10": {
+   "k": 10,
+   "acc": 0.615,
+   "acc_orig": 0.63,
+   "acc_swap": 0.6,
+   "n": 200,
+   "avg_tokens": 14.44,
+   "sec": 3127.7,
+   "ms_per_sample": 15638.5
+  }
+ },
+ "latency": {
+  "noloop": {
+   "acc": 0.415,
+   "n": 200,
+   "sec": 187.2,
+   "ms_per_sample": 936.0,
+   "avg_tokens": 8.2,
+   "ablate": "noloop",
+   "k": 10
+  },
+  "zero": {
+   "acc": 0.0,
+   "n": 200,
+   "sec": 362.8,
+   "ms_per_sample": 1814.0,
+   "avg_tokens": 0.0,
+   "ablate": "zero",
+   "k": 10
+  },
+  "full_k10": {
+   "acc": 0.615,
+   "n": 200,
+   "sec": 3131.2,
+   "ms_per_sample": 15656.0,
+   "avg_tokens": 14.44,
+   "ablate": "none",
+   "k": 10
+  }
+ },
+ "note": "T2+T3 eval-only. Accuracy by loop depth k (ablate=none) + latency benchmark. Direct baseline not re-run here; see v5a."
+}
