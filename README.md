@@ -14,6 +14,15 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 > **Status:** technical report / small mechanistic case study (**not peer-reviewed, not SOTA**).  
 > Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
 
+## Quick reproduce (Kaggle, easiest)
+
+1. Open **`kaggle_v5b2_gate.ipynb`** in Kaggle.
+2. Settings: **GPU T4** + **Internet ON** → **Run All**.
+3. The notebook auto-downloads the hard 10-hop ProsQA data and warm-start checkpoint (gdown) and produces the n100 causal gate (`full / noloop / zero`).
+4. For the n500 confirm: run **`kaggle_v5b2_n500_gate.ipynb`** (or `kaggle_v5b2_n500_selfix_confirm.ipynb`) with the matching kernel output attached as data source.
+
+Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses to ~0. See `v5b2_results/` for reference JSONs.
+
 ## TL;DR (what this shows)
 
 - A loop over layers **8-15** (`k=10`) in hidden-state space gives a **causal/behavioral gain** on hard 10-hop ProsQA.
