@@ -150,7 +150,8 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Acknowledgments
 
 - Base model: [LiquidAI/LFM2-350M](https://huggingface.co/LiquidAI/LFM2-350M)
-- ProsQA / latent reasoning inspiration: Coconut (Hao et al., 2024) and related latent-reasoning / looped-transformer work (see paper references).
+- ProsQA task/data source: [Coconut / ProsQA](https://github.com/facebookresearch/coconut) (Hao et al., 2024).
+- Related work context: latent reasoning / looped-transformer literature (see paper references).
 
 ## License
 
