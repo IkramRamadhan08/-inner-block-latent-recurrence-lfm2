@@ -9,7 +9,7 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 - **Kaggle n500 confirm notebook:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500
 - **T2+T3 (acc-by-k + latency):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t2t3
 - **T1 no-aux ablation:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t1-noaux
-- **T4 seeds (robustness, running):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed456
+- **T4 seeds (robustness):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed456
 
 > **Status:** technical report / small mechanistic case study (**not peer-reviewed, not SOTA**).  
 > Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
@@ -41,12 +41,13 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 - **Node linear probe (negative):** ~`0.013 / 0.016 / 0.016 / 0.017` at steps 100/200/300/400 (chance ~0.01). Node CE `4.17 -> 4.09` (chance `ln(100)=4.605`).
 - **T1 confound ablation (no node_readout_CE, answer CE only, same config):** `full 0.630 / noloop 0.495 / zero 0.000` (gap +0.135, gate GREEN) — gain is **not** caused by aux loss. (But gap smaller than v5b2 +aux: +0.135 vs +0.200; noloop higher 0.495 vs 0.415.)
 - **Latency (T4, T3):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample` (~16.7x overhead), `zero 1814 ms/sample` (batch=1, max_new=32).
+- **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 marginal vs direct 0.525) => **partial robustness**.
 
 ## What is / is not claimed
 
-**Claimed (supported):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this narrow setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1).
+**Claimed (supported):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this narrow setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100).
 
-**Not claimed:** general reasoning improvement, GSM8K/math gains, full multi-seed robustness (T4 in progress), SOTA, efficiency (large latency overhead), or linearly readable per-step node representations.
+**Not claimed:** stable/large-margin gain across all seeds (variance is real; seed456 marginal), general reasoning improvement, GSM8K/math gains, SOTA, efficiency (large latency overhead), or linearly readable per-step node representations.
 
 ## Repository Structure
 
@@ -71,8 +72,8 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 ├── kaggle_v5b2_n500_gate.ipynb                  # n500 confirm notebook
 ├── kaggle_v5b2_t2t3.ipynb                       # T2+T3 eval (acc-by-k + latency)
 ├── kaggle_v5b2_t1_noaux.ipynb                   # T1 no-aux ablation (training+gate)
-├── kaggle_v5b2_t4_seed123.ipynb                 # T4 seed robustness (running)
-├── kaggle_v5b2_t4_seed456.ipynb                 # T4 seed robustness (running)
+├── kaggle_v5b2_t4_seed123.ipynb                 # T4 seed robustness (done)
+├── kaggle_v5b2_t4_seed456.ipynb                 # T4 seed robustness (done)
 └── RENCANA_HARD10HOP_FORCED_LATENT.md
 ```
 
@@ -118,7 +119,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Limitations
 
 - 1 task (synthetic hard 10-hop ProsQA), 1 model (LFM2-350M).
-- Main n100+n500 confirm is single-setup; multi-seed robustness run (T4, 2 seeds) is in progress.
+- Multi-seed n100 (3 seeds) shows positive mean gap but high variance (+0.122±0.072); seed456 marginal vs direct. No n500 multi-seed confirm.
 - No GSM8K / general reasoning benchmark.
 - Node probe is linear at one readout position (negative result; does not rule out nonlinear/distributed state).
 - Large latency overhead (~16.7x full k=10 vs noloop on T4); no adaptive halting/gating yet.

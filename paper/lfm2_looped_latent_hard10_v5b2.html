@@ -200,16 +200,16 @@
 
 <h2>7. Limitations</h2>
 <ul>
-  <li><b>Single task/model/setup.</b> Only hard 10-hop ProsQA, only LFM2-350M, single recorded setup; no GSM8K/general benchmarks.</li>
-  <li><b>Limited seed robustness.</b> Main result has n100+n500 confirm and T1 ablation, but not a full multi-seed mean±std sweep.</li>
+  <li><b>Single task/model.</b> Only hard 10-hop ProsQA, only LFM2-350M; no GSM8K/general benchmarks.</li>
+  <li><b>Robustness is partial.</b> 3-seed n100 gives positive mean gap (+0.122&plusmn;0.072) but high variance; seed456 is marginal vs direct (0.54). No n500 multi-seed confirm.</li>
   <li><b>Latency overhead.</b> Full k=10 is ~16.7&times; noloop ms/sample on T4 in this measurement.</li>
   <li><b>Probe is limited.</b> Linear probe at one position; negative result does not rule out nonlinear/distributed state.</li>
-  <li><b>No n500 for T1.</b> T1 no-aux ablation passed n100 gate but was not n500-confirmed.</li>
+  <li><b>No n500 for T1/T4.</b> T1 no-aux ablation and T4 extra seeds passed/ran at n100 only.</li>
   <li><b>Not peer-reviewed.</b> Technical report, not SOTA claim.</li>
 </ul>
 
 <h2>8. Conclusion</h2>
-<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss), but comes with large latency overhead and no evidence of linearly readable per-step node states. The next useful steps are multi-seed confirmation and adaptive-depth/gated looping, not stronger claims.</p>
+<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss) and the causal direction replicates across 3 seeds (mean gap +0.122&plusmn;0.072, n100), but magnitude is variable (one seed marginal) and latency overhead is large (~16.7&times;). The next useful steps are stabilization (recipe/seed robustness, n500 multi-seed confirm) and adaptive-depth/gated looping, not broader capability claims.</p>
 
 <h2>References</h2>
 <ol class="refs">
