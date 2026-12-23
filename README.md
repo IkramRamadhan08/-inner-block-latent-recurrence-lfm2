@@ -11,7 +11,7 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 - **T1 no-aux ablation:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t1-noaux
 - **T4 seeds (robustness):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed456
 - **T4b selection-fix (in progress):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
-- **n500 selection-fix confirm (queued/running):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
+- **n500 selection-fix confirm:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
 
 > **Status:** technical report / small mechanistic case study (**not peer-reviewed, not SOTA**).  
 > Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
@@ -53,7 +53,8 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 - **T1 confound ablation (no node_readout_CE, answer CE only, same config):** `full 0.630 / noloop 0.495 / zero 0.000` (gap +0.135, gate GREEN) — gain is **not** caused by aux loss. (But gap smaller than v5b2 +aux: +0.135 vs +0.200; noloop higher 0.495 vs 0.415.)
 - **Latency (T4, T3):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample` (~16.7x overhead), `zero 1814 ms/sample` (batch=1, max_new=32).
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 marginal vs direct 0.525) => **partial robustness**.
-- **Selection-fix follow-up (T4b, 2/3 seeds done, seed42 running):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed123 selfix `full 0.675 / noloop 0.535 / zero 0.0` (gap +0.140, best step200); seed456 selfix `full 0.640 / noloop 0.510 / zero 0.0` (gap +0.130, best step300). This improves the two weak seeds materially (seed456 0.54→0.64). **Pending:** seed42 selfix + n500 selection-fix confirm.
+- **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
+- **n500 selection-fix confirm (seed123 ckpt, best_step=200):** `full 0.578 / noloop 0.522 / zero 0.0` (gap +0.056) — **GREEN** (passes gate) but modest margin; `direct_n500` not measured in this run. Causal direction holds at n500.
 
 ## What is / is not claimed
 
