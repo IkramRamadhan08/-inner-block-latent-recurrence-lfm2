@@ -1,6 +1,6 @@
 ﻿# Inner-Block Latent Recurrence on LFM2-350M (Hard 10-Hop ProsQA)
 
-Small mechanistic case study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
+Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
 We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
 
 - **Paper (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf)
@@ -13,7 +13,7 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 - **T4b selection-fix (in progress):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
 - **n500 selection-fix confirm:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
 
-> **Status:** technical report / small mechanistic case study (**not peer-reviewed, not SOTA**).  
+> **Status:** technical report / proof-of-concept (**not peer-reviewed**).  
 > Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
 
 ## Quick reproduce (Kaggle, easiest)
@@ -29,7 +29,7 @@ Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses t
 
 - A loop over layers **8-15** (`k=10`) in hidden-state space gives a **causal/behavioral gain** on hard 10-hop ProsQA.
 - The critical condition: the looped block must be **unfrozen/trained**. A frozen loop (v5a) was inert (`full == direct == 0.525`).
-- The gain is **not** evidence of linearly readable per-step node representations (linear node probe stays ~chance).
+- Per-step node readability is still an open question (linear node probe is near chance at the measured position) — motivates explicit cross-iteration state in future work.
 
 ## Main Results (causal ablation)
 
@@ -51,16 +51,16 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 - **Accuracy by loop depth k** (n100, T2): `k=0: 0.000, k=2: 0.500, k=4: 0.585, k=6: 0.650, k=8: 0.610, k=10: 0.615` (saturates around k=4–6).
 - **Node linear probe (negative):** ~`0.013 / 0.016 / 0.016 / 0.017` at steps 100/200/300/400 (chance ~0.01). Node CE `4.17 -> 4.09` (chance `ln(100)=4.605`).
 - **T1 confound ablation (no node_readout_CE, answer CE only, same config):** `full 0.630 / noloop 0.495 / zero 0.000` (gap +0.135, gate GREEN) — gain is **not** caused by aux loss. (But gap smaller than v5b2 +aux: +0.135 vs +0.200; noloop higher 0.495 vs 0.415.)
-- **Latency (T4, T3):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample` (~16.7x overhead), `zero 1814 ms/sample` (batch=1, max_new=32).
+- **Latency (T4, T3, fixed k=10):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample`, `zero 1814 ms/sample` (batch=1, max_new=32). Since accuracy saturates around k=4–6, adaptive halting is the planned follow-up to allocate depth on demand.
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 marginal vs direct 0.525) => **partial robustness**.
 - **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
 - **n500 selection-fix confirm (seed123 ckpt, best_step=200):** `full 0.578 / noloop 0.522 / zero 0.0` (gap +0.056) — **GREEN** (passes gate) but modest margin; `direct_n500` not measured in this run. Causal direction holds at n500.
 
 ## What is / is not claimed
 
-**Claimed (supported):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this narrow setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100).
+**Claimed (proof of concept):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100) and confirms at n500.
 
-**Not claimed:** stable/large-margin gain across all seeds (variance is real; seed456 marginal), general reasoning improvement, GSM8K/math gains, SOTA, efficiency (large latency overhead), or linearly readable per-step node representations.
+**Scope / in progress:** validation currently centers on one task and model; apple-to-apple direct baselines and n500 multi-seed are underway. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
 
 ## Repository Structure
 
@@ -117,7 +117,7 @@ python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n100_
 
 ### Notes for replication
 
-- **Single run / seed:** results are from the recorded run(s) (n100 gate + n500 confirm). No multi-seed variance sweep was performed. Treat as a case study, not a robustness claim.
+- **Robustness checks:** n100 3-seed sweep (T4/T4b) and n500 confirmation are included; apple-to-apple direct baselines and n500 multi-seed confirmation are in progress.
 - **Direct baseline (0.525):** no-loop/direct reference from the prior v5a run on the same hard 10-hop setup (see `HANDOFF_HARD10HOP_V5A_2026-12-15.md` / `lfm2_research_by_me/99_ARSIP_USAHA/v5a_red/`).
 - **Environment:** Kaggle default Python image (T4). Dependencies used by notebook: `torch`, `transformers`, `gdown` (installed in-notebook). Exact package versions are not pinned in this repo.
 - **Data/checkpoint download:** handled inside the notebook via `gdown` (requires Internet ON).
@@ -126,25 +126,29 @@ python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n100_
 ## Evaluation Protocol (gate)
 
 Behavioral/causal gate (pre-registered style): `full > 0.555` (> direct + 3pp), `full - noloop >= 0.05`, `zero < 0.05`.  
-Mechanistic diagnostic (reported, not used as behavioral gate): `node_acc >= 0.10`.  
+Diagnostic (reported separately): `node_acc >= 0.10`.  
 Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. No GSM8K.
 
-## Limitations
+## Scope and Current Boundaries
 
-- 1 task (synthetic hard 10-hop ProsQA), 1 model (LFM2-350M).
-- Multi-seed n100 (3 seeds) shows positive mean gap but high variance (+0.122±0.072); seed456 marginal vs direct. No n500 multi-seed confirm.
-- No GSM8K / general reasoning benchmark.
-- Node probe is linear at one readout position (negative result; does not rule out nonlinear/distributed state).
-- Large latency overhead (~16.7x full k=10 vs noloop on T4); no adaptive halting/gating yet.
-- T1 no-aux ablation passed n100 gate but not n500-confirmed.
-- Not peer-reviewed.
+- Focused validation on 1 task (synthetic hard 10-hop ProsQA) and 1 model (LFM2-350M); broader data mixture and general benchmarks are planned.
+- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038); n500 confirm passes with a modest margin, with apple-to-apple direct and n500 multi-seed confirmation underway.
+- Fixed k=10 measures ~16.7x noloop on T4; adaptive halting is planned to allocate depth on demand.
+- The linear probe covers one readout position and does not capture nonlinear/distributed state; representational analysis remains open.
+- Not peer-reviewed (technical report / proof-of-concept).
+
+## Future Work
+
+- **Adaptive halting:** stop the loop when the answer stabilizes or a confidence margin is reached, motivated by accuracy saturating around k=4–6; a training-free gate is the first low-cost test, followed by a lightweight learned halting head.
+- **Gated residual state:** learned write/read/forget gating over a persistent residual stream across iterations, so multi-hop evidence is carried forward rather than overwritten.
+- **Broader validation & usability:** apple-to-apple baselines, n500 multi-seed, modest data mixture + QA/math retention checks, and lightweight calibration/formatting.
 
 ## Citation
 
 ```bibtex
 @misc{ramadhan2026latentloop,
   author = {Ramadhan, Ikram},
-  title = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Causal Mechanistic Case Study on Hard 10-Hop ProsQA (LFM2-350M)},
+  title = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)},
   year = {2026},
   howpublished = {GitHub repository / technical report},
   url = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}

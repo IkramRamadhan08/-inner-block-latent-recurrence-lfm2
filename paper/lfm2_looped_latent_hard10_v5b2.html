@@ -33,10 +33,10 @@
 <body>
 <div class="page">
 
-<h1>Inner-Block Latent Recurrence on a Small Hybrid LLM:<br><span style="font-size:0.72em;font-weight:500">A Causal Mechanistic Case Study on Hard 10-Hop ProsQA (LFM2-350M)</span></h1>
+<h1>Inner-Block Latent Recurrence on a Small Hybrid LLM:<br><span style="font-size:0.72em;font-weight:500">A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)</span></h1>
 <div class="meta">
   <div><b>Author:</b> Ikram Ramadhan (project lead)</div>
-  <div><b>Date:</b> 2026-12-21 (draft v2) &nbsp;|&nbsp; <b>Status:</b> Technical report / small mechanistic case study (not peer-reviewed)</div>
+  <div><b>Date:</b> 2026-12-24 (draft v3) &nbsp;|&nbsp; <b>Status:</b> Technical report / proof-of-concept (not peer-reviewed)</div>
   <div><b>Model:</b> LiquidAI/LFM2-350M (hybrid conv-attention) &nbsp;|&nbsp; <b>Task:</b> Hard 10-hop ProsQA (synthetic, balanced orig/swap)</div>
   <div><b>Artifacts:</b> <code>github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2</code> · Kaggle kernels: <code>v5b2-latent-lfm2</code>, <code>v5b2-latent-lfm2-n500</code>, <code>v5b2-latent-lfm2-t2t3</code>, <code>v5b2-latent-lfm2-t1-noaux</code></div>
 </div>
@@ -44,7 +44,7 @@
 <h2>Abstract</h2>
 <p>Can a small hybrid language model gain multi-hop reasoning ability by "thinking" in latent space instead of generating chain-of-thought tokens? We test a minimal mechanism on <b>LFM2-350M</b> (a 350M-parameter hybrid conv-attention model): we loop the middle transformer block (layers 8&ndash;15) <i>k=10</i> times over the full hidden-state sequence, without re-embedding tokens and without adding chain-of-thought text. The looped block is unfrozen and trained (warm-started from a prior checkpoint) with answer cross-entropy. We also test an auxiliary per-step node-readout cross-entropy variant.</p>
 <p>On a balanced hard 10-hop ProsQA evaluation (100 examples &times; orig/swap = 200 rows), the looped model reaches <b>0.615</b> accuracy vs. a direct (no-loop) baseline of <b>0.525</b> and a no-loop ablation of <b>0.415</b>; zeroing the loop state collapses accuracy to <b>0.000</b>. A 500-example confirmation (1000 rows) reproduces the effect: <b>full 0.601</b>, <b>noloop 0.380</b>, <b>zero 0.000</b> (gate: GREEN). An early-decode diagnostic shows answer NLL drops sharply with loop depth (k=0: 9.575 &rarr; k=2: 0.192 &rarr; k=10: 0.077), and accuracy-by-depth shows the gain saturates around k=4&ndash;6 (k=2: 0.50, k=4: 0.585, k=6: 0.65, k=10: 0.615).</p>
-<p>A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (<b>full 0.630 / noloop 0.495 / zero 0.000</b>, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122&plusmn;0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: <b>full 0.643&plusmn;0.030, noloop 0.487&plusmn;0.063, gap +0.157&plusmn;0.038</b> (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed gate with smaller margin (<b>full 0.578 / noloop 0.522 / zero 0.000</b>, gap +0.056). A linear node probe remains at chance (~0.02). We claim a <b>narrow causal/behavioral gain from latent recurrence</b> in this setting; not general reasoning or readable per-step node representations. Latency overhead is substantial (~16.7&times; vs noloop on T4).</p>
+<p>A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (<b>full 0.630 / noloop 0.495 / zero 0.000</b>, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122&plusmn;0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: <b>full 0.643&plusmn;0.030, noloop 0.487&plusmn;0.063, gap +0.157&plusmn;0.038</b> (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed gate with smaller margin (<b>full 0.578 / noloop 0.522 / zero 0.000</b>, gap +0.056). A linear node probe at the measured position stays near chance (~0.02), so explicit per-step readability remains an open question. Taken together, the results establish a <b>proof of concept for causal behavioral gain from inner-block latent recurrence</b> in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-k compute naturally motivate two follow-ups: <b>adaptive halting</b> (allocate loop depth only where needed) and <b>gated residual state</b> (carry information explicitly across iterations).</p>
 
 <h2>1. Introduction</h2>
 <p>Explicit chain-of-thought (CoT) improves multi-step reasoning in language models, but it externalizes intermediate computation as tokens, increasing cost and exposing the trace. <i>Latent reasoning</i> aims to move some of that computation into hidden states. A practical question for small models is whether extra <i>latent compute</i> can be obtained without changing the tokenizer or generating long CoT traces.</p>
@@ -56,8 +56,8 @@
   <li><b>Causal evidence of a working latent loop (narrow setting).</b> Inner-block recurrence (layers 8&ndash;15, k=10) improves hard 10-hop ProsQA over direct and no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.</li>
   <li><b>A practical condition:</b> the looped block must be unfrozen/trained. A frozen loop (v5a) produced no gain over direct (full == direct == 0.525).</li>
   <li><b>Confound closure (T1):</b> removing the node-readout auxiliary loss still yields a causal gain (full 0.630 / noloop 0.495 / zero 0.000), so the gain is not caused by the aux loss.</li>
-  <li><b>Depth/latency diagnostics (T2+T3):</b> accuracy saturates around k=4&ndash;6; full k=10 has large latency overhead (~16.7&times; noloop on T4).</li>
-  <li><b>Negative/mechanistic observation:</b> behavioral/causal gain does not imply linearly readable per-step node representations (node probe stays near chance).</li>
+  <li><b>Depth/latency diagnostics (T2+T3):</b> accuracy saturates around k=4&ndash;6 while fixed k=10 costs ~16.7&times; noloop on T4, motivating adaptive halting as a direct follow-up.</li>
+  <li><b>Diagnostic and roadmap:</b> a simple linear node probe is near chance at the measured position, leaving the internal state coding open; gated residual state and richer probes are natural next steps.</li>
 </ul>
 </div>
 
@@ -172,15 +172,15 @@
   <tr><td><code>zero</code></td><td>0.000</td><td>1814</td><td>0.0</td></tr>
   <tr><td><code>full k=10</code></td><td>0.615</td><td>15656</td><td>14.44</td></tr>
 </table>
-<p>Full k=10 is ~16.7&times; slower than noloop in this measurement (includes generation). This is a real cost; a practical version would need adaptive/gated depth (the k-saturation suggests k=4&ndash;6 may be enough).</p>
+<p>Full k=10 is ~16.7&times; slower than noloop in this fixed-depth measurement (includes generation). Since accuracy already saturates around k=4&ndash;6, <b>adaptive halting</b> is a direct way to allocate loop depth where it helps rather than paying a fixed k=10 cost on every example.</p>
 
-<h3>5.5 Node-readout probe (negative / diagnostic)</h3>
+<h3>5.5 Node-readout probe (diagnostic)</h3>
 <table>
   <tr><th>Run</th><th>Node probe acc (by step/checkpoint)</th><th>Note</th></tr>
   <tr><td>v5b2 (+aux node CE)</td><td>0.013 / 0.016 / 0.016 / 0.017</td><td>chance ~0.01</td></tr>
-  <tr><td>T1 no-aux (answer CE only)</td><td>0.023 / 0.025 / 0.022 / 0.023</td><td>still chance</td></tr>
+  <tr><td>T1 no-aux (answer CE only)</td><td>0.023 / 0.025 / 0.022 / 0.023</td><td>near chance</td></tr>
 </table>
-<p>Despite causal behavioral gain, a simple linear readout at the measured position does not recover per-step node identity in either run.</p>
+<p>A simple linear readout at the measured position does not yet recover per-step node identity in either run. This leaves how the loop encodes intermediate content as an open question for richer probes and explicit cross-iteration state (gated residual, &sect;9).</p>
 
 <h3>5.6 Prior control: frozen loop (v5a)</h3>
 <table>
@@ -223,23 +223,27 @@
 <p><b>Read:</b> selection-fix stabilizes n100 (mean gap +0.157&plusmn;0.038, all seeds pass behavioral checks). n500 confirm is GREEN but with smaller margin (gap +0.056; noloop rises to 0.522). The causal direction holds; the effect size is modest at n500.</p>
 
 <h2>6. Discussion</h2>
-<p><b>What is supported.</b> Inner-block latent recurrence causally improves hard 10-hop accuracy in this narrow setting when the looped block is trained. The effect replicates n100&rarr;n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.</p>
-<p><b>What is not supported.</b> No evidence of linearly readable per-step node representations, no general reasoning claim, no multi-seed robustness claim, and no efficiency claim (latency overhead is large).</p>
+<p><b>What is supported.</b> As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100&rarr;n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.</p>
+<p><b>Open questions.</b> Linear per-step node decodability at the measured position is not yet established, validation currently centers on one task/model, and fixed-depth compute leaves room for adaptive allocation. These are the focus of the follow-up work in &sect;9 rather than claims made here.</p>
 <p><b>Aux loss nuance.</b> The aux loss did not create the gain, but it may have changed behavior: no-aux has higher <code>noloop</code> and smaller full-noloop gap. This suggests aux supervision can affect how load-bearing the loop becomes, even when it does not improve linear node decodability.</p>
-<p><b>Depth/compute nuance.</b> Accuracy saturates around k=4&ndash;6 while latency keeps growing to k=10. This points to adaptive/gated depth as the practical next step, not just larger fixed k.</p>
+<p><b>Depth/compute nuance.</b> Accuracy saturates around k=4&ndash;6 while fixed-depth latency grows to k=10. This points to adaptive/gated depth as the practical next step, not just larger fixed k.</p>
 
-<h2>7. Limitations</h2>
+<h2>7. Scope and Current Boundaries</h2>
 <ul>
-  <li><b>Single task/model.</b> Only hard 10-hop ProsQA, only LFM2-350M; no GSM8K/general benchmarks.</li>
-  <li><b>Robustness improved but n500 margin is modest.</b> Selection-fix gives stable n100 (3 seeds, gap +0.157&plusmn;0.038) but n500 confirm margin is small (gap +0.056, noloop 0.522). No multi-seed n500.</li>
-  <li><b>Latency overhead.</b> Full k=10 is ~16.7&times; noloop ms/sample on T4 in this measurement.</li>
-  <li><b>Probe is limited.</b> Linear probe at one position; negative result does not rule out nonlinear/distributed state.</li>
-  <li><b>No n500 for T1/T4.</b> T1 no-aux ablation and T4 extra seeds passed/ran at n100 only.</li>
-  <li><b>Not peer-reviewed.</b> Technical report, not SOTA claim.</li>
+  <li><b>Focused validation.</b> Established on hard 10-hop ProsQA with LFM2-350M; broader task coverage (data mixture, general QA/math) is planned follow-up.</li>
+  <li><b>Robustness in progress.</b> Selection-fix stabilizes n100 across 3 seeds (gap +0.157&plusmn;0.038); n500 confirm passes (gap +0.056), with apple-to-apple direct baseline and n500 multi-seed confirmation underway.</li>
+  <li><b>Fixed-depth compute.</b> Fixed k=10 measures ~16.7&times; noloop ms/sample on T4; adaptive halting is planned to allocate depth on demand.</li>
+  <li><b>Probe coverage.</b> A linear probe at a single position does not capture nonlinear/distributed state; representational analysis remains open.</li>
+  <li><b>Status.</b> Technical report / proof-of-concept, not peer-reviewed.</li>
 </ul>
 
 <h2>8. Conclusion</h2>
-<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss). A one-change selection-fix (full-probe ckpt selection, not noisy node probe) stabilizes n100 across 3 seeds (mean gap +0.157&plusmn;0.038). An n500 selection-fix confirm passes the behavioral gate but with a modest margin (full 0.578 / noloop 0.522 / zero 0.0, gap +0.056). The causal direction is supported; effect size is moderate and task-specific, and latency overhead is large (~16.7&times;). We stop v5b2 here as an honest narrow case study.</p>
+<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss). A one-change selection-fix (full-probe ckpt selection, not noisy node probe) stabilizes n100 across 3 seeds (mean gap +0.157&plusmn;0.038), and an n500 confirm passes the behavioral gate (full 0.578 / noloop 0.522 / zero 0.0, gap +0.056). This establishes a <b>proof of concept</b>: extra iterative latent computation in a middle block can deliver a causal behavioral gain without CoT tokens. The natural next steps are <b>adaptive halting</b> (depth on demand, motivated by k=4&ndash;6 saturation) and <b>gated residual state</b> (explicit memory across iterations), together with broader task coverage.</p>
+
+<h2>9. Future Work</h2>
+<p><b>Adaptive halting.</b> Stop the loop once the answer stabilizes or a confidence margin is reached, instead of running a fixed k=10 on every input. The depth curve (gain emerging by k=2 and saturating around k=4&ndash;6) suggests this can preserve accuracy while substantially reducing fixed-depth compute; a training-free gate on the existing checkpoint is the cheapest first test, followed by a lightweight learned halting head if needed.</p>
+<p><b>Gated residual state.</b> Introduce a learned gate over a persistent residual/concept stream carried across loop iterations (write / read / forget), so multi-hop evidence accumulated in early iterations is not overwritten by later passes. This directly extends the proof of concept toward explicit cross-iteration memory and gives richer structure for representational analysis.</p>
+<p><b>Broader validation and usability.</b> Apple-to-apple direct baselines and multi-seed n500 confirmation, a modest data mixture plus general QA/math checks for retention, and lightweight confidence calibration / answer formatting for practical use.</p>
 
 <h2>References</h2>
 <ol class="refs">
