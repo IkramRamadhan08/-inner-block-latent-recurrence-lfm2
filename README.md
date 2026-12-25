@@ -18,16 +18,16 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 
 ## Quick reproduce
 
-### Option A ? Python script (no Kaggle, recommended)
+### Option A — Python script (no Kaggle, recommended)
 ```bash
 pip install -r requirements.txt
 python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ```
 Auto-downloads the public hard-10-hop data + v5a warm-start checkpoint (gdown) and writes gate JSONs under `./artifacts/v5b2/results/...`. Full steps & eval-only mode: **[REPRODUCE.md](REPRODUCE.md)**.
 
-### Option B ? Kaggle notebook
+### Option B — Kaggle notebook
 1. Open **`kaggle_v5b2_gate.ipynb`** in Kaggle (or the link above).
-2. Settings: **GPU T4** + **Internet ON** ? **Run All**.
+2. Settings: **GPU T4** + **Internet ON** → **Run All**.
 3. The notebook auto-downloads the hard 10-hop ProsQA data and warm-start checkpoint (gdown) and produces the n100 causal gate (`full / noloop / zero`).
 4. For the n500 confirm (selection-fix, canonical): run **`kaggle_v5b2_n500_selfix_confirm.ipynb`** with the matching kernel output attached as data source.
 
@@ -74,32 +74,41 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 
 ```text
 .
-??? README.md
-??? REPRODUCE.md                                     # step-by-step reproduction (no Kaggle)
-??? requirements.txt
-??? repro/                                           # plain Python reproduction scripts
-?   ??? reproduce_n100_gate.py                       # main: train+eval n100 causal gate
-?   ??? prosqa_proto.py                              # ProsQA prompt/helpers (extracted)
-?   ??? v5b2_lib.py                                  # v5b2 engine/train/eval (extracted)
-?   ??? requirements.txt
-??? paper/
-?   ??? lfm2_looped_latent_hard10_v5b2.pdf          # paper (read this first)
-?   ??? lfm2_looped_latent_hard10_v5b2.html         # editable source
-??? v5b2_results/                                    # frozen JSON outputs (source of truth)
-?   ??? hard10_loop_v5b2_4k_n100_{full,noloop,zero,summary}.json
-?   ??? hard10_loop_v5b2_4k_n500_{full,noloop,zero,summary}.json
-?   ??? hard10_loop_v5b2_4k_n500_selfix_{full,noloop,zero,summary}.json
-?   ??? hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json
-?   ??? hard10_loop_v5b2_4k_t4_{seed123,seed456}_n100_summary.json
-?   ??? hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json
-?   ??? ... (20 JSON files total)
-??? kaggle_v5b2_gate.ipynb                           # n100 gate (Kaggle)
-??? kaggle_v5b2_n500_gate.ipynb                      # n500 original-selector run
-??? kaggle_v5b2_n500_selfix_confirm.ipynb            # n500 selection-fix confirm (canonical)
-??? kaggle_v5b2_t1_noaux.ipynb                       # T1 no-aux ablation
-??? kaggle_v5b2_t2t3.ipynb                           # T2+T3 acc-by-k + latency
-??? kaggle_v5b2_t4_seed123.ipynb                     # T4 seed robustness
-??? kaggle_v5b2_t4_seed456.ipynb                     # T4 seed robustness
+├── README.md
+├── REPRODUCE.md                          # step-by-step reproduction (no Kaggle)
+├── LICENSE                               # Apache-2.0 (code)
+├── NOTICE                                # copyright + CC BY 4.0 report notice
+├── requirements.txt
+├── repro/                                # plain Python reproduction scripts (no Kaggle)
+│   ├── reproduce_n100_gate.py            # main: train+eval n100 causal gate
+│   ├── prosqa_proto.py                   # ProsQA prompt/helpers (extracted)
+│   ├── v5b2_lib.py                       # v5b2 engine/train/eval (extracted)
+│   └── requirements.txt
+├── paper/
+│   ├── lfm2_looped_latent_hard10_v5b2.pdf   # paper (read this first)
+│   ├── lfm2_looped_latent_hard10_v5b2.html  # editable HTML source
+│   ├── lfm2_looped_latent_hard10_v5b2.tex   # arXiv-ready LaTeX source
+│   └── figures/                          # fig1_nll_vs_k.png, fig2_acc_vs_k.png
+├── submission/                           # env-driven Zenodo/arXiv submission kit
+│   ├── .env.example                      # copy to .env (gitignored) and fill in
+│   ├── README.md
+│   ├── prepare_submission.py             # generate metadata drafts + arxiv_main.tex
+│   └── zenodo_deposit.py                 # create Zenodo *draft* (never auto-publishes)
+├── v5b2_results/                         # frozen JSON outputs (source of truth)
+│   ├── hard10_loop_v5b2_4k_n100_{full,noloop,zero,summary}.json
+│   ├── hard10_loop_v5b2_4k_n500_{full,noloop,zero,summary}.json
+│   ├── hard10_loop_v5b2_4k_n500_selfix_{full,noloop,zero,summary}.json
+│   ├── hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json
+│   ├── hard10_loop_v5b2_4k_t4_{seed123,seed456}_n100_summary.json
+│   ├── hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json
+│   └── ... (20 JSON files total)
+├── kaggle_v5b2_gate.ipynb                # n100 gate (Kaggle)
+├── kaggle_v5b2_n500_gate.ipynb           # n500 original-selector run
+├── kaggle_v5b2_n500_selfix_confirm.ipynb # n500 selection-fix confirm (canonical)
+├── kaggle_v5b2_t1_noaux.ipynb            # T1 no-aux ablation
+├── kaggle_v5b2_t2t3.ipynb                # T2+T3 acc-by-k + latency
+├── kaggle_v5b2_t4_seed123.ipynb          # T4 seed robustness
+└── kaggle_v5b2_t4_seed456.ipynb          # T4 seed robustness
 ```
 
 ## Reproduce
@@ -113,23 +122,23 @@ python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n500_
 python -c "import json; d=json.load(open('v5b2_results/hard10_loop_v5b2_4k_n100_summary.json')); print(d)"
 ```
 
-### Option B ? Rerun via Python script (no Kaggle)
+### Option B — Rerun via Python script (no Kaggle)
 See **[REPRODUCE.md](REPRODUCE.md)** (canonical local/Colab path):
 ```bash
 pip install -r requirements.txt
 python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ```
 
-### Option C ? Rerun on Kaggle (T4, Internet ON)
+### Option C — Rerun on Kaggle (T4, Internet ON)
 
 **n100 gate (training + eval):**
 1. Open https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2
-2. Settings: **GPU T4**, **Internet ON** ? Run All. Outputs go to `/kaggle/working/v5b2/results/...`.
+2. Settings: **GPU T4**, **Internet ON** → Run All. Outputs go to `/kaggle/working/v5b2/results/...`.
 
 **n500 confirm (selection-fix, canonical, eval-only):**
 1. Open https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
 2. Attach the matching T4b kernel output as a data source (contains the selected checkpoint).
-3. Settings: **GPU T4**, **Internet ON** ? Run All.
+3. Settings: **GPU T4**, **Internet ON** → Run All.
 
 (`kaggle_v5b2_n500_gate.ipynb` is the earlier original-selector n500 run; the selection-fix confirm above is the canonical reference.)
 
