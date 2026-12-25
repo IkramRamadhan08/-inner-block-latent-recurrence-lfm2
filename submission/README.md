@@ -1,0 +1,42 @@
+# Submission Kit (Zenodo + arXiv)
+
+Semua bahan disiapkan supaya lu **tinggal isi `submission/.env`** lalu jalankan satu perintah. Tidak ada yang di-upload otomatis ke arXiv; Zenodo hanya bikin **draft**, lu yang klik *Publish* sendiri.
+
+## 1) Isi `.env`
+```powershell
+Copy-Item submission/.env.example submission/.env
+```
+Lalu isi jawaban di `submission/.env` (terutama `AUTHOR_EMAIL`, `ORCID`, `AFFILIATION`, `ARXIV_ACCOUNT_EMAIL`, dan `ZENODO_TOKEN` kalau mau deposit otomatis). `.env` **di-gitignore**, jangan pernah commit.
+
+Token Zenodo: buat di `https://zenodo.org/account/settings/github/` (atau `https://sandbox.zenodo.org/account/settings/github/` untuk tes).
+
+## 2) Generate draf metadata + TeX ber-identitas lu
+```powershell
+python submission/prepare_submission.py
+```
+Hasil di `submission/out/` (juga di-gitignore):
+- `arxiv_metadata.txt` — judul, author, abstract, kategori, comments, daftar file upload
+- `arxiv_main.tex` — sumber LaTeX arXiv dengan author/affiliation dari `.env`
+- `endorsement_request.txt` — template email minta endorsement personal
+- `zenodo_metadata.json` — metadata deposit Zenodo
+
+## 3) Zenodo (jejak cepat, DOI citable, 0 endorsement)
+```powershell
+python submission/zenodo_deposit.py --dry-run    # cek file & metadata
+python submission/zenodo_deposit.py --sandbox    # tes di sandbox (disarankan dulu)
+python submission/zenodo_deposit.py --live       # draft di zenodo.org
+```
+Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`.env`). Script **tidak** menekan Publish; buka URL yang dicetak, cek, lalu klik *Publish* sendiri → DOI langsung jadi.
+
+> Sebelum publish live: pastikan `ZENODO_LICENSE` cocok dengan lisensi repo. Saat ini repo belum punya file `LICENSE` (README: "contact the author before reuse"), jadi kalau mau `cc-by-4.0`, tambahkan file `LICENSE` dulu biar konsisten.
+
+## 4) arXiv (setelah n500 apple-to-apple selesai + endorsement)
+1. Daftar/verifikasi akun di `https://arxiv.org`, cek apakah butuh endorsement (untuk submitter baru di `cs.CL` sejak Jan 2026 **wajib** endorsement personal dari penulis arXiv mapan di domain tersebut, atau email institusi + paper arXiv yang sudah di-claim).
+2. START NEW SUBMISSION → `cs.CL` (secondary `cs.AI`) → sistem kirim endorsement request email → kirim template dari `submission/out/endorsement_request.txt` + kode 6 karakter ke endorser.
+3. Upload `submission/out/arxiv_main.tex` + `paper/figures/*.png` (arXiv akan kompilasi TeX di server; PDF HTML ada sebagai referensi visual).
+4. Tempel judul/abstract/comments dari `submission/out/arxiv_metadata.txt`, preview PDF, lalu Submit. Moderasi biasanya 1–3 hari kerja.
+5. Setelah n500 apple-to-apple/multi-seed final, update angka bila perlu → v2.
+
+## Catatan jujur
+- Paper ini **technical report / proof-of-concept, bukan peer-reviewed**; klaim dibatasi sengaja (1 task, 1 model), jadi jangan ditambah klaim SOTA/general saat submit.
+- `paper/*.pdf` di-generate dari HTML via Chromium; `paper/*.tex` disiapkan untuk arXiv (tidak dikompilasi lokal karena tidak ada TeX distribution di mesin ini — arXiv kompilasi server-side). Cek preview di arXiv sebelum Submit.
