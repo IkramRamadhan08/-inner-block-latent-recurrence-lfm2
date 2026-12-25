@@ -28,7 +28,7 @@ python submission/zenodo_deposit.py --live       # draft di zenodo.org
 ```
 Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`.env`). Script **tidak** menekan Publish; buka URL yang dicetak, cek, lalu klik *Publish* sendiri → DOI langsung jadi.
 
-> Sebelum publish live: pastikan `ZENODO_LICENSE` cocok dengan lisensi repo. Saat ini repo belum punya file `LICENSE` (README: "contact the author before reuse"), jadi kalau mau `cc-by-4.0`, tambahkan file `LICENSE` dulu biar konsisten.
+> Lisensi: **kode di repo Apache-2.0** (`LICENSE`, termasuk patent grant, aman untuk packaging on-device/komersial); **paper & figure CC BY 4.0** → `ZENODO_LICENSE=cc-by-4.0` sudah cocok. Model dasar LFM2-350M dan data ProsQA tidak di-bundel di repo, jadi cek lisensi upstream masing-masing sebelum rilis bobot turunan atau build packaging.
 
 ## 4) arXiv (setelah n500 apple-to-apple selesai + endorsement)
 1. Daftar/verifikasi akun di `https://arxiv.org`, cek apakah butuh endorsement (untuk submitter baru di `cs.CL` sejak Jan 2026 **wajib** endorsement personal dari penulis arXiv mapan di domain tersebut, atau email institusi + paper arXiv yang sudah di-claim).

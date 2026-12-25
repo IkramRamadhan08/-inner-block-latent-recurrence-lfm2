@@ -147,7 +147,8 @@ Best regards,
                 "confound control, depth/latency diagnostics, and multi-seed confirmation.</p>"
                 "<p>Code, reproduction scripts, and frozen results: "
                 f"<a href=\"{repo}\">{repo}</a></p>"
-                f"<p>Status: not peer-reviewed. License: {env.get('ZENODO_LICENSE', 'cc-by-4.0')}.</p>"
+                f"<p>Status: not peer-reviewed. Report license: {env.get('ZENODO_LICENSE', 'cc-by-4.0')}; "
+                "reproduction code: Apache-2.0.</p>"
             ),
             "access_right": "open",
             "license": env.get("ZENODO_LICENSE", "cc-by-4.0"),

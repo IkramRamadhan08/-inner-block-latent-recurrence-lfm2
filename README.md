@@ -182,4 +182,6 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 
 ## License
 
-No license file is currently included. Please contact the author before reuse/redistribution.
+- **Code / scripts / reproduction kit:** [Apache License 2.0](LICENSE) (Copyright 2026 Ikram Ramadhan). Includes an explicit patent grant and permits commercial/on-device use with attribution.
+- **Paper / report text and figures:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (used for the Zenodo/arXiv preprint deposit; set `ZENODO_LICENSE=cc-by-4.0` in `submission/.env`).
+- **Third-party assets:** no model weights or ProsQA dataset files are bundled here; `LiquidAI/LFM2-350M` and the ProsQA data from `facebookresearch/coconut` remain governed by their own upstream licenses. Check those licenses before redistributing any derived weights or packaged builds.
