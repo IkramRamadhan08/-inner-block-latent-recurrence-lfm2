@@ -7,6 +7,8 @@ This repo includes **plain Python scripts** so you can reproduce the core proof-
 - v5a warm-start checkpoint (public Google Drive folder, auto-downloaded): `1ndrIzBwYhMbl7YqS3HI-Mz8__BPZ5TBX`
 - Base model: `LiquidAI/LFM2-350M` (downloaded by `transformers`)
 
+**Note:** v5a is the *inert* frozen-loop control (`full = direct = 0.525`, `noloop = 0.500`). It is only the **initial weight state** for v5b2; the reported gain comes from unfreezing layers 8–15 (`unfreeze_loop()` in `repro/v5b2_lib.py`) and training on hard 10-hop data. The causal gate evaluates `full / noloop / zero` on the resulting v5b2 checkpoint, not against v5a. Base-init vs warm-start is a separate ablation.
+
 No Kaggle account, no private dataset, no Kaggle kernel attachment is required for the n100 gate reproduction.
 
 ## 1) Environment

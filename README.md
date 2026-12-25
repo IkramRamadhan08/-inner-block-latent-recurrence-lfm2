@@ -25,6 +25,8 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ```
 Auto-downloads the public hard-10-hop data + v5a warm-start checkpoint (gdown) and writes gate JSONs under `./artifacts/v5b2/results/...`. Full steps & eval-only mode: **[REPRODUCE.md](REPRODUCE.md)**.
 
+> **Why v5a if it was inert?** v5a is the *frozen-loop negative control* (`full = direct = 0.525`, `noloop = 0.500`); it is used **only as initial weights**, not as the reported result. The v5b2 gain comes from the single fix `unfreeze_loop()` (layers 8–15 trainable) plus hard-10-hop training. The causal gate compares `full / noloop / zero` **on the trained v5b2 checkpoint**, not v5a vs v5b2. Base-init vs warm-start is a separate planned ablation.
+
 ### Option B — Kaggle notebook
 1. Open **`kaggle_v5b2_gate.ipynb`** in Kaggle (or the link above).
 2. Settings: **GPU T4** + **Internet ON** → **Run All**.
