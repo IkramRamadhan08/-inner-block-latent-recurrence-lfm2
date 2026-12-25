@@ -242,7 +242,8 @@
 
 <h2>9. Future Work</h2>
 <p><b>Adaptive halting.</b> Stop the loop once the answer stabilizes or a confidence margin is reached, instead of running a fixed k=10 on every input. The depth curve (gain emerging by k=2 and saturating around k=4&ndash;6) suggests this can preserve accuracy while substantially reducing fixed-depth compute; a training-free gate on the existing checkpoint is the cheapest first test, followed by a lightweight learned halting head if needed.</p>
-<p><b>Gated residual state.</b> Introduce a learned gate over a persistent residual/concept stream carried across loop iterations (write / read / forget), so multi-hop evidence accumulated in early iterations is not overwritten by later passes. This directly extends the proof of concept toward explicit cross-iteration memory and gives richer structure for representational analysis.</p>
+<p><b>Gated residual state.</b> Introduce a minimal learned gate over a persistent residual stream carried across loop iterations, <code>s_t = g &middot; cand + (1 &minus; g) &middot; s_{t&minus;1}</code> (Highway / GRU-style), so multi-hop evidence accumulated in early iterations is not overwritten by later passes. This is a one-factor extension of the proof of concept, evaluated first on n100 and only then on n500.</p>
+<p><b>From gated residual to test-time memory.</b> Recurrent depth improves reasoning manipulation but does not by itself add knowledge capacity (Ouro, &sect;6.1). Titans (Behrouz et al., 2025; MIRAS framework) address this with a neural long-term memory whose weights update at test time via surprise-driven inner-loop gradient descent and an adaptive forgetting gate. Titan-Llama (Pan &amp; Behrouz, 2026) shows such a Neural Memory Module can be <i>retrofit</i> onto a pre-trained small LLM with a frozen backbone and a per-channel read gate <code>O = &lambda;&#770; O_hist + (1 &minus; &lambda;&#770;) O_local</code>. A staged path &mdash; minimal gated residual &rarr; small Titans-like memory (<i>Titans-lite</i>) &rarr; NMM retrofit on a larger LFM2 &mdash; is a <b>directional motivation, not an evaluated result</b> on LFM2/inner-block loops. For agentic use, test-time memorization introduces <b>memory poisoning</b> risk (prompt injection), so write gating, sanitization, and explicit user confirmation before sensitive actions are required.</p>
 <p><b>Broader validation and usability.</b> Apple-to-apple direct baselines and multi-seed n500 confirmation, a modest data mixture plus general QA/math checks for retention, and lightweight confidence calibration / answer formatting for practical use.</p>
 
 <h2>References</h2>
@@ -254,6 +255,13 @@
   <li>Barez, F., et al. (2025). Do Latent Tokens Think? A Causal and Adversarial Analysis of Chain-of-Continuous-Thought. <i>arXiv:2512.21711</i>.</li>
   <li>Zhang, Y., et al. (2026). Dynamics Within Latent Chain-of-Thought: An Empirical Study of Causal Structure. <i>arXiv:2601.09352</i>.</li>
   <li>Pfau, J., Merrill, W., &amp; Bowman, S. R. (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models. <i>arXiv:2404.15758</i>.</li>
+  <li>Graves, A. (2016). Adaptive Computation Time for Recurrent Neural Networks. <i>arXiv:1603.08983</i>. (ACT)</li>
+  <li>Banino, Y., et al. (2021). PonderNet: Learning to Ponder. <i>arXiv:2107.05407</i>.</li>
+  <li>Dehghani, M., et al. (2019). Universal Transformers. <i>ICLR 2019</i>. arXiv:1807.03819.</li>
+  <li>Srivastava, R. K., et al. (2015). Highway Networks. <i>arXiv:1505.00387</i>; Cho, K., et al. (2014). GRU. <i>arXiv:1406.1078</i>.</li>
+  <li>Wu, W., et al. (2025). Two-Scale Latent Dynamics / acceleration-based exit. <i>arXiv:2509.23314</i>; Chen, Y., et al. (2025). ITT. <i>arXiv:2502.13842</i>.</li>
+  <li>Behrouz, A., Zhong, P., &amp; Mirrokni, V. (2025). Titans: Learning to Memorize at Test Time. <i>NeurIPS 2025</i>. arXiv:2501.00663. (MIRAS: <code>research.google/blog/titans-miras-helping-ai-have-long-term-memory/</code>)</li>
+  <li>Pan, S., &amp; Behrouz, A. (2026). Titan-Llama: Retrofitting Pre-trained LLMs with External Neural Memory Modules. <i>arXiv:2610.19210</i>.</li>
   <li>Liquid AI. LFM2-350M model card. <code>https://huggingface.co/LiquidAI/LFM2-350M</code>.</li>
 </ol>
 

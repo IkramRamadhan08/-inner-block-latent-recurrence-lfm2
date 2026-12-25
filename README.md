@@ -158,7 +158,8 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Future Work
 
 - **Adaptive halting:** stop the loop when the answer stabilizes or a confidence margin is reached, motivated by accuracy saturating around k=4–6; a training-free gate is the first low-cost test, followed by a lightweight learned halting head.
-- **Gated residual state:** learned write/read/forget gating over a persistent residual stream across iterations, so multi-hop evidence is carried forward rather than overwritten.
+- **Gated residual state:** minimal Highway/GRU-style gate `s_t = g·cand + (1−g)·s_{t−1}` over a persistent residual stream across iterations, so multi-hop evidence is carried forward rather than overwritten (one-factor n100 → n500).
+- **Test-time memory (directional, not yet evaluated here):** looped depth manipulates reasoning but does not add knowledge capacity (Ouro §6.1). [Titans](https://arxiv.org/abs/2501.00663) / MIRAS introduce fast-weight neural memory with surprise-driven updates and adaptive forgetting; [Titan-Llama](https://arxiv.org/abs/2610.19210) retrofits such a module onto a pre-trained small LLM with a frozen backbone and read gate. Staged path after gated residual: small Titans-like memory → NMM retrofit. Test-time memory needs write gating and user confirmation before sensitive actions (memory-poisoning risk).
 - **Broader validation & usability:** apple-to-apple baselines, n500 multi-seed, modest data mixture + QA/math retention checks, and lightweight calibration/formatting.
 
 ## Citation
