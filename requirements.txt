@@ -1,0 +1,8 @@
+# Minimal deps for reproducing the v5b2 proof-of-concept (tested on Kaggle T4 / Python 3.10+)
+# Versions are not strictly pinned; these are the packages used by the notebooks.
+torch>=2.1
+transformers>=4.40
+accelerate>=0.30
+sentencepiece>=0.2
+gdown>=5.1
+numpy>=1.24
