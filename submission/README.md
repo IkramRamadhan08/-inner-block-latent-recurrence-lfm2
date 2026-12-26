@@ -30,6 +30,11 @@ Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`
 
 > Lisensi: **kode di repo Apache-2.0** (`LICENSE`, termasuk patent grant, aman untuk packaging on-device/komersial); **paper & figure CC BY 4.0** → `ZENODO_LICENSE=cc-by-4.0` sudah cocok. Model dasar LFM2-350M dan data ProsQA tidak di-bundel di repo, jadi cek lisensi upstream masing-masing sebelum rilis bobot turunan atau build packaging.
 
+## Status saat ini
+- Kontrol apple-to-apple n100 + n500 (GPU eval-only) **sudah masuk** ke README, paper (`.tex`/`.html`/`.pdf`), dan `v5b2_results/`.
+- Konfirmasi n500 multiseed GPU **sedang difinalisasi** dengan checkpoint selection-fix per seed (`42→400`, `123→200`, `456→300`). Tabel headline n500 di paper sengaja belum dikunci sampai angka final itu masuk; setelah itu baru satu reconciliasi + tag `v0.1-poc` + Zenodo draft.
+- ArXiv v1 menyusul setelah n500 final + endorsement aman (lihat bawah).
+
 ## 4) arXiv (setelah n500 apple-to-apple selesai + endorsement)
 1. Daftar/verifikasi akun di `https://arxiv.org`, cek apakah butuh endorsement (untuk submitter baru di `cs.CL` sejak Jan 2026 **wajib** endorsement personal dari penulis arXiv mapan di domain tersebut, atau email institusi + paper arXiv yang sudah di-claim).
 2. START NEW SUBMISSION → `cs.CL` (secondary `cs.AI`) → sistem kirim endorsement request email → kirim template dari `submission/out/endorsement_request.txt` + kode 6 karakter ke endorser.

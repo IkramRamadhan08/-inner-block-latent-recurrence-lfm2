@@ -46,17 +46,22 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --eval_only --ckpt ./a
 ```
 
 ## 4) Verify without running training
-Frozen reference outputs are committed under `v5b2_results/` (20 JSON files). These are the source of truth for the numbers reported in the paper/README:
+Frozen reference outputs are committed under `v5b2_results/` (26 JSON files, plus `audit/`). These are the source of truth for the numbers reported in the paper/README:
 - n100 gate: `hard10_loop_v5b2_4k_n100_{full,noloop,zero,summary}.json`
 - n500 confirm (selection-fix): `hard10_loop_v5b2_4k_n500_selfix_{full,noloop,zero,summary}.json`
+- n500 apple-to-apple controls (GPU eval-only, same checkpoint/splits): `hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json`
 - selection-fix 3 seeds (n100): `hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json`
 - depth/latency (T2+T3): `hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json`
 - no-aux ablation (T1): `hard10_loop_v5b2_4k_t1_noaux_n100_summary.json`
+
+`v5b2_results/audit/` holds a quarantined seed42 n500 run that used the wrong checkpoint (`step0200` instead of the selection-fix `step0400`); **do not cite those numbers** (see `audit/README.md`).
 
 ## 5) Kaggle notebooks (optional, same logic)
 The `kaggle_v5b2_*.ipynb` notebooks contain the same logic and were used for the reported Kaggle T4 runs. They remain available for convenience, but **Kaggle is not required** now that `repro/` scripts exist.
 
 Canonical n500 confirm notebook: `kaggle_v5b2_n500_selfix_confirm.ipynb` (selection-fix, evaluates step0200 by default).
+
+For n500 apple-to-apple / multiseed eval-only on GPU (`enable_gpu=true`, same checkpoints and splits, **no retrain**), use `v5b2-apple2apple-n500-gpu` and `v5b2-multiseed-n500-seed{42,123,456}-gpu`. **Important:** the per-seed selection-fix checkpoint differs — `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`; hardcoding `BEST_STEP=200` for all seeds produces an invalid `noloop` measurement.
 
 ## Notes / scope
 - This is a proof-of-concept reproduction path (1 task, 1 model, hard 10-hop ProsQA).

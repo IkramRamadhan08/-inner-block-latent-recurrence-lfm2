@@ -12,9 +12,11 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 - **T4 seeds (robustness):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed456
 - **T4b selection-fix (in progress):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
 - **n500 selection-fix confirm:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
+- **n500 apple-to-apple controls (GPU eval-only):** https://www.kaggle.com/code/ikramramadhan13/v5b2-apple2apple-n500-gpu
+- **n500 multiseed GPU (selection-fix):** https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed42-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed123-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed456-gpu
 
 > **Status:** technical report / proof-of-concept (**not peer-reviewed**).  
-> Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, 1 setup/seed, n100 + n500 confirm.
+> Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, n100 + n500 confirm. n500 apple-to-apple controls are in; n500 multiseed GPU confirmation is being finalized with per-seed selection-fix checkpoints.
 
 ## Quick reproduce
 
@@ -55,16 +57,18 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 **Deltas (n500 confirm):** `full - direct = +0.076`, `full - noloop = +0.221`.  
 **Gate (n500):** `full > 0.555` PASS, `full-noloop >= 0.05` PASS, `zero collapse` PASS => **GREEN**.
 
-### Apple-to-apple controls (n100, CPU eval-only, same checkpoint/protocol)
+### Apple-to-apple controls (n100 CPU + n500 GPU, eval-only, same checkpoint/protocol)
 
-Eval-only on Kaggle CPU (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 selfix step0200`; mean computed from `HARD_VALID` n=100, no test leakage). This separates *same-checkpoint ablations* from a *separately finetuned direct baseline*.
+Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 selfix step0200`; mean computed from `HARD_VALID` n=100, no test leakage). This separates *same-checkpoint ablations* from a *separately finetuned direct baseline*.
 
-| Condition | n100 acc (200 rows) | n100 orig/swap | Notes |
-|---|---:|---:|---|
-| `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | Degenerate output (`avg_tokens=32.0`, 200/200 truncated); confirms dependence on real recurrent state, not static mean shortcut |
-| `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | `avg_tokens=23.61`, 97/200 truncated; apple-to-apple protocol baseline (n100 CPU run) |
+| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows) | n500 orig/swap | n500 avg tok / trunc |
+|---|---:|---:|---:|---:|---|
+| `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | **0.000** | 0.000 / 0.000 | 32.0 / 1000 |
+| `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | **0.266** | 0.266 / 0.266 | 25.15 / 543 |
 
-> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately). The n500 apple-to-apple CPU kernels were canceled before completion, so n500 apple-to-apple numbers are pending a resplit eval-only run.
+Both controls collapse or stay far below `full` at n500 (`0.578` selection-fix confirm / `0.601` earlier confirm), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
+
+> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately). n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
 
 ### Mechanistic diagnostics
 
@@ -76,12 +80,13 @@ Eval-only on Kaggle CPU (no retrain), same HARD 10-hop splits/checkpoint family 
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 marginal vs direct 0.525) => **partial robustness**.
 - **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
 - **n500 selection-fix confirm (seed123 ckpt, best_step=200):** `full 0.578 / noloop 0.522 / zero 0.0` (gap +0.056) — **GREEN** (passes gate) but modest margin; `direct_n500` not measured in this run. Causal direction holds at n500.
+- **n500 multiseed GPU (in progress):** per-seed selection-fix checkpoints are `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`. An earlier `seed42` run wrongly used `step0200` and produced a degenerate `noloop 0.018` (971/1000 empty outputs); those JSONs are quarantined under `v5b2_results/audit/` and **excluded** from all tables.
 
 ## What is / is not claimed
 
 **Claimed (proof of concept):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100) and confirms at n500.
 
-**Scope / in progress:** validation currently centers on one task and model; n100 apple-to-apple controls are in (`mean_ablation` + `direct_finetuned`), while n500 apple-to-apple/multi-seed CPU kernels were canceled before completion and are being resplit into smaller eval-only runs. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
+**Scope / in progress:** validation currently centers on one task and model; apple-to-apple controls (`mean_ablation` + `direct_finetuned`) are complete at both n100 and n500 (GPU eval-only), while n500 multiseed GPU confirmation is being finalized with per-seed selection-fix checkpoints. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
 
 ## Repository Structure
 
@@ -114,7 +119,9 @@ Eval-only on Kaggle CPU (no retrain), same HARD 10-hop splits/checkpoint family 
 │   ├── hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json
 │   ├── hard10_loop_v5b2_4k_t4_{seed123,seed456}_n100_summary.json
 │   ├── hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json
-│   └── ... (20 JSON files total)
+│   ├── hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json
+│   ├── audit/                                # quarantined invalid-checkpoint run (do NOT cite)
+│   └── ... (26 JSON files total, plus audit/README.md)
 ├── kaggle_v5b2_gate.ipynb                # n100 gate (Kaggle)
 ├── kaggle_v5b2_n500_gate.ipynb           # n500 original-selector run
 ├── kaggle_v5b2_n500_selfix_confirm.ipynb # n500 selection-fix confirm (canonical)
@@ -157,7 +164,7 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 
 ### Notes for replication
 
-- **Robustness checks:** n100 3-seed sweep (T4/T4b) and n500 confirmation are included; apple-to-apple direct baselines and n500 multi-seed confirmation are in progress.
+- **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 confirmation, and n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`) are included; n500 multi-seed GPU confirmation is in progress.
 - **Direct baseline (0.525):** no-loop/direct reference from the prior v5a run on the same hard 10-hop setup (recorded in local research logs).
 - **Environment:** Python 3.10+ with `torch`, `transformers`, `gdown` (see `requirements.txt`). Original reported runs: Kaggle T4.
 - **Data/checkpoint download:** handled by script/notebook via public `gdown` links (Internet required).
@@ -172,7 +179,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Scope and Current Boundaries
 
 - Focused validation on 1 task (synthetic hard 10-hop ProsQA) and 1 model (LFM2-350M); broader data mixture and general benchmarks are planned.
-- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038); n500 confirm passes with a modest margin, with apple-to-apple direct and n500 multi-seed confirmation underway.
+- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038); n500 confirm passes with a modest margin, apple-to-apple n500 controls are complete (`mean 0.000`, `direct_finetuned 0.266`), and n500 multi-seed GPU confirmation is underway.
 - Fixed k=10 measures ~16.7x noloop on T4; adaptive halting is planned to allocate depth on demand.
 - The linear probe covers one readout position and does not capture nonlinear/distributed state; representational analysis remains open.
 - Not peer-reviewed (technical report / proof-of-concept).
@@ -182,7 +189,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 - **Adaptive halting:** stop the loop when the answer stabilizes or a confidence margin is reached, motivated by accuracy saturating around k=4–6; a training-free gate is the first low-cost test, followed by a lightweight learned halting head.
 - **Gated residual state:** minimal Highway/GRU-style gate `s_t = g·cand + (1−g)·s_{t−1}` over a persistent residual stream across iterations, so multi-hop evidence is carried forward rather than overwritten (one-factor n100 → n500).
 - **Test-time memory (directional, not yet evaluated here):** looped depth manipulates reasoning but does not add knowledge capacity (Ouro §6.1). [Titans](https://arxiv.org/abs/2501.00663) / MIRAS introduce fast-weight neural memory with surprise-driven updates and adaptive forgetting; [Titan-Llama](https://arxiv.org/abs/2610.19210) retrofits such a module onto a pre-trained small LLM with a frozen backbone and read gate. Staged path after gated residual: small Titans-like memory → NMM retrofit. Test-time memory needs write gating and user confirmation before sensitive actions (memory-poisoning risk).
-- **Broader validation & usability:** apple-to-apple baselines, n500 multi-seed, modest data mixture + QA/math retention checks, and lightweight calibration/formatting.
+- **Broader validation & usability:** finalize n500 multi-seed with per-seed selection-fix, modest data mixture + QA/math retention checks, and lightweight calibration/formatting.
 
 ## Citation
 

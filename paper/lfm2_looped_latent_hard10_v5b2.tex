@@ -24,7 +24,7 @@ Can a small hybrid language model gain multi-hop reasoning ability by ``thinking
 
 On a balanced hard 10-hop ProsQA evaluation (100 examples $\times$ orig/swap = 200 rows), the looped model reaches \textbf{0.615} accuracy vs.\ a direct (no-loop) baseline of \textbf{0.525} and a no-loop ablation of \textbf{0.415}; zeroing the loop state collapses accuracy to \textbf{0.000}. A 500-example confirmation (1000 rows) reproduces the effect: \textbf{full 0.601}, \textbf{noloop 0.380}, \textbf{zero 0.000}. An early-decode diagnostic shows answer NLL drops sharply with loop depth ($k=0$: 9.575 $\to$ $k=2$: 0.192 $\to$ $k=10$: 0.077), and accuracy-by-depth shows the gain saturating around $k=4$--$6$.
 
-A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (\textbf{full 0.630 / noloop 0.495 / zero 0.000}, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122 $\pm$ 0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: \textbf{full 0.643 $\pm$ 0.030, noloop 0.487 $\pm$ 0.063, gap +0.157 $\pm$ 0.038} (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed the gate with a smaller margin (\textbf{full 0.578 / noloop 0.522 / zero 0.000}, gap +0.056). A linear node probe at the measured position stays near chance ($\sim$0.02), so explicit per-step readability remains an open question. Taken together, the results establish a \textbf{proof of concept for causal behavioral gain from inner-block latent recurrence} in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-$k$ compute naturally motivate two follow-ups: \textbf{adaptive halting} (allocate loop depth only where needed) and \textbf{gated residual state} (carry information explicitly across iterations).
+A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (\textbf{full 0.630 / noloop 0.495 / zero 0.000}, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122 $\pm$ 0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: \textbf{full 0.643 $\pm$ 0.030, noloop 0.487 $\pm$ 0.063, gap +0.157 $\pm$ 0.038} (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed the gate with a smaller margin (\textbf{full 0.578 / noloop 0.522 / zero 0.000}, gap +0.056). Eval-only apple-to-apple n500 controls on the same checkpoint/split family confirm the mechanism: replacing the looped hidden state with its global mean collapses to \textbf{0.000}, and a separately finetuned no-loop model reaches only \textbf{0.266}. A linear node probe at the measured position stays near chance ($\sim$0.02), so explicit per-step readability remains an open question. Taken together, the results establish a \textbf{proof of concept for causal behavioral gain from inner-block latent recurrence} in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-$k$ compute naturally motivate two follow-ups: \textbf{adaptive halting} (allocate loop depth only where needed) and \textbf{gated residual state} (carry information explicitly across iterations).
 \end{abstract}
 
 \section{Introduction}
@@ -278,6 +278,23 @@ direct (same n500) & \textit{not measured} & no direct ckpt attached in this run
 \end{table}
 \textbf{Read:} selection-fix stabilizes n100 (mean gap +0.157 $\pm$ 0.038, all seeds pass behavioral checks). n500 confirm is GREEN but with a smaller margin (gap +0.056; noloop rises to 0.522). The causal direction holds; the effect size is modest at n500.
 
+\subsection{Apple-to-apple controls at n500 (GPU eval-only)}
+To verify that the gain comes from the \textit{content} of the recurrent hidden state rather than a static mean shortcut or extra depth alone, we ran two controls eval-only on the same checkpoint/split family (`t4b seed123 selfix step0200`) at both n100 (CPU) and n500 (GPU T4, no retrain): \texttt{mean\_ablation} replaces the hidden state entering the looped block with the global sequence mean (computed from `HARD_VALID`, n=100, no test leakage), and \texttt{direct\_finetuned} is a separately trained no-loop model on the same data recipe.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Condition & n100 (200 rows) & n500 (1000 rows) & n500 avg tok & n500 trunc \\
+\midrule
+\texttt{mean\_ablation} & \textbf{0.000} & \textbf{0.000} & 32.0 & 1000 \\
+\texttt{direct\_finetuned} & \textbf{0.285} & \textbf{0.266} & 25.15 & 543 \\
+\textbf{full} (selection-fix confirm) & \textbf{0.675} & \textbf{0.578} & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. A multiseed n500 GPU confirmation with per-seed selection-fix checkpoints (`seed42$\to$step400`, `seed123$\to$step200`, `seed456$\to$step300`) is ongoing; an earlier seed42 run that hardcoded `step200` produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
+
 \section{Discussion}
 \textbf{What is supported.} As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100$\to$n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.
 
@@ -290,7 +307,7 @@ direct (same n500) & \textit{not measured} & no direct ckpt attached in this run
 \section{Scope and Current Boundaries}
 \begin{itemize}
   \item \textbf{Focused validation.} Established on hard 10-hop ProsQA with LFM2-350M; broader task coverage (data mixture, general QA/math) is planned follow-up.
-  \item \textbf{Robustness in progress.} Selection-fix stabilizes n100 across 3 seeds (gap +0.157 $\pm$ 0.038); n500 confirm passes (gap +0.056), with apple-to-apple direct baseline and n500 multi-seed confirmation underway.
+  \item \textbf{Robustness in progress.} Selection-fix stabilizes n100 across 3 seeds (gap +0.157 $\pm$ 0.038); n500 confirm passes (gap +0.056), apple-to-apple n500 controls are complete (\texttt{mean\_ablation} 0.000, \texttt{direct\_finetuned} 0.266), and n500 multi-seed GPU confirmation is underway.
   \item \textbf{Fixed-depth compute.} Fixed $k=10$ measures $\sim$16.7$\times$ noloop ms/sample on T4; adaptive halting is planned to allocate depth on demand.
   \item \textbf{Probe coverage.} A linear probe at a single position does not capture nonlinear/distributed state; representational analysis remains open.
   \item \textbf{Status.} Technical report / proof-of-concept, not peer-reviewed.
@@ -307,7 +324,7 @@ Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-
 
 \textbf{From gated residual to test-time memory.} Recurrent depth improves reasoning manipulation but does not by itself add knowledge capacity (Ouro, \S6.1). Titans \cite{behrouz2025} and the MIRAS framework address this with a neural long-term memory whose weights update at test time via surprise-driven inner-loop gradient descent and an adaptive forgetting gate. Titan-Llama \cite{pan2026} shows such a Neural Memory Module can be \textit{retrofit} onto a pre-trained small LLM with a frozen backbone and a per-channel read gate $O = \hat{\lambda} O_{\mathrm{hist}} + (1-\hat{\lambda}) O_{\mathrm{local}}$. A staged path --- minimal gated residual $\to$ small Titans-like memory (\textit{Titans-lite}) $\to$ NMM retrofit on a larger LFM2 --- is a \textbf{directional motivation, not an evaluated result} on LFM2/inner-block loops. For agentic use, test-time memorization introduces \textbf{memory poisoning} risk (prompt injection), so write gating, sanitization, and explicit user confirmation before sensitive actions are required.
 
-\textbf{Broader validation and usability.} Apple-to-apple direct baselines and multi-seed n500 confirmation, a modest data mixture plus general QA/math checks for retention, and lightweight confidence calibration / answer formatting for practical use.
+\textbf{Broader validation and usability.} Finalize multi-seed n500 confirmation with per-seed selection-fix checkpoints, a modest data mixture plus general QA/math checks for retention, and lightweight confidence calibration / answer formatting for practical use.
 
 \section*{References}
 \begin{thebibliography}{99}
