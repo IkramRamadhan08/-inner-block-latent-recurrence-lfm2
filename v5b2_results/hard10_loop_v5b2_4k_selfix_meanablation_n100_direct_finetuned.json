@@ -1,0 +1,1815 @@
+{
+ "acc": 0.285,
+ "acc_orig": 0.26,
+ "acc_swap": 0.31,
+ "n": 200,
+ "n_examples": 100,
+ "avg_tokens": 23.61,
+ "trunc": 97,
+ "mode": "text",
+ "k": 0,
+ "ablate": "none",
+ "sec": 11033.61,
+ "details": [
+  {
+   "i": 0,
+   "which": "orig",
+   "target": "Yara is a klorpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 1,
+   "which": "swap",
+   "target": "Yara is a klorpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 2,
+   "which": "orig",
+   "target": "Cleo is a shumpus.",
+   "pred": "cleo is a fl.",
+   "ok": false,
+   "out": "To determine whether Cleo is a shumpus or a wumpus, let's analyze the relationships given:\n\n1. **Cleo is a fl",
+   "ntok": 32
+  },
+  {
+   "i": 3,
+   "which": "swap",
+   "target": "Cleo is a shumpus.",
+   "pred": "cleo is a flimp.",
+   "ok": false,
+   "out": "To determine whether Cleo is a wumpus or shumpus, let's analyze the relationships given:\n\n1. **Cleo is a flimp",
+   "ntok": 32
+  },
+  {
+   "i": 4,
+   "which": "orig",
+   "target": "Ivy is a crimpus.",
+   "pred": "ivy is a tumpus.",
+   "ok": false,
+   "out": "To determine whether Ivy is a tumpus or crimpus, let's break down the relationships step by step:\n\n1. **Ivy is a",
+   "ntok": 32
+  },
+  {
+   "i": 5,
+   "which": "swap",
+   "target": "Ivy is a crimpus.",
+   "pred": "ivy is a crimpus.",
+   "ok": true,
+   "out": "To determine whether Ivy is a crimpus or a tumpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 6,
+   "which": "orig",
+   "target": "Tara is a torppus.",
+   "pred": "tara is a torppus.",
+   "ok": true,
+   "out": "To determine whether Tara is a torppus or a timppus, let's analyze the given information step by step:\n\n1. **Tara",
+   "ntok": 32
+  },
+  {
+   "i": 7,
+   "which": "swap",
+   "target": "Tara is a torppus.",
+   "pred": "tara is a timpus.",
+   "ok": false,
+   "out": "To determine whether Tara is a timpus or a torppus, let's analyze the given information step by step:\n\n1. **Tara is",
+   "ntok": 32
+  },
+  {
+   "i": 8,
+   "which": "orig",
+   "target": "Pia is a zhorpus.",
+   "pred": "pia is a jompus.",
+   "ok": false,
+   "out": "To determine whether Pia is a jompus or zhorpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 9,
+   "which": "swap",
+   "target": "Pia is a zhorpus.",
+   "pred": "pia is a zhorpus.",
+   "ok": true,
+   "out": "To determine whether Pia is a zhorpus or jompus, let's analyze the given information:\n\n#### 3",
+   "ntok": 26
+  },
+  {
+   "i": 10,
+   "which": "orig",
+   "target": "Jack is a morppus.",
+   "pred": "jack is a morppus.",
+   "ok": true,
+   "out": "To determine whether Jack is a morppus or a zamppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 11,
+   "which": "swap",
+   "target": "Jack is a morppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 12,
+   "which": "orig",
+   "target": "Rosa is a urppus.",
+   "pred": "rosa is a lorpus.",
+   "ok": false,
+   "out": "To determine whether Rosa is a lorpus or a urppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 13,
+   "which": "swap",
+   "target": "Rosa is a urppus.",
+   "pred": "rosa is a lorpus.",
+   "ok": false,
+   "out": "To determine whether Rosa is a lorpus, we need to analyze the relationships given:\n\n#### 1",
+   "ntok": 22
+  },
+  {
+   "i": 14,
+   "which": "orig",
+   "target": "Gia is a sterpus.",
+   "pred": "gia is a sterpus.",
+   "ok": true,
+   "out": "To determine whether Gia is a sterpus or a quorppus, let's analyze the relationships step by step:\n\n1. **Gia is",
+   "ntok": 32
+  },
+  {
+   "i": 15,
+   "which": "swap",
+   "target": "Gia is a sterpus.",
+   "pred": "gia is a quorppus.",
+   "ok": false,
+   "out": "To determine whether Gia is a quorppus or a sterpus, let's analyze the relationships step by step:\n\n1. **Gia is",
+   "ntok": 32
+  },
+  {
+   "i": 16,
+   "which": "orig",
+   "target": "Uma is a vorppus.",
+   "pred": "snerpus is a sterpus.",
+   "ok": false,
+   "out": "To determine whether Uma is a vorppus, we need to analyze the relationships given:\n\n1. **Every snerpus is a sterpus**\n2",
+   "ntok": 32
+  },
+  {
+   "i": 17,
+   "which": "swap",
+   "target": "Uma is a vorppus.",
+   "pred": "uma is a zorppus.",
+   "ok": false,
+   "out": "To determine whether Uma is a zorppus, we need to analyze the given information step by step.\n\n1. **Identify the relationships:**\n",
+   "ntok": 32
+  },
+  {
+   "i": 18,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": "To determine whether Ned is a lumppus or scrompus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 19,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a scrompus.",
+   "ok": false,
+   "out": "To determine whether Ned is a scrompus or lumppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 20,
+   "which": "orig",
+   "target": "Zane is a tumpus.",
+   "pred": "zane is a zhorpus.",
+   "ok": false,
+   "out": "To determine whether Zane is a zhorpus or tumpus, let's analyze the given information step by step:\n\n1. **Zane is",
+   "ntok": 32
+  },
+  {
+   "i": 21,
+   "which": "swap",
+   "target": "Zane is a tumpus.",
+   "pred": "zane is a yel.",
+   "ok": false,
+   "out": "To determine whether Zane is a tumpus or zhorpus, let's analyze the given information:\n\n1. **Zane is a yel",
+   "ntok": 32
+  },
+  {
+   "i": 22,
+   "which": "orig",
+   "target": "Sam is a numpus.",
+   "pred": "sam is a dreppus.",
+   "ok": false,
+   "out": "To determine whether Sam is a numpus or storpus, let's analyze the given information:\n\n1. **Sam is a dreppus**:",
+   "ntok": 32
+  },
+  {
+   "i": 23,
+   "which": "swap",
+   "target": "Sam is a numpus.",
+   "pred": "sam is a dreppus.",
+   "ok": false,
+   "out": "To determine if Sam is a storpus, let's analyze the given information:\n\n1. **Sam is a dreppus**:\n   -",
+   "ntok": 31
+  },
+  {
+   "i": 24,
+   "which": "orig",
+   "target": "Ben is a grimpus.",
+   "pred": "ben is a rompus.",
+   "ok": false,
+   "out": "To determine whether Ben is a rompus or grimpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 24
+  },
+  {
+   "i": 25,
+   "which": "swap",
+   "target": "Ben is a grimpus.",
+   "pred": "ben is a grimpus.",
+   "ok": true,
+   "out": "To determine whether Ben is a grimpus or a rompus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 26,
+   "which": "orig",
+   "target": "Pia is a flimpus.",
+   "pred": "pia is a mor.",
+   "ok": false,
+   "out": "To determine whether Pia is a flimpus or shumpus, let's break down the information given:\n\n1. **Pia is a mor",
+   "ntok": 32
+  },
+  {
+   "i": 27,
+   "which": "swap",
+   "target": "Pia is a flimpus.",
+   "pred": "pia is a shumpus.",
+   "ok": false,
+   "out": "To determine whether Pia is a shumpus or a flimpus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 27
+  },
+  {
+   "i": 28,
+   "which": "orig",
+   "target": "Eli is a bompus.",
+   "pred": "eli is a sterpus.",
+   "ok": false,
+   "out": "To determine whether Eli is a sterpus or bompus, let's analyze the given information:\n\n#### 1",
+   "ntok": 23
+  },
+  {
+   "i": 29,
+   "which": "swap",
+   "target": "Eli is a bompus.",
+   "pred": "vorppus is a vump.",
+   "ok": false,
+   "out": "To determine whether Eli is a bompus or sterpus, let's break down the information given:\n\n1. **Every vorppus is a vump",
+   "ntok": 32
+  },
+  {
+   "i": 30,
+   "which": "orig",
+   "target": "Wade is a sorppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 31,
+   "which": "swap",
+   "target": "Wade is a sorppus.",
+   "pred": "chorpus is a ker.",
+   "ok": false,
+   "out": "To determine whether Wade is a tumpus, we need to analyze the given information step by step:\n\n1. **Every chorpus is a ker",
+   "ntok": 32
+  },
+  {
+   "i": 32,
+   "which": "orig",
+   "target": "Dan is a blorpus.",
+   "pred": "dan is a yelpus.",
+   "ok": false,
+   "out": "To determine whether Dan is a yelpus or blorpus, let's analyze the given information:\n\n1. **Fompus to Blorpus",
+   "ntok": 32
+  },
+  {
+   "i": 33,
+   "which": "swap",
+   "target": "Dan is a blorpus.",
+   "pred": "dan is a blorpus.",
+   "ok": true,
+   "out": "To determine whether Dan is a blorpus or yelpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 25
+  },
+  {
+   "i": 34,
+   "which": "orig",
+   "target": "Luca is a lumppus.",
+   "pred": "luca is a lumppus.",
+   "ok": true,
+   "out": "To determine whether Luca is a lumppus or yelpus, let's break down the information given:\n\n1. **Looks at the given relationships",
+   "ntok": 32
+  },
+  {
+   "i": 35,
+   "which": "swap",
+   "target": "Luca is a lumppus.",
+   "pred": "luca is a yelpus.",
+   "ok": false,
+   "out": "To determine whether Luca is a yelpus or a lumppus, let's break down the information given:\n\n1. **Locus of Classes:",
+   "ntok": 32
+  },
+  {
+   "i": 36,
+   "which": "orig",
+   "target": "Luca is a impus.",
+   "pred": "grompus is a rempus.",
+   "ok": false,
+   "out": "To determine whether Luca is a grompus, we need to analyze the relationships given:\n\n1. **Every grompus is a rempus**\n2",
+   "ntok": 32
+  },
+  {
+   "i": 37,
+   "which": "swap",
+   "target": "Luca is a impus.",
+   "pred": "luca is a y.",
+   "ok": false,
+   "out": "To determine whether Luca is a grompus or an impus, let's analyze the relationships step by step:\n\n1. **Luca is a y",
+   "ntok": 32
+  },
+  {
+   "i": 38,
+   "which": "orig",
+   "target": "Gia is a vumpus.",
+   "pred": "vorppus is a ter.",
+   "ok": false,
+   "out": "To determine whether Gia is a vumpus, let's analyze the given information step by step:\n\n1. **Every vorppus is a ter",
+   "ntok": 32
+  },
+  {
+   "i": 39,
+   "which": "swap",
+   "target": "Gia is a vumpus.",
+   "pred": "gia is a vumpus.",
+   "ok": true,
+   "out": "To determine whether Gia is a vumpus or a zamppus, let's break down the relationships step by step:\n\n1. **Gia",
+   "ntok": 32
+  },
+  {
+   "i": 40,
+   "which": "orig",
+   "target": "Luca is a felpus.",
+   "pred": "luca is a felpus.",
+   "ok": true,
+   "out": "To determine whether Luca is a felpus or morppus, let's analyze the given information:\n\n1. **Felpus**: Every yel",
+   "ntok": 32
+  },
+  {
+   "i": 41,
+   "which": "swap",
+   "target": "Luca is a felpus.",
+   "pred": "luca is a felpus.",
+   "ok": true,
+   "out": "To determine whether Luca is a felpus, we need to analyze the relationships given:\n\n1. **Felpus**: Every\n#### 2",
+   "ntok": 31
+  },
+  {
+   "i": 42,
+   "which": "orig",
+   "target": "Wade is a moppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 43,
+   "which": "swap",
+   "target": "Wade is a moppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 44,
+   "which": "orig",
+   "target": "Maya is a jompus.",
+   "pred": "maya is a jompus.",
+   "ok": true,
+   "out": "To determine whether Maya is a jompus or chorpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 25
+  },
+  {
+   "i": 45,
+   "which": "swap",
+   "target": "Maya is a jompus.",
+   "pred": "maya is a chorpus.",
+   "ok": false,
+   "out": "To determine whether Maya is a chorpus or jompus, let's analyze the given information:\n\n#### 3",
+   "ntok": 25
+  },
+  {
+   "i": 46,
+   "which": "orig",
+   "target": "Umar is a numpus.",
+   "pred": "umar is a rorppus.",
+   "ok": false,
+   "out": "To determine whether Umar is a rorppus or numpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 26
+  },
+  {
+   "i": 47,
+   "which": "swap",
+   "target": "Umar is a numpus.",
+   "pred": "umar is a numpus.",
+   "ok": true,
+   "out": "To determine whether Umar is a numpus or rorppus, let's analyze the given information:\n\n#### 3",
+   "ntok": 26
+  },
+  {
+   "i": 48,
+   "which": "orig",
+   "target": "Noah is a sorppus.",
+   "pred": "noah is a **srempus**.\n#### 6",
+   "ok": false,
+   "out": "Noah is a **srempus**.\n#### 6",
+   "ntok": 13
+  },
+  {
+   "i": 49,
+   "which": "swap",
+   "target": "Noah is a sorppus.",
+   "pred": "noah is a **vumpus**.\n#### 5",
+   "ok": false,
+   "out": "Noah is a **vumpus**.\n#### 5",
+   "ntok": 13
+  },
+  {
+   "i": 50,
+   "which": "orig",
+   "target": "Jack is a hilpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 51,
+   "which": "swap",
+   "target": "Jack is a hilpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 52,
+   "which": "orig",
+   "target": "Seth is a vumpus.",
+   "pred": "seth is a vumpus.",
+   "ok": true,
+   "out": "To determine whether Seth is a vumpus or jompus, let's analyze the given information step by step:\n\n1. **Every shumpus",
+   "ntok": 32
+  },
+  {
+   "i": 53,
+   "which": "swap",
+   "target": "Seth is a vumpus.",
+   "pred": "seth is a jompus.",
+   "ok": false,
+   "out": "To determine whether Seth is a jompus or vumpus, let's analyze the given information step by step:\n\n1. **Every shumpus",
+   "ntok": 32
+  },
+  {
+   "i": 54,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "max is a rompus.",
+   "ok": true,
+   "out": "To determine whether Max is a rompus or zamppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 24
+  },
+  {
+   "i": 55,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "max is a torppus.",
+   "ok": false,
+   "out": "To determine whether Max is a zamppus or rompus, let's analyze the given information:\n\n1. **Max is a torppus**:",
+   "ntok": 32
+  },
+  {
+   "i": 56,
+   "which": "orig",
+   "target": "Zane is a vropus.",
+   "pred": "zane is a vropus.",
+   "ok": true,
+   "out": "To determine whether Zane is a vropus or rorppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 27
+  },
+  {
+   "i": 57,
+   "which": "swap",
+   "target": "Zane is a vropus.",
+   "pred": "zane is a rorppus.",
+   "ok": false,
+   "out": "To determine whether Zane is a rorppus or vropus, let's break down the information given:\n\n1. **Rempus**:",
+   "ntok": 33
+  },
+  {
+   "i": 58,
+   "which": "orig",
+   "target": "Quinn is a jompus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 59,
+   "which": "swap",
+   "target": "Quinn is a jompus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 60,
+   "which": "orig",
+   "target": "Ada is a sorppus.",
+   "pred": "ada is a bompus.",
+   "ok": false,
+   "out": "To determine whether Ada is a bompus or a sorppus, let's analyze the given information step by step:\n\n1. **Ada is",
+   "ntok": 32
+  },
+  {
+   "i": 61,
+   "which": "swap",
+   "target": "Ada is a sorppus.",
+   "pred": "ada is a bompus.",
+   "ok": false,
+   "out": "To determine whether Ada is a bompus, we need to analyze the given information step by step.\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 62,
+   "which": "orig",
+   "target": "Yara is a lempus.",
+   "pred": "yara is a yelpus.",
+   "ok": false,
+   "out": "To determine whether Yara is a yelpus or lempus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 63,
+   "which": "swap",
+   "target": "Yara is a lempus.",
+   "pred": "yara is a lempus.",
+   "ok": true,
+   "out": "To determine whether Yara is a lempus or yelpus, let's analyze the given information:\n\n- **Yara** is described as a",
+   "ntok": 32
+  },
+  {
+   "i": 64,
+   "which": "orig",
+   "target": "Max is a porppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 65,
+   "which": "swap",
+   "target": "Max is a porppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 66,
+   "which": "orig",
+   "target": "Vera is a gerpus.",
+   "pred": "vera is a g.",
+   "ok": false,
+   "out": "To determine whether Vera is a gerpus or a felpus, let's analyze the given information step by step:\n\n1. **Vera is a g",
+   "ntok": 32
+  },
+  {
+   "i": 67,
+   "which": "swap",
+   "target": "Vera is a gerpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 68,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 69,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 70,
+   "which": "orig",
+   "target": "Rosa is a yelpus.",
+   "pred": "rosa is a jor.",
+   "ok": false,
+   "out": "To determine whether Rosa is a chorpus or yelpus, let's break down the information given:\n\n1. **Rosa is a jor",
+   "ntok": 32
+  },
+  {
+   "i": 71,
+   "which": "swap",
+   "target": "Rosa is a yelpus.",
+   "pred": "rosa is a j.",
+   "ok": false,
+   "out": "To determine whether Rosa is a yelpus or a chorpus, let's break down the information given:\n\n1. **Rosa is a j",
+   "ntok": 32
+  },
+  {
+   "i": 72,
+   "which": "orig",
+   "target": "Yara is a kerpus.",
+   "pred": "yara is a kerpus.",
+   "ok": true,
+   "out": "To determine whether Yara is a kerpus or lumppus, let's analyze the given information step by step:\n\n1. **Yara is a",
+   "ntok": 32
+  },
+  {
+   "i": 73,
+   "which": "swap",
+   "target": "Yara is a kerpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 74,
+   "which": "orig",
+   "target": "Yara is a shumpus.",
+   "pred": "yara is a lorp.",
+   "ok": false,
+   "out": "To determine whether Yara is a shumpus or a terpus, let's analyze the given information:\n\n1. **Yara is a lorp",
+   "ntok": 32
+  },
+  {
+   "i": 75,
+   "which": "swap",
+   "target": "Yara is a shumpus.",
+   "pred": "yara is a lorpus.",
+   "ok": false,
+   "out": "To determine whether Yara is a terpus or shumpus, let's analyze the given information:\n\n1. **Yara is a lorpus",
+   "ntok": 32
+  },
+  {
+   "i": 76,
+   "which": "orig",
+   "target": "Noah is a vorppus.",
+   "pred": "noah is a l.",
+   "ok": false,
+   "out": "To determine whether Noah is a xorppus or vorppus, let's break down the information given:\n\n1. **Noah is a l",
+   "ntok": 32
+  },
+  {
+   "i": 77,
+   "which": "swap",
+   "target": "Noah is a vorppus.",
+   "pred": "noah is a l.",
+   "ok": false,
+   "out": "To determine whether Noah is a vorppus or xorppus, let's break down the information given:\n\n1. **Noah is a l",
+   "ntok": 32
+  },
+  {
+   "i": 78,
+   "which": "orig",
+   "target": "Rex is a lempus.",
+   "pred": "urppus is a y.",
+   "ok": false,
+   "out": "To determine whether Rex is a urppus or lempus, let's analyze the given information:\n\n1. **Every urppus is a y",
+   "ntok": 32
+  },
+  {
+   "i": 79,
+   "which": "swap",
+   "target": "Rex is a lempus.",
+   "pred": "rex is a lempus.",
+   "ok": true,
+   "out": "To determine whether Rex is a lempus or an urppus, let's analyze the given information:\n\n1. **Every storpus is a",
+   "ntok": 32
+  },
+  {
+   "i": 80,
+   "which": "orig",
+   "target": "Xena is a worppus.",
+   "pred": "xena is a sterpus.",
+   "ok": false,
+   "out": "To determine whether Xena is a worppus, let's analyze the given information:\n\n1. **Xena is a sterpus**:\n  ",
+   "ntok": 31
+  },
+  {
+   "i": 81,
+   "which": "swap",
+   "target": "Xena is a worppus.",
+   "pred": "xena is a ster.",
+   "ok": false,
+   "out": "To determine whether Xena is a worppus or moppus, let's break down the information given:\n\n1. **Xena is a ster",
+   "ntok": 32
+  },
+  {
+   "i": 82,
+   "which": "orig",
+   "target": "Rex is a jompus.",
+   "pred": "vumpus is a grompus.",
+   "ok": false,
+   "out": "To determine whether Rex is a **blorpus**, let's analyze the given information:\n\n1. **Every vumpus is a grompus",
+   "ntok": 32
+  },
+  {
+   "i": 83,
+   "which": "swap",
+   "target": "Rex is a jompus.",
+   "pred": "rex is a quorpp.",
+   "ok": false,
+   "out": "To determine whether Rex is a blorpus or jompus, let's analyze the given information:\n\n1. **Rex is a quorpp",
+   "ntok": 32
+  },
+  {
+   "i": 84,
+   "which": "orig",
+   "target": "Olga is a snerpus.",
+   "pred": "olga is a rempus.",
+   "ok": false,
+   "out": "To determine whether Olga is a lumppus or a snerpus, let's analyze the given information:\n\n1. **Olga is a rempus",
+   "ntok": 32
+  },
+  {
+   "i": 85,
+   "which": "swap",
+   "target": "Olga is a snerpus.",
+   "pred": "olga is a rempus.",
+   "ok": false,
+   "out": "To determine if Olga is a snerpus or lumppus, let's analyze the given information:\n\n1. **Olga is a rempus**",
+   "ntok": 32
+  },
+  {
+   "i": 86,
+   "which": "orig",
+   "target": "Tara is a terpus.",
+   "pred": "brimpus is a t.",
+   "ok": false,
+   "out": "To determine whether Tara is a grimpus, let's analyze the given information step by step:\n\n1. **Every brimpus is a t",
+   "ntok": 32
+  },
+  {
+   "i": 87,
+   "which": "swap",
+   "target": "Tara is a terpus.",
+   "pred": "tara is a terpus.",
+   "ok": true,
+   "out": "To determine whether Tara is a terpus or grimpus, let's analyze the given information step by step:\n\n1. **Every tumpus",
+   "ntok": 32
+  },
+  {
+   "i": 88,
+   "which": "orig",
+   "target": "Luca is a storpus.",
+   "pred": "luca is a kerpus.",
+   "ok": false,
+   "out": "To determine whether Luca is a zumpus or storpus, let's analyze the given information:\n\n1. **Luca is a kerpus**",
+   "ntok": 32
+  },
+  {
+   "i": 89,
+   "which": "swap",
+   "target": "Luca is a storpus.",
+   "pred": "luca is a storpus.",
+   "ok": true,
+   "out": "To determine whether Luca is a storpus or zumpus, let's analyze the given information:\n\n1. **Every zorppus is a",
+   "ntok": 32
+  },
+  {
+   "i": 90,
+   "which": "orig",
+   "target": "Uma is a humppus.",
+   "pred": "uma is a porppus.",
+   "ok": false,
+   "out": "To determine whether Uma is a humppus, we need to analyze the relationships given:\n\n1. **Uma is a porppus** (a",
+   "ntok": 32
+  },
+  {
+   "i": 91,
+   "which": "swap",
+   "target": "Uma is a humppus.",
+   "pred": "uma is a bompus.",
+   "ok": false,
+   "out": "To determine whether Uma is a bompus, we need to analyze the relationships given:\n\n1. **Every morppus is a\n#### 3",
+   "ntok": 31
+  },
+  {
+   "i": 92,
+   "which": "orig",
+   "target": "Tom is a impus.",
+   "pred": "tom is a **sterpus**.\n#### sterpus",
+   "ok": false,
+   "out": "Tom is a **sterpus**.\n#### sterpus",
+   "ntok": 11
+  },
+  {
+   "i": 93,
+   "which": "swap",
+   "target": "Tom is a impus.",
+   "pred": "tom is a **sterpus**.\n#### sterpus",
+   "ok": false,
+   "out": "Tom is a **sterpus**.\n#### sterpus",
+   "ntok": 11
+  },
+  {
+   "i": 94,
+   "which": "orig",
+   "target": "Gia is a dreppus.",
+   "pred": "gia is a bompus.",
+   "ok": false,
+   "out": "To determine whether Gia is a dreppus, let's analyze the given information step by step:\n\n1. **Gia is a bompus**",
+   "ntok": 32
+  },
+  {
+   "i": 95,
+   "which": "swap",
+   "target": "Gia is a dreppus.",
+   "pred": "gia is a norppus.",
+   "ok": false,
+   "out": "To determine whether Gia is a norppus or dreppus, let's analyze the given information step by step:\n\n1. **Gia is",
+   "ntok": 32
+  },
+  {
+   "i": 96,
+   "which": "orig",
+   "target": "Zoe is a crimpus.",
+   "pred": "zoe is a crimpus.",
+   "ok": true,
+   "out": "To determine whether Zoe is a crimpus or grompus, let's analyze the given information step by step:\n\n1. **Zoe is a",
+   "ntok": 32
+  },
+  {
+   "i": 97,
+   "which": "swap",
+   "target": "Zoe is a crimpus.",
+   "pred": "zoe is a grompus.",
+   "ok": false,
+   "out": "To determine whether Zoe is a grompus or crimpus, let's analyze the given information step by step:\n\n1. **Zoe is a",
+   "ntok": 32
+  },
+  {
+   "i": 98,
+   "which": "orig",
+   "target": "Ned is a flimpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 99,
+   "which": "swap",
+   "target": "Ned is a flimpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 100,
+   "which": "orig",
+   "target": "Quinn is a jorppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 101,
+   "which": "swap",
+   "target": "Quinn is a jorppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 102,
+   "which": "orig",
+   "target": "Quinn is a vumpus.",
+   "pred": "quinn is a quorppus.",
+   "ok": false,
+   "out": "To determine whether Quinn is a quorppus or vumpus, let's analyze the relationships step by step:\n\n1. **Quinn is a",
+   "ntok": 32
+  },
+  {
+   "i": 103,
+   "which": "swap",
+   "target": "Quinn is a vumpus.",
+   "pred": "quinn is a vumpus.",
+   "ok": true,
+   "out": "To determine whether Quinn is a vumpus, we need to analyze the relationships given:\n\n#### 1",
+   "ntok": 22
+  },
+  {
+   "i": 104,
+   "which": "orig",
+   "target": "Liam is a morppus.",
+   "pred": "liam is a xorppus.",
+   "ok": false,
+   "out": "To determine whether Liam is a xorppus or morppus, let's break down the information given:\n\n#### 1\n#### 1",
+   "ntok": 32
+  },
+  {
+   "i": 105,
+   "which": "swap",
+   "target": "Liam is a morppus.",
+   "pred": "liam is a morppus.",
+   "ok": true,
+   "out": "To determine if Liam is a morppus or xorppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 27
+  },
+  {
+   "i": 106,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a blorpus.",
+   "ok": false,
+   "out": "To determine whether Ned is a blorpus or lumppus, let's analyze the given information:\n\n#### 3",
+   "ntok": 25
+  },
+  {
+   "i": 107,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": "To determine whether Ned is a lumppus or a blorpus, let's break down the information given:\n\n1. **Every wumpus is",
+   "ntok": 32
+  },
+  {
+   "i": 108,
+   "which": "orig",
+   "target": "Eli is a yelpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 109,
+   "which": "swap",
+   "target": "Eli is a yelpus.",
+   "pred": "eli is a k.",
+   "ok": false,
+   "out": "To determine whether Eli is a yelpus or vumpus, let's analyze the relationships step by step:\n\n1. **Eli is a k",
+   "ntok": 32
+  },
+  {
+   "i": 110,
+   "which": "orig",
+   "target": "Vera is a rempus.",
+   "pred": "vera is a rempus.",
+   "ok": true,
+   "out": "To determine whether Vera is a rempus or gwompus, let's analyze the given information step by step:\n\n1. **Vera is a",
+   "ntok": 32
+  },
+  {
+   "i": 111,
+   "which": "swap",
+   "target": "Vera is a rempus.",
+   "pred": "vera is a gwompus.",
+   "ok": false,
+   "out": "To determine whether Vera is a gwompus or rempus, let's analyze the given information step by step:\n\n1. **Vera is a",
+   "ntok": 32
+  },
+  {
+   "i": 112,
+   "which": "orig",
+   "target": "Finn is a quamppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 113,
+   "which": "swap",
+   "target": "Finn is a quamppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 114,
+   "which": "orig",
+   "target": "Wade is a terpus.",
+   "pred": "wade is a vrop.",
+   "ok": false,
+   "out": "To determine whether Wade is a terpus or an impus, let's analyze the relationships step by step:\n\n1. **Wade is a vrop",
+   "ntok": 32
+  },
+  {
+   "i": 115,
+   "which": "swap",
+   "target": "Wade is a terpus.",
+   "pred": "wade is a terpus.",
+   "ok": true,
+   "out": "To determine whether Wade is a terpus, we need to analyze the relationships given:\n\n#### 3",
+   "ntok": 21
+  },
+  {
+   "i": 116,
+   "which": "orig",
+   "target": "Seth is a grompus.",
+   "pred": "seth is a sorppus.",
+   "ok": false,
+   "out": "To determine whether Seth is a sorppus or grompus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 117,
+   "which": "swap",
+   "target": "Seth is a grompus.",
+   "pred": "seth is a grompus.",
+   "ok": true,
+   "out": "To determine whether Seth is a grompus or sorppus, let's analyze the given information step by step:\n\n1. **Every**\n####",
+   "ntok": 31
+  },
+  {
+   "i": 118,
+   "which": "orig",
+   "target": "Jack is a lempus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 119,
+   "which": "swap",
+   "target": "Jack is a lempus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 120,
+   "which": "orig",
+   "target": "Ivy is a storpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 121,
+   "which": "swap",
+   "target": "Ivy is a storpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 122,
+   "which": "orig",
+   "target": "Ivy is a kerpus.",
+   "pred": "ivy is a wor.",
+   "ok": false,
+   "out": "To determine if Ivy is a rempus or kerpus, let's break down the relationships step by step:\n\n1. **Ivy is a wor",
+   "ntok": 32
+  },
+  {
+   "i": 123,
+   "which": "swap",
+   "target": "Ivy is a kerpus.",
+   "pred": "ivy is a wor.",
+   "ok": false,
+   "out": "To determine whether Ivy is a kerpus or rempus, let's break down the relationships step by step:\n\n1. **Ivy is a wor",
+   "ntok": 32
+  },
+  {
+   "i": 124,
+   "which": "orig",
+   "target": "Jude is a hilpus.",
+   "pred": "jude is a t.",
+   "ok": false,
+   "out": "To determine whether Jude is a hilpus or urppus, let's analyze the given information step by step:\n\n1. **Jude is a t",
+   "ntok": 32
+  },
+  {
+   "i": 125,
+   "which": "swap",
+   "target": "Jude is a hilpus.",
+   "pred": "jude is a t.",
+   "ok": false,
+   "out": "To determine whether Jude is a urppus or hilpus, let's analyze the given information step by step:\n\n1. **Jude is a t",
+   "ntok": 32
+  },
+  {
+   "i": 126,
+   "which": "orig",
+   "target": "Ben is a gwompus.",
+   "pred": "ben is a gwompus.",
+   "ok": true,
+   "out": "To determine whether Ben is a gwompus, we need to analyze the given information step by step.\n\n#### 3",
+   "ntok": 26
+  },
+  {
+   "i": 127,
+   "which": "swap",
+   "target": "Ben is a gwompus.",
+   "pred": "ben is a gwompus.",
+   "ok": true,
+   "out": "To determine whether Ben is a gwompus or humppus, let's analyze the given information step by step:\n\n1. **Ben is a",
+   "ntok": 32
+  },
+  {
+   "i": 128,
+   "which": "orig",
+   "target": "Vera is a dreppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 129,
+   "which": "swap",
+   "target": "Vera is a dreppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 130,
+   "which": "orig",
+   "target": "Xena is a norppus.",
+   "pred": "xena is a norppus.",
+   "ok": true,
+   "out": "To determine whether Xena is a norppus or a\n#### 3",
+   "ntok": 16
+  },
+  {
+   "i": 131,
+   "which": "swap",
+   "target": "Xena is a norppus.",
+   "pred": "xena is a chorp.",
+   "ok": false,
+   "out": "To determine whether Xena is a klorpus or norppus, let's analyze the given information:\n\n1. **Xena is a chorp",
+   "ntok": 32
+  },
+  {
+   "i": 132,
+   "which": "orig",
+   "target": "Ada is a urppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 133,
+   "which": "swap",
+   "target": "Ada is a urppus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 134,
+   "which": "orig",
+   "target": "Noah is a grompus.",
+   "pred": "noah is a grompus.",
+   "ok": true,
+   "out": "To determine whether Noah is a grompus or zorppus, let's analyze the given information:\n\n#### 2",
+   "ntok": 26
+  },
+  {
+   "i": 135,
+   "which": "swap",
+   "target": "Noah is a grompus.",
+   "pred": "noah is a **grompus**.\n#### 2",
+   "ok": false,
+   "out": "Noah is a **grompus**.\n#### 2",
+   "ntok": 13
+  },
+  {
+   "i": 136,
+   "which": "orig",
+   "target": "Gia is a rorppus.",
+   "pred": "gia is a rorppus.",
+   "ok": true,
+   "out": "To determine whether Gia is a rorppus or a sterpus, let's analyze the given information step by step:\n\n1. **Every sh",
+   "ntok": 32
+  },
+  {
+   "i": 137,
+   "which": "swap",
+   "target": "Gia is a rorppus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 138,
+   "which": "orig",
+   "target": "Max is a shumpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 139,
+   "which": "swap",
+   "target": "Max is a shumpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 140,
+   "which": "orig",
+   "target": "Xena is a vropus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 141,
+   "which": "swap",
+   "target": "Xena is a vropus.",
+   "pred": "xena is a gw.",
+   "ok": false,
+   "out": "To determine whether Xena is a gerpus or a vropus, let's analyze the given information:\n\n1. **Xena is a gw",
+   "ntok": 32
+  },
+  {
+   "i": 142,
+   "which": "orig",
+   "target": "Sally is a jompus.",
+   "pred": "sally is a vorppus.",
+   "ok": false,
+   "out": "To determine whether Sally is a vorppus or jompus, let's analyze the given information:\n\n#### 3",
+   "ntok": 25
+  },
+  {
+   "i": 143,
+   "which": "swap",
+   "target": "Sally is a jompus.",
+   "pred": "vorppus is a d.",
+   "ok": false,
+   "out": "To determine whether Sally is a vorppus, we need to analyze the given information step by step:\n\n1. **Every vorppus is a d",
+   "ntok": 32
+  },
+  {
+   "i": 144,
+   "which": "orig",
+   "target": "Noah is a rempus.",
+   "pred": "snerpus is a flimpus.",
+   "ok": false,
+   "out": "To determine whether Noah is a rempus, let's analyze the given information:\n\n1. **Every snerpus is a flimpus**\n2.",
+   "ntok": 32
+  },
+  {
+   "i": 145,
+   "which": "swap",
+   "target": "Noah is a rempus.",
+   "pred": "noah is a rempus.",
+   "ok": true,
+   "out": "To determine whether Noah is a rempus or terpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 23
+  },
+  {
+   "i": 146,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 147,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "max is a chorpus.",
+   "ok": false,
+   "out": "To determine whether Max is a chorpus or rompus, let's analyze the given information:\n\n#### 3",
+   "ntok": 24
+  },
+  {
+   "i": 148,
+   "which": "orig",
+   "target": "Cleo is a urppus.",
+   "pred": "cleo is a urppus.",
+   "ok": true,
+   "out": "To determine whether Cleo is a urppus or scrompus, let's analyze the relationships step by step:\n\n1. **Cleo** is",
+   "ntok": 32
+  },
+  {
+   "i": 149,
+   "which": "swap",
+   "target": "Cleo is a urppus.",
+   "pred": "cleo is a v.",
+   "ok": false,
+   "out": "To determine whether Cleo is a scrompus or a urppus, let's analyze the given information:\n\n1. **Cleo is a v",
+   "ntok": 32
+  },
+  {
+   "i": 150,
+   "which": "orig",
+   "target": "Wade is a numpus.",
+   "pred": "wade is a numpus.",
+   "ok": true,
+   "out": "To determine whether Wade is a numpus, we need to analyze the given information step by step:\n\n1. **Every urppus is a\n####",
+   "ntok": 32
+  },
+  {
+   "i": 151,
+   "which": "swap",
+   "target": "Wade is a numpus.",
+   "pred": "wade is a numpus.",
+   "ok": true,
+   "out": "To determine whether Wade is a numpus or a zumpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 152,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a porppus.",
+   "ok": false,
+   "out": "To determine whether Vera is a porppus or zumpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 153,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a zumpus.",
+   "ok": true,
+   "out": "To determine whether Vera is a zumpus or porppus, let's break down the information given:\n\n#### 1\n#### 1",
+   "ntok": 30
+  },
+  {
+   "i": 154,
+   "which": "orig",
+   "target": "Eve is a bompus.",
+   "pred": "blorpus is a jompus.",
+   "ok": false,
+   "out": "To determine whether Eve is a bompus, let's analyze the relationships given:\n\n1. **Every blorpus is a jompus**\n2.",
+   "ntok": 32
+  },
+  {
+   "i": 155,
+   "which": "swap",
+   "target": "Eve is a bompus.",
+   "pred": "eve is a bompus.",
+   "ok": true,
+   "out": "To determine whether Eve is a bompus or a vropus, let's analyze the given information step by step:\n\n1. **Every blorpus",
+   "ntok": 32
+  },
+  {
+   "i": 156,
+   "which": "orig",
+   "target": "Nora is a morppus.",
+   "pred": "nora is a morppus.",
+   "ok": true,
+   "out": "To determine whether Nora is a morppus or grompus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 157,
+   "which": "swap",
+   "target": "Nora is a morppus.",
+   "pred": "nora is a grompus.",
+   "ok": false,
+   "out": "To determine whether Nora is a grompus, we need to analyze the relationships given:\n\n#### 1",
+   "ntok": 23
+  },
+  {
+   "i": 158,
+   "which": "orig",
+   "target": "Quinn is a gwompus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 159,
+   "which": "swap",
+   "target": "Quinn is a gwompus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 160,
+   "which": "orig",
+   "target": "Pia is a storpus.",
+   "pred": "pia is a wumpus.",
+   "ok": false,
+   "out": "To determine whether Pia is a wumpus or a storpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 27
+  },
+  {
+   "i": 161,
+   "which": "swap",
+   "target": "Pia is a storpus.",
+   "pred": "pia is a storpus.",
+   "ok": true,
+   "out": "To determine whether Pia is a storpus or wumpus, let's analyze the given information:\n\n#### 3",
+   "ntok": 26
+  },
+  {
+   "i": 162,
+   "which": "orig",
+   "target": "Rex is a yumpus.",
+   "pred": "grompus is a gwom.",
+   "ok": false,
+   "out": "To determine whether Rex is a gwompus, we need to analyze the relationships given:\n\n1. **Every grompus is a gwom",
+   "ntok": 32
+  },
+  {
+   "i": 163,
+   "which": "swap",
+   "target": "Rex is a yumpus.",
+   "pred": "rex is a gwompus.",
+   "ok": false,
+   "out": "To determine whether Rex is a gwompus or yumpus, let's analyze the relationships step by step:\n\n1. **Grompus to",
+   "ntok": 32
+  },
+  {
+   "i": 164,
+   "which": "orig",
+   "target": "Sally is a lorpus.",
+   "pred": "sally is a ger.",
+   "ok": false,
+   "out": "To determine whether Sally is a terpus or lorpus, let's analyze the given information step by step:\n\n1. **Sally is a ger",
+   "ntok": 32
+  },
+  {
+   "i": 165,
+   "which": "swap",
+   "target": "Sally is a lorpus.",
+   "pred": "sally is a lorpus.",
+   "ok": true,
+   "out": "To determine whether Sally is a lorpus or a terpus, let's analyze the given information step by step:\n\n1. **Sally is a",
+   "ntok": 32
+  },
+  {
+   "i": 166,
+   "which": "orig",
+   "target": "Jude is a yumpus.",
+   "pred": "jude is a lempus.",
+   "ok": false,
+   "out": "To determine whether Jude is a lempus or yumpus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 167,
+   "which": "swap",
+   "target": "Jude is a yumpus.",
+   "pred": "jude is a yumpus.",
+   "ok": true,
+   "out": "To determine whether Jude is a yumpus or lempus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 168,
+   "which": "orig",
+   "target": "Seth is a humppus.",
+   "pred": "seth is a humppus.",
+   "ok": true,
+   "out": "To determine whether Seth is a humppus or shumpus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 169,
+   "which": "swap",
+   "target": "Seth is a humppus.",
+   "pred": "seth is a shumpus.",
+   "ok": false,
+   "out": "To determine whether Seth is a shumpus or humppus, let's analyze the relationships given:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 170,
+   "which": "orig",
+   "target": "Sally is a grompus.",
+   "pred": "sally is a grompus.",
+   "ok": true,
+   "out": "To determine whether Sally is a grompus or numpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 24
+  },
+  {
+   "i": 171,
+   "which": "swap",
+   "target": "Sally is a grompus.",
+   "pred": "sally is a numpus.",
+   "ok": false,
+   "out": "To determine whether Sally is a numpus or grompus, let's analyze the given information:\n\n#### 2",
+   "ntok": 24
+  },
+  {
+   "i": 172,
+   "which": "orig",
+   "target": "Max is a vorppus.",
+   "pred": "fompus is a rem.",
+   "ok": false,
+   "out": "To determine whether Max is a vorppus or fompus, let's analyze the given information:\n\n1. **Every fompus is a rem",
+   "ntok": 32
+  },
+  {
+   "i": 173,
+   "which": "swap",
+   "target": "Max is a vorppus.",
+   "pred": "max is a fompus.",
+   "ok": false,
+   "out": "To determine whether Max is a fompus or vorppus, let's analyze the given information:\n\n1. **Fompus**:\n  ",
+   "ntok": 31
+  },
+  {
+   "i": 174,
+   "which": "orig",
+   "target": "Vera is a brimpus.",
+   "pred": "vera is a zhorpus.",
+   "ok": false,
+   "out": "To determine whether Vera is a zhorpus or brimpus, let's analyze the given information step by step:\n\n1. **Vera is a",
+   "ntok": 32
+  },
+  {
+   "i": 175,
+   "which": "swap",
+   "target": "Vera is a brimpus.",
+   "pred": "vera is a brimpus.",
+   "ok": true,
+   "out": "To determine whether Vera is a brimpus or a shumpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 26
+  },
+  {
+   "i": 176,
+   "which": "orig",
+   "target": "Pia is a chorpus.",
+   "pred": "pia is a lempus.",
+   "ok": false,
+   "out": "To determine whether Pia is a lempus or a chorpus, let's analyze the given information step by step:\n\n1. **Pia",
+   "ntok": 32
+  },
+  {
+   "i": 177,
+   "which": "swap",
+   "target": "Pia is a chorpus.",
+   "pred": "pia is a chorpus.",
+   "ok": true,
+   "out": "To determine whether Pia is a chorpus or lempus, let's analyze the given information step by step:\n\n1. **Pia is",
+   "ntok": 32
+  },
+  {
+   "i": 178,
+   "which": "orig",
+   "target": "Zoe is a grimpus.",
+   "pred": "zoe is a yorppus.",
+   "ok": false,
+   "out": "To determine whether Zoe is a yorppus or a grimpus, let's analyze the relationships step by step:\n\n1. **Zoe",
+   "ntok": 32
+  },
+  {
+   "i": 179,
+   "which": "swap",
+   "target": "Zoe is a grimpus.",
+   "pred": "zoe is a grimpus.",
+   "ok": true,
+   "out": "To determine whether Zoe is a grimpus or yorppus, let's analyze the relationships step by step:\n\n1. **Zoe is",
+   "ntok": 32
+  },
+  {
+   "i": 180,
+   "which": "orig",
+   "target": "Kira is a porppus.",
+   "pred": "kira is a porppus.",
+   "ok": true,
+   "out": "To determine whether Kira is a porppus or felpus, let's analyze the given information step by step:\n\n1. **Kira is a",
+   "ntok": 32
+  },
+  {
+   "i": 181,
+   "which": "swap",
+   "target": "Kira is a porppus.",
+   "pred": "kira is a rempus.",
+   "ok": false,
+   "out": "To determine whether Kira is a felpus, we need to analyze the given information step by step:\n\n1. **Kira is a rempus**",
+   "ntok": 32
+  },
+  {
+   "i": 182,
+   "which": "orig",
+   "target": "Ava is a tumpus.",
+   "pred": "#### 2",
+   "ok": false,
+   "out": "#### 2",
+   "ntok": 3
+  },
+  {
+   "i": 183,
+   "which": "swap",
+   "target": "Ava is a tumpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 184,
+   "which": "orig",
+   "target": "Jack is a kerpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 185,
+   "which": "swap",
+   "target": "Jack is a kerpus.",
+   "pred": "#### 3",
+   "ok": false,
+   "out": "#### 3",
+   "ntok": 3
+  },
+  {
+   "i": 186,
+   "which": "orig",
+   "target": "Vera is a terpus.",
+   "pred": "vera is a terpus.",
+   "ok": true,
+   "out": "To determine whether Vera is a terpus or a zamppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 25
+  },
+  {
+   "i": 187,
+   "which": "swap",
+   "target": "Vera is a terpus.",
+   "pred": "vera is a zamppus.",
+   "ok": false,
+   "out": "To determine whether Vera is a zamppus or terpus, let's analyze the given information:\n\n#### 1",
+   "ntok": 24
+  },
+  {
+   "i": 188,
+   "which": "orig",
+   "target": "Umar is a chorpus.",
+   "pred": "umar is a sorppus.",
+   "ok": false,
+   "out": "To determine whether Umar is a sorppus or chorpus, let's analyze the given information:\n\n1. **Every chorpus is a",
+   "ntok": 32
+  },
+  {
+   "i": 189,
+   "which": "swap",
+   "target": "Umar is a chorpus.",
+   "pred": "umar is a chorpus.",
+   "ok": true,
+   "out": "To determine whether Umar is a chorpus or sorppus, let's analyze the given information:\n\n1. **Every chorpus is a",
+   "ntok": 32
+  },
+  {
+   "i": 190,
+   "which": "orig",
+   "target": "Uma is a quorppus.",
+   "pred": "uma is a gwompus.",
+   "ok": false,
+   "out": "To determine whether Uma is a gwompus, we need to analyze the given information step by step.\n\n### Step 1: Identify the Relations\n",
+   "ntok": 32
+  },
+  {
+   "i": 191,
+   "which": "swap",
+   "target": "Uma is a quorppus.",
+   "pred": "uma is a quorppus.",
+   "ok": true,
+   "out": "To determine whether Uma is a quorppus, we need to analyze the given information step by step.\n\n### Step 1: Identify the Relations\n",
+   "ntok": 32
+  },
+  {
+   "i": 192,
+   "which": "orig",
+   "target": "Rex is a quamppus.",
+   "pred": "rex is a norppus.",
+   "ok": false,
+   "out": "To determine whether Rex is a norppus or quamppus, let's break down the information given:\n\n1. **Every xorppus",
+   "ntok": 32
+  },
+  {
+   "i": 193,
+   "which": "swap",
+   "target": "Rex is a quamppus.",
+   "pred": "rex is a quamppus.",
+   "ok": true,
+   "out": "To determine whether Rex is a quamppus or norppus, let's break down the relationships step by step:\n\n1. **Rex is",
+   "ntok": 32
+  },
+  {
+   "i": 194,
+   "which": "orig",
+   "target": "Zane is a zorppus.",
+   "pred": "zane is a zorppus.",
+   "ok": true,
+   "out": "To determine whether Zane is a zorppus or a jompus, let's analyze the given information:\n\n1. **Zane is a",
+   "ntok": 32
+  },
+  {
+   "i": 195,
+   "which": "swap",
+   "target": "Zane is a zorppus.",
+   "pred": "zane is a lum.",
+   "ok": false,
+   "out": "To determine whether Zane is a jompus or zorppus, let's analyze the given information:\n\n1. **Zane is a lum",
+   "ntok": 32
+  },
+  {
+   "i": 196,
+   "which": "orig",
+   "target": "Rosa is a moppus.",
+   "pred": "rosa is a tor.",
+   "ok": false,
+   "out": "To determine whether Rosa is a fompus or a moppus, let's break down the information given:\n\n1. **Rosa is a tor",
+   "ntok": 32
+  },
+  {
+   "i": 197,
+   "which": "swap",
+   "target": "Rosa is a moppus.",
+   "pred": "rosa is a tor.",
+   "ok": false,
+   "out": "To determine whether Rosa is a moppus or a fompus, let's break down the information given:\n\n1. **Rosa is a tor",
+   "ntok": 32
+  },
+  {
+   "i": 198,
+   "which": "orig",
+   "target": "Nora is a worppus.",
+   "pred": "nora is a worppus.",
+   "ok": true,
+   "out": "To determine whether Nora is a worppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 22
+  },
+  {
+   "i": 199,
+   "which": "swap",
+   "target": "Nora is a worppus.",
+   "pred": "nora is a worppus.",
+   "ok": true,
+   "out": "To determine whether Nora is a worppus or xorppus, let's analyze the given information:\n\n#### 1",
+   "ntok": 27
+  }
+ ]
+}

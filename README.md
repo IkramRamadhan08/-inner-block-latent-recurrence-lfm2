@@ -55,6 +55,17 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 **Deltas (n500 confirm):** `full - direct = +0.076`, `full - noloop = +0.221`.  
 **Gate (n500):** `full > 0.555` PASS, `full-noloop >= 0.05` PASS, `zero collapse` PASS => **GREEN**.
 
+### Apple-to-apple controls (n100, CPU eval-only, same checkpoint/protocol)
+
+Eval-only on Kaggle CPU (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 selfix step0200`; mean computed from `HARD_VALID` n=100, no test leakage). This separates *same-checkpoint ablations* from a *separately finetuned direct baseline*.
+
+| Condition | n100 acc (200 rows) | n100 orig/swap | Notes |
+|---|---:|---:|---|
+| `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | Degenerate output (`avg_tokens=32.0`, 200/200 truncated); confirms dependence on real recurrent state, not static mean shortcut |
+| `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | `avg_tokens=23.61`, 97/200 truncated; apple-to-apple protocol baseline (n100 CPU run) |
+
+> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately). The n500 apple-to-apple CPU kernels were canceled before completion, so n500 apple-to-apple numbers are pending a resplit eval-only run.
+
 ### Mechanistic diagnostics
 
 - **Early-decode answer NLL by loop depth** (n100): `k=0: 9.575 -> k=2: 0.192 -> k=4: 0.091 -> k=6: 0.077 -> k=8: 0.075 -> k=10: 0.077` (sharp drop, then plateau).
@@ -70,7 +81,7 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 
 **Claimed (proof of concept):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100) and confirms at n500.
 
-**Scope / in progress:** validation currently centers on one task and model; apple-to-apple direct baselines and n500 multi-seed are underway. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
+**Scope / in progress:** validation currently centers on one task and model; n100 apple-to-apple controls are in (`mean_ablation` + `direct_finetuned`), while n500 apple-to-apple/multi-seed CPU kernels were canceled before completion and are being resplit into smaller eval-only runs. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
 
 ## Repository Structure
 

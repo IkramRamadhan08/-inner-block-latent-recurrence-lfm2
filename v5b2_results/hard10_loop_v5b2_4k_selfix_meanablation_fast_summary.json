@@ -1,0 +1,45 @@
+{
+ "exp": "hard10_loop_v5b2_4k_selfix_meanablation",
+ "seed": 123,
+ "best_step": 200,
+ "device": "cpu",
+ "gpu_name": "cpu",
+ "torch_version": "2.11.0+cpu",
+ "hyperparams": {
+  "k": 10,
+  "max_new": 32,
+  "max_prefix": 1024,
+  "loop_range": [
+   8,
+   15
+  ]
+ },
+ "v5b2_ckpt": "/kaggle/input/notebooks/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0200.pt",
+ "direct_finetuned_ckpt": "/tmp/hard10_direct_4k_s0_latest.pt",
+ "mean_source": "HARD_VALID (n=100, no test leakage)",
+ "mean_h_norm": 91.20039367675781,
+ "mean_ablation_type": "global sequence replacement (layers 8-15)",
+ "n500_existing_selfix_confirm": {
+  "full": 0.578,
+  "noloop": 0.522,
+  "zero": 0.0
+ },
+ "results": {
+  "n100_mean": {
+   "acc": 0.0,
+   "acc_orig": 0.0,
+   "acc_swap": 0.0,
+   "avg_tokens": 32.0,
+   "trunc": null,
+   "n": 200
+  },
+  "n100_direct_finetuned": {
+   "acc": 0.285,
+   "acc_orig": 0.26,
+   "acc_swap": 0.31,
+   "avg_tokens": 23.61,
+   "trunc": 97,
+   "n": 200
+  }
+ }
+}
