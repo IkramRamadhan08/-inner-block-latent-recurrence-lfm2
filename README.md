@@ -121,7 +121,7 @@ Both controls collapse or stay far below `full` at n500 (`0.578` selection-fix c
 │   ├── hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json
 │   ├── hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json
 │   ├── audit/                                # quarantined invalid-checkpoint run (do NOT cite)
-│   └── ... (26 JSON files total, plus audit/README.md)
+│   └── ... (24 JSON files in root + 3 quarantined in audit/)
 ├── kaggle_v5b2_gate.ipynb                # n100 gate (Kaggle)
 ├── kaggle_v5b2_n500_gate.ipynb           # n500 original-selector run
 ├── kaggle_v5b2_n500_selfix_confirm.ipynb # n500 selection-fix confirm (canonical)

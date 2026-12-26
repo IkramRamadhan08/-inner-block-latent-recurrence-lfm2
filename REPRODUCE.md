@@ -46,7 +46,7 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --eval_only --ckpt ./a
 ```
 
 ## 4) Verify without running training
-Frozen reference outputs are committed under `v5b2_results/` (26 JSON files, plus `audit/`). These are the source of truth for the numbers reported in the paper/README:
+Frozen reference outputs are committed under `v5b2_results/` (24 JSON files, plus 3 quarantined in `audit/`). These are the source of truth for the numbers reported in the paper/README:
 - n100 gate: `hard10_loop_v5b2_4k_n100_{full,noloop,zero,summary}.json`
 - n500 confirm (selection-fix): `hard10_loop_v5b2_4k_n500_selfix_{full,noloop,zero,summary}.json`
 - n500 apple-to-apple controls (GPU eval-only, same checkpoint/splits): `hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json`
