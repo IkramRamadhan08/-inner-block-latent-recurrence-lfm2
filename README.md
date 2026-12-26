@@ -40,7 +40,7 @@ Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses t
 ## TL;DR (what this shows)
 
 - A loop over layers **8-15** (`k=10`) in hidden-state space gives a **causal/behavioral gain** on hard 10-hop ProsQA.
-- The critical condition: the looped block must be **unfrozen/trained**. A frozen loop (v5a) was inert (`full == direct == 0.525`).
+- The critical condition: the looped block must be **unfrozen/trained**. A frozen loop (v5a) was inert (`full == direct == 0.525`) and is used **only as initial weights**, never as a fair baseline comparison.
 - Per-step node readability is still an open question (linear node probe is near chance at the measured position) — motivates explicit cross-iteration state in future work.
 
 ## Main Results (causal ablation)
@@ -52,9 +52,10 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 | `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.601** |
 | `noloop` (single pass, no repeated loop) | 0.415 | 0.44 / 0.39 | 0.380 |
 | `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 |
-| `direct` baseline (no-loop, prior run) | 0.525 | - | 0.525 (reference) |
 
-**Deltas (n500 confirm):** `full - direct = +0.076`, `full - noloop = +0.221`.  
+> **Fairness rule (important):** the historical `direct 0.525` from the old frozen-loop v5a run is **NOT** an apple-to-apple baseline for v5b2 (different run, frozen loop) and must **not** be used in gain claims. The only fair no-loop comparisons are **`noloop`** (same v5b2 checkpoint, single pass) and **`direct_finetuned`** below (separate no-loop checkpoint, same data recipe/split family). The fixed pre-registered gate threshold `full > 0.555` originates from that old reference but remains unchanged as a threshold only.
+
+**Fair deltas (n500):** `full - noloop = +0.221` (same checkpoint); `full - direct_finetuned = +0.312` against the `0.578` selection-fix confirm checkpoint (same family as the apple-to-apple controls).  
 **Gate (n500):** `full > 0.555` PASS, `full-noloop >= 0.05` PASS, `zero collapse` PASS => **GREEN**.
 
 ### Apple-to-apple controls (n100 CPU + n500 GPU, eval-only, same checkpoint/protocol)
@@ -68,7 +69,7 @@ Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 
 
 Both controls collapse or stay far below `full` at n500 (`0.578` selection-fix confirm / `0.601` earlier confirm), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
 
-> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately). n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
+> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately on the same data recipe/split family) — this is the fair no-loop comparator. Old `direct 0.525` (v5a) is historical only, never mixed into the fair tables. n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
 
 ### Mechanistic diagnostics
 
@@ -165,7 +166,7 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ### Notes for replication
 
 - **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 confirmation, and n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`) are included; n500 multi-seed GPU confirmation is in progress.
-- **Direct baseline (0.525):** no-loop/direct reference from the prior v5a run on the same hard 10-hop setup (recorded in local research logs).
+- **Historical reference (0.525, NOT fair):** frozen-loop v5a run from local research logs; used only as warm-start init and as the origin of the fixed gate threshold `0.555`, never as an apple-to-apple baseline. Fair comparator: `direct_finetuned` (0.285 n100 / 0.266 n500).
 - **Environment:** Python 3.10+ with `torch`, `transformers`, `gdown` (see `requirements.txt`). Original reported runs: Kaggle T4.
 - **Data/checkpoint download:** handled by script/notebook via public `gdown` links (Internet required).
 - **Compute note:** n500 full eval is slow (hours on T4) because it scores 1000 variants across ablations.

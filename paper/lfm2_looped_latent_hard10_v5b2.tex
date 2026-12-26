@@ -22,7 +22,7 @@
 \begin{abstract}
 Can a small hybrid language model gain multi-hop reasoning ability by ``thinking'' in latent space instead of generating chain-of-thought tokens? We test a minimal mechanism on \textbf{LFM2-350M} (a 350M-parameter hybrid conv-attention model): we loop the middle transformer block (layers 8--15) $k=10$ times over the full hidden-state sequence, without re-embedding tokens and without adding chain-of-thought text. The looped block is unfrozen and trained (warm-started from a prior checkpoint) with answer cross-entropy. We also test an auxiliary per-step node-readout cross-entropy variant.
 
-On a balanced hard 10-hop ProsQA evaluation (100 examples $\times$ orig/swap = 200 rows), the looped model reaches \textbf{0.615} accuracy vs.\ a direct (no-loop) baseline of \textbf{0.525} and a no-loop ablation of \textbf{0.415}; zeroing the loop state collapses accuracy to \textbf{0.000}. A 500-example confirmation (1000 rows) reproduces the effect: \textbf{full 0.601}, \textbf{noloop 0.380}, \textbf{zero 0.000}. An early-decode diagnostic shows answer NLL drops sharply with loop depth ($k=0$: 9.575 $\to$ $k=2$: 0.192 $\to$ $k=10$: 0.077), and accuracy-by-depth shows the gain saturating around $k=4$--$6$.
+On a balanced hard 10-hop ProsQA evaluation (100 examples $\times$ orig/swap = 200 rows), the looped model reaches \textbf{0.615} accuracy vs.\ a same-checkpoint no-loop ablation of \textbf{0.415}; zeroing the loop state collapses accuracy to \textbf{0.000}. (A separately finetuned no-loop comparator reaches \textbf{0.285} at n100 and \textbf{0.266} at n500; the historical frozen-loop v5a reference of 0.525 is not used as a fair baseline.) A 500-example confirmation (1000 rows) reproduces the effect: \textbf{full 0.601}, \textbf{noloop 0.380}, \textbf{zero 0.000}. An early-decode diagnostic shows answer NLL drops sharply with loop depth ($k=0$: 9.575 $\to$ $k=2$: 0.192 $\to$ $k=10$: 0.077), and accuracy-by-depth shows the gain saturating around $k=4$--$6$.
 
 A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (\textbf{full 0.630 / noloop 0.495 / zero 0.000}, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122 $\pm$ 0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: \textbf{full 0.643 $\pm$ 0.030, noloop 0.487 $\pm$ 0.063, gap +0.157 $\pm$ 0.038} (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed the gate with a smaller margin (\textbf{full 0.578 / noloop 0.522 / zero 0.000}, gap +0.056). Eval-only apple-to-apple n500 controls on the same checkpoint/split family confirm the mechanism: replacing the looped hidden state with its global mean collapses to \textbf{0.000}, and a separately finetuned no-loop model reaches only \textbf{0.266}. A linear node probe at the measured position stays near chance ($\sim$0.02), so explicit per-step readability remains an open question. Taken together, the results establish a \textbf{proof of concept for causal behavioral gain from inner-block latent recurrence} in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-$k$ compute naturally motivate two follow-ups: \textbf{adaptive halting} (allocate loop depth only where needed) and \textbf{gated residual state} (carry information explicitly across iterations).
 \end{abstract}
@@ -129,10 +129,10 @@ Condition & n100 acc (200 rows) & n100 orig/swap & n500 acc (1000 rows) \\
 \textbf{full} (loop $k=10$) & \textbf{0.615} & 0.63 / 0.60 & \textbf{0.601} \\
 \texttt{noloop} & 0.415 & 0.44 / 0.39 & 0.380 \\
 \texttt{zero} & 0.000 & 0.00 / 0.00 & 0.000 \\
-direct baseline (prior) & 0.525 & --- & 0.525 (reference) \\
 \bottomrule
 \end{tabular}
 \end{table}
+\textbf{Fairness rule:} the historical \texttt{direct 0.525} from the frozen-loop v5a run is \emph{not} an apple-to-apple baseline for v5b2 (different run, frozen loop) and is never used in gain claims; it is retained only as initial weights and as the origin of the fixed gate threshold $0.555$. The fair no-loop comparators are \texttt{noloop} (same checkpoint, single pass) and \texttt{direct\_finetuned} (apple-to-apple controls table, separate no-loop checkpoint on the same data recipe/split family).
 \textbf{Gate outcome:} n100 behavioral/causal checks PASS (full--noloop +0.200 / +0.221). n500 confirmation GREEN.
 
 \subsection{T1 confound ablation: answer-CE only (no node-readout aux loss)}
@@ -225,7 +225,7 @@ direct baseline & 0.525 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Frozen loop $\Rightarrow$ inert (\texttt{full = direct}). Unfreezing the loop block is the critical condition.
+Frozen loop $\Rightarrow$ inert (\texttt{full = direct}). Unfreezing the loop block is the critical condition. This historical v5a number is \emph{not} a fair comparator for v5b2 (different run, frozen loop); see the apple-to-apple controls table for the fair \texttt{direct\_finetuned} control.
 
 \subsection{Multi-seed robustness (T4, n100, original selector)}
 We reran the v5b2 training config (same data/hparams/mechanism, unfrozen 8--15, +aux node CE) with two additional seeds (123, 456). Checkpoint selection used \texttt{node\_acc} (as in the original gate).
