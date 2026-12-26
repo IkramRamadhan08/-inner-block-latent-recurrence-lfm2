@@ -43,7 +43,7 @@
 
 <h2>Abstract</h2>
 <p>Can a small hybrid language model gain multi-hop reasoning ability by "thinking" in latent space instead of generating chain-of-thought tokens? We test a minimal mechanism on <b>LFM2-350M</b> (a 350M-parameter hybrid conv-attention model): we loop the middle transformer block (layers 8&ndash;15) <i>k=10</i> times over the full hidden-state sequence, without re-embedding tokens and without adding chain-of-thought text. The looped block is unfrozen and trained (warm-started from a prior checkpoint) with answer cross-entropy. We also test an auxiliary per-step node-readout cross-entropy variant.</p>
-<p>On a balanced hard 10-hop ProsQA evaluation (100 examples &times; orig/swap = 200 rows), the looped model reaches <b>0.615</b> accuracy vs. a same-checkpoint no-loop ablation of <b>0.415</b>; zeroing the loop state collapses accuracy to <b>0.000</b>. (A separately finetuned no-loop comparator reaches <b>0.285</b> at n100 and <b>0.266</b> at n500; the historical frozen-loop v5a reference of 0.525 is <b>not</b> used as a fair baseline.). A 500-example confirmation (1000 rows) reproduces the effect: <b>full 0.601</b>, <b>noloop 0.380</b>, <b>zero 0.000</b> (gate: GREEN). An early-decode diagnostic shows answer NLL drops sharply with loop depth (k=0: 9.575 &rarr; k=2: 0.192 &rarr; k=10: 0.077), and accuracy-by-depth shows the gain saturates around k=4&ndash;6 (k=2: 0.50, k=4: 0.585, k=6: 0.65, k=10: 0.615).</p>
+<p>On a balanced hard 10-hop ProsQA evaluation (100 examples &times; orig/swap = 200 rows), the looped model reaches <b>0.615</b> accuracy vs. a same-checkpoint no-loop ablation of <b>0.415</b>; zeroing the loop state collapses accuracy to <b>0.000</b>. (A separately finetuned no-loop comparator reaches <b>0.285</b> at n100 and <b>0.266</b> at n500.) A 500-example confirmation (1000 rows) reproduces the effect: <b>full 0.601</b>, <b>noloop 0.380</b>, <b>zero 0.000</b> (gate: GREEN). An early-decode diagnostic shows answer NLL drops sharply with loop depth (k=0: 9.575 &rarr; k=2: 0.192 &rarr; k=10: 0.077), and accuracy-by-depth shows the gain saturates around k=4&ndash;6 (k=2: 0.50, k=4: 0.585, k=6: 0.65, k=10: 0.615).</p>
 <p>A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (<b>full 0.630 / noloop 0.495 / zero 0.000</b>, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122&plusmn;0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: <b>full 0.643&plusmn;0.030, noloop 0.487&plusmn;0.063, gap +0.157&plusmn;0.038</b> (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed gate with smaller margin (<b>full 0.578 / noloop 0.522 / zero 0.000</b>, gap +0.056). Eval-only apple-to-apple n500 controls on the same checkpoint/split family confirm the mechanism: replacing the looped hidden state with its global mean collapses to <b>0.000</b>, and a separately finetuned no-loop model reaches only <b>0.266</b>. A linear node probe at the measured position stays near chance (~0.02), so explicit per-step readability remains an open question. Taken together, the results establish a <b>proof of concept for causal behavioral gain from inner-block latent recurrence</b> in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-k compute naturally motivate two follow-ups: <b>adaptive halting</b> (allocate loop depth only where needed) and <b>gated residual state</b> (carry information explicitly across iterations).</p>
 
 <h2>1. Introduction</h2>
@@ -53,7 +53,7 @@
 <div class="box">
 <b>Contributions.</b>
 <ul>
-  <li><b>Causal evidence of a working latent loop (narrow setting).</b> Inner-block recurrence (layers 8&ndash;15, k=10) improves hard 10-hop ProsQA over direct and no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.</li>
+  <li><b>Causal evidence of a working latent loop (narrow setting).</b> Inner-block recurrence (layers 8&ndash;15, k=10) improves hard 10-hop ProsQA over same-checkpoint <code>noloop</code> and separately finetuned no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.</li>
   <li><b>A practical condition:</b> the looped block must be unfrozen/trained. A frozen loop (v5a) produced no gain over direct (full == direct == 0.525).</li>
   <li><b>Confound closure (T1):</b> removing the node-readout auxiliary loss still yields a causal gain (full 0.630 / noloop 0.495 / zero 0.000), so the gain is not caused by the aux loss.</li>
   <li><b>Depth/latency diagnostics (T2+T3):</b> accuracy saturates around k=4&ndash;6 while fixed k=10 costs ~16.7&times; noloop on T4, motivating adaptive halting as a direct follow-up.</li>
@@ -84,7 +84,7 @@
   <tr><td><code>full</code></td><td>Run looped block for k=10 iterations</td><td>Intended mechanism</td></tr>
   <tr><td><code>noloop</code></td><td>Single pass (no repeated loop)</td><td>Is extra looping needed?</td></tr>
   <tr><td><code>zero</code></td><td>Loop state zeroed</td><td>Is the loop channel causally used?</td></tr>
-  <tr><td><code>direct</code> (baseline)</td><td>Ordinary no-loop model baseline from prior run</td><td>Does loop beat plain baseline?</td></tr>
+  <tr><td><code>direct_finetuned</code></td><td>Separately finetuned no-loop LFM2-350M on the same <code>train_4k</code> recipe</td><td>Fair architecture/no-loop control (separate checkpoint)</td></tr>
   <tr><td>Early-decode by k</td><td>Decode answer after k=0,2,4,6,8,10 loop iterations</td><td>Is answer information formed progressively?</td></tr>
   <tr><td><code>no-aux</code> (T1)</td><td>Train with answer CE only (NODE_W=0)</td><td>Is gain caused by auxiliary loss?</td></tr>
 </table>
@@ -108,7 +108,7 @@
 <h3>4.3 The critical fix (v5a &rarr; v5b2)</h3>
 <p>The key implementation/training fix was <b>unfreezing layers 8&ndash;15</b>. In v5a the loop block was effectively frozen, yielding <code>full == direct == 0.525</code> and <code>noloop == 0.500</code> (loop inert). After unfreezing the loop block, the mechanism produced the causal gain reported below.</p>
 <h3>4.4 Evaluation protocol and gate</h3>
-<p>Behavioral/causal gate: <code>full &gt; direct + 3pp</code>, <code>full - noloop &gt;= 5pp</code>, and <code>zero</code> collapses. n100 is the first gate; n500 is confirmation only after n100 behavioral/causal pass. Node-probe and depth/latency diagnostics are reported but not used as the behavioral gate.</p>
+<p>Behavioral/causal gate: <code>full &gt; 0.555</code> (fixed threshold; historical origin only, not a fair baseline), <code>full - noloop &gt;= 0.05</code>, and <code>zero &lt; 0.05</code>. n100 is the first gate; n500 is confirmation only after n100 behavioral/causal pass. Node-probe and depth/latency diagnostics are reported but not used as the behavioral gate.</p>
 
 <h2>5. Results</h2>
 <h3>5.1 Main causal ablation (n100 gate and n500 confirm)</h3>
@@ -129,7 +129,7 @@
   <tr><td><b>noloop</b></td><td>0.495</td><td>0.50 / 0.49</td></tr>
   <tr><td><b>zero</b></td><td>0.000</td><td>0.00 / 0.00</td></tr>
 </table>
-<p>Gate: <b>GREEN</b> (full-direct = +0.105, full-noloop = +0.135, zero collapse). <b>Interpretation:</b> the latent-loop gain is <i>not</i> caused by the auxiliary node-readout loss. The aux loss is also not helpful for node readability (node probe still ~0.023&ndash;0.025, chance). However, the no-aux run has a smaller gap (+0.135 vs +0.200) because <code>noloop</code> is higher (0.495 vs 0.415), suggesting the aux loss may make the loop more load-bearing by suppressing a no-loop shortcut.</p>
+<p>Gate: <b>GREEN</b> (full-noloop = +0.135, zero collapse). <b>Interpretation:</b> the latent-loop gain is <i>not</i> caused by the auxiliary node-readout loss. The aux loss is also not helpful for node readability (node probe still ~0.023&ndash;0.025, chance). However, the no-aux run has a smaller gap (+0.135 vs +0.200) because <code>noloop</code> is higher (0.495 vs 0.415), suggesting the aux loss may make the loop more load-bearing by suppressing a no-loop shortcut.</p>
 
 <h3>5.3 Early-decode depth diagnostic (NLL and accuracy)</h3>
 <p>We decode/score the answer after k latent iterations (n=100 examples, same v5b2 checkpoint).</p>
@@ -201,7 +201,7 @@
   <tr><td>seed456</td><td>0.540</td><td>0.480</td><td>0.000</td><td>+0.060</td><td>100</td></tr>
   <tr><td><b>Mean &plusmn; std</b></td><td><b>0.582 &plusmn; 0.038</b></td><td><b>0.460 &plusmn; 0.039</b></td><td><b>0.000</b></td><td><b>+0.122 &plusmn; 0.072</b></td><td>&mdash;</td></tr>
 </table>
-<p>Direction is consistent (full&gt;noloop, zero collapses) but magnitude varies; seed456 is marginal vs direct baseline (0.54).</p>
+<p>Direction is consistent (full&gt;noloop, zero collapses) but magnitude varies; seed456 has the smallest gap (+0.060) under the noisy node-probe selector (see selection-fix below).</p>
 
 <h3>5.8 Selection-fix follow-up (T4b, n100) + n500 confirm</h3>
 <p>Diagnosis: the gate selected checkpoints by <code>node_acc</code> (linear probe), which is near-chance noise (~0.01–0.02), making <code>best_step</code> effectively random. One recipe fix (no mechanism change): select checkpoint by <b>full-probe answer accuracy</b> on n100.</p>
@@ -268,11 +268,14 @@
   <li>Graves, A. (2016). Adaptive Computation Time for Recurrent Neural Networks. <i>arXiv:1603.08983</i>. (ACT)</li>
   <li>Banino, Y., et al. (2021). PonderNet: Learning to Ponder. <i>arXiv:2107.05407</i>.</li>
   <li>Dehghani, M., et al. (2019). Universal Transformers. <i>ICLR 2019</i>. arXiv:1807.03819.</li>
-  <li>Srivastava, R. K., et al. (2015). Highway Networks. <i>arXiv:1505.00387</i>; Cho, K., et al. (2014). GRU. <i>arXiv:1406.1078</i>.</li>
-  <li>Wu, W., et al. (2025). Two-Scale Latent Dynamics / acceleration-based exit. <i>arXiv:2509.23314</i>; Chen, Y., et al. (2025). ITT. <i>arXiv:2502.13842</i>.</li>
-  <li>Behrouz, A., Zhong, P., &amp; Mirrokni, V. (2025). Titans: Learning to Memorize at Test Time. <i>NeurIPS 2025</i>. arXiv:2501.00663. (MIRAS: <code>research.google/blog/titans-miras-helping-ai-have-long-term-memory/</code>)</li>
+  <li>Srivastava, R. K., Greff, K., &amp; Schmidhuber, J. (2015). Highway Networks. <i>arXiv:1505.00387</i>.</li>
+  <li>Cho, K., van Merri&euml;nboer, B., Bahdanau, D., &amp; Bengio, Y. (2014). Learning Phrase Representations using RNN Encoder&ndash;Decoder for Statistical Machine Translation (GRU). <i>arXiv:1406.1078</i>.</li>
+  <li>Wu, W., et al. (2025). Two-Scale Latent Dynamics / acceleration-based exit. <i>arXiv:2509.23314</i>.</li>
+  <li>Chen, Y., et al. (2025). ITT. <i>arXiv:2502.13842</i>.</li>
+  <li>Behrouz, A., Zhong, P., &amp; Mirrokni, V. (2025). Titans: Learning to Memorize at Test Time. <i>NeurIPS 2025</i>. arXiv:2501.00663.</li>
+  <li>Google Research (2025). Titans + MIRAS: Helping AI have long-term memory. <code>https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/</code>.</li>
   <li>Pan, S., &amp; Behrouz, A. (2026). Titan-Llama: Retrofitting Pre-trained LLMs with External Neural Memory Modules. <i>arXiv:2610.19210</i>.</li>
-  <li>Liquid AI. LFM2-350M model card. <code>https://huggingface.co/LiquidAI/LFM2-350M</code>.</li>
+  <li>Liquid AI (2025). LFM2-350M model card. <code>https://huggingface.co/LiquidAI/LFM2-350M</code>.</li>
 </ol>
 
 <h2>Appendix A. Reproducibility</h2>
@@ -286,7 +289,7 @@
 </table>
 
 <h2>Appendix B. Gate rule</h2>
-<p>Behavioral/causal gate: <code>full &gt; 0.555</code> (&gt; direct + 3pp), <code>full - noloop &gt;= 0.05</code>, <code>zero &lt; 0.05</code>. n100 first; n500 only after n100 behavioral/causal pass. Diagnostics (node probe, depth curve, latency) reported separately.</p>
+<p>Behavioral/causal gate: <code>full &gt; 0.555</code> (fixed threshold; historical origin from v5a, not a fair baseline), <code>full - noloop &gt;= 0.05</code>, <code>zero &lt; 0.05</code>. n100 first; n500 only after n100 behavioral/causal pass. Diagnostics (node probe, depth curve, latency) reported separately.</p>
 
 </div>
 </body>

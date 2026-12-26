@@ -5,6 +5,7 @@
 \usepackage[margin=22mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{graphicx}
 \usepackage[hyphens]{url}
 \usepackage{hyperref}
@@ -22,7 +23,7 @@
 \begin{abstract}
 Can a small hybrid language model gain multi-hop reasoning ability by ``thinking'' in latent space instead of generating chain-of-thought tokens? We test a minimal mechanism on \textbf{LFM2-350M} (a 350M-parameter hybrid conv-attention model): we loop the middle transformer block (layers 8--15) $k=10$ times over the full hidden-state sequence, without re-embedding tokens and without adding chain-of-thought text. The looped block is unfrozen and trained (warm-started from a prior checkpoint) with answer cross-entropy. We also test an auxiliary per-step node-readout cross-entropy variant.
 
-On a balanced hard 10-hop ProsQA evaluation (100 examples $\times$ orig/swap = 200 rows), the looped model reaches \textbf{0.615} accuracy vs.\ a same-checkpoint no-loop ablation of \textbf{0.415}; zeroing the loop state collapses accuracy to \textbf{0.000}. (A separately finetuned no-loop comparator reaches \textbf{0.285} at n100 and \textbf{0.266} at n500; the historical frozen-loop v5a reference of 0.525 is not used as a fair baseline.) A 500-example confirmation (1000 rows) reproduces the effect: \textbf{full 0.601}, \textbf{noloop 0.380}, \textbf{zero 0.000}. An early-decode diagnostic shows answer NLL drops sharply with loop depth ($k=0$: 9.575 $\to$ $k=2$: 0.192 $\to$ $k=10$: 0.077), and accuracy-by-depth shows the gain saturating around $k=4$--$6$.
+On a balanced hard 10-hop ProsQA evaluation (100 examples $\times$ orig/swap = 200 rows), the looped model reaches \textbf{0.615} accuracy vs.\ a same-checkpoint no-loop ablation of \textbf{0.415}; zeroing the loop state collapses accuracy to \textbf{0.000}. (A separately finetuned no-loop comparator reaches \textbf{0.285} at n100 and \textbf{0.266} at n500.) A 500-example confirmation (1000 rows) reproduces the effect: \textbf{full 0.601}, \textbf{noloop 0.380}, \textbf{zero 0.000}. An early-decode diagnostic shows answer NLL drops sharply with loop depth ($k=0$: 9.575 $\to$ $k=2$: 0.192 $\to$ $k=10$: 0.077), and accuracy-by-depth shows the gain saturating around $k=4$--$6$.
 
 A key confound ablation (answer-CE only, no node-readout auxiliary loss; same config) still passes the causal gate (\textbf{full 0.630 / noloop 0.495 / zero 0.000}, gap +0.135), indicating the gain is not caused by the auxiliary loss (though the aux loss makes the loop more load-bearing by suppressing the no-loop shortcut). A 3-seed robustness check showed consistent direction but variable magnitude (mean gap +0.122 $\pm$ 0.072); diagnosis found checkpoint selection used a noisy node probe. A one-change selection-fix (pick by full-probe answer acc) stabilized n100: \textbf{full 0.643 $\pm$ 0.030, noloop 0.487 $\pm$ 0.063, gap +0.157 $\pm$ 0.038} (3 seeds). An n500 selection-fix confirm (seed123 ckpt) passed the gate with a smaller margin (\textbf{full 0.578 / noloop 0.522 / zero 0.000}, gap +0.056). Eval-only apple-to-apple n500 controls on the same checkpoint/split family confirm the mechanism: replacing the looped hidden state with its global mean collapses to \textbf{0.000}, and a separately finetuned no-loop model reaches only \textbf{0.266}. A linear node probe at the measured position stays near chance ($\sim$0.02), so explicit per-step readability remains an open question. Taken together, the results establish a \textbf{proof of concept for causal behavioral gain from inner-block latent recurrence} in a compact hybrid model without chain-of-thought tokens. The depth-saturation curve and fixed-$k$ compute naturally motivate two follow-ups: \textbf{adaptive halting} (allocate loop depth only where needed) and \textbf{gated residual state} (carry information explicitly across iterations).
 \end{abstract}
@@ -36,7 +37,7 @@ This study is deliberately narrow. It follows earlier negative/diagnostic iterat
 
 \textbf{Contributions.}
 \begin{itemize}
-  \item \textbf{Causal evidence of a working latent loop (narrow setting).} Inner-block recurrence (layers 8--15, $k=10$) improves hard 10-hop ProsQA over direct and no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.
+  \item \textbf{Causal evidence of a working latent loop (narrow setting).} Inner-block recurrence (layers 8--15, $k=10$) improves hard 10-hop ProsQA over same-checkpoint \texttt{noloop} and separately finetuned no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.
   \item \textbf{A practical condition:} the looped block must be unfrozen/trained. A frozen loop (v5a) produced no gain over direct (full = direct = 0.525).
   \item \textbf{Confound closure (T1):} removing the node-readout auxiliary loss still yields a causal gain (full 0.630 / noloop 0.495 / zero 0.000), so the gain is not caused by the aux loss.
   \item \textbf{Depth/latency diagnostics (T2+T3):} accuracy saturates around $k=4$--$6$ while fixed $k=10$ costs $\sim$16.7$\times$ noloop on T4, motivating adaptive halting as a direct follow-up.
@@ -46,9 +47,9 @@ This study is deliberately narrow. It follows earlier negative/diagnostic iterat
 \section{Related Work}
 \textbf{Latent/continuous reasoning.} Coconut-style methods feed continuous hidden states back as next-step inputs to replace explicit CoT tokens \cite{hao2024}. Related work explores training curricula and latent reasoning variants. Our mechanism differs in transport: we loop an internal block over the existing hidden sequence instead of appending new latent tokens through the embedding pathway.
 
-\textbf{Looped/recurrent-depth computation.} Looped Transformers and recurrent-depth models gain effective compute by repeating layers or iterating in latent space \cite{saunshi2025,geiping2025,zhu2025}. These motivate recurrence as computation. Our test is a small post-hoc intervention on an existing 350M hybrid model, not pretraining a looped LM from scratch.
+\textbf{Looped/recurrent-depth computation.} Universal Transformers, Looped Transformers, and recurrent-depth models gain effective compute by repeating layers or iterating in latent space \cite{dehghani2019,saunshi2025,geiping2025,zhu2025}. These motivate recurrence as computation. Our test is a small post-hoc intervention on an existing 350M hybrid model, not pretraining a looped LM from scratch.
 
-\textbf{Causal scrutiny of latent reasoning.} Several analyses caution that latent ``reasoning'' can be slot/placeholder use rather than content use \cite{barez2025,zhang2026}. We follow this caution by requiring causal ablations (\texttt{full}, \texttt{noloop}, \texttt{zero}), an early-decode depth diagnostic, and a confound ablation removing the auxiliary loss.
+\textbf{Causal scrutiny of latent reasoning.} Several analyses caution that latent ``reasoning'' can be slot/placeholder use rather than content use \cite{pfau2024,barez2025,zhang2026}. We follow this caution by requiring causal ablations (\texttt{full}, \texttt{noloop}, \texttt{zero}), an early-decode depth diagnostic, and a confound ablation removing the auxiliary loss.
 
 \textbf{ProsQA / multi-hop diagnostic setting.} ProsQA-style symbolic chain tasks provide controllable multi-hop structure. We use a hard 10-hop synthetic variant with balanced original/swapped answer order to reduce shortcut/position bias.
 
@@ -56,7 +57,7 @@ This study is deliberately narrow. It follows earlier negative/diagnostic iterat
 \subsection{Hard 10-Hop ProsQA}
 Each example is a synthetic symbolic reasoning problem with a named subject, a 10-hop target chain, a 10-hop decoy branch, distractors, and two candidate answers. The model must answer which category applies to the subject (e.g., ``\texttt{X is a vumpus.}''). Evaluation is balanced: each example is scored in original and swapped candidate order ($n$ examples $\to$ $2n$ scored rows).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{ll}
 \toprule
@@ -72,7 +73,7 @@ Generation & Greedy, \texttt{max\_new=32} \\
 \end{table}
 
 \subsection{Controls and ablations}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lll}
 \toprule
@@ -81,7 +82,7 @@ Condition & Meaning & What it tests \\
 \texttt{full} & Run looped block for $k=10$ iterations & Intended mechanism \\
 \texttt{noloop} & Single pass (no repeated loop) & Is extra looping needed? \\
 \texttt{zero} & Loop state zeroed & Is the loop channel causally used? \\
-\texttt{direct} (baseline) & Ordinary no-loop model baseline from prior run & Does loop beat plain baseline? \\
+\texttt{direct\_finetuned} & Separately finetuned no-loop LFM2-350M on the same \texttt{train\_4k} recipe & Fair architecture/no-loop control (separate checkpoint) \\
 Early-decode by $k$ & Decode answer after $k=0,2,4,6,8,10$ & Is answer information formed progressively? \\
 \texttt{no-aux} (T1) & Train with answer CE only (\texttt{NODE\_W=0}) & Is gain caused by auxiliary loss? \\
 \bottomrule
@@ -90,10 +91,10 @@ Early-decode by $k$ & Decode answer after $k=0,2,4,6,8,10$ & Is answer informati
 
 \section{Method}
 \subsection{Model and loop mechanism}
-Base model: \textbf{LiquidAI/LFM2-350M}, a hybrid conv-attention language model ($\sim$350M parameters). We select a middle block of layers 8--15 and apply \textit{inner-block latent recurrence}: after the normal prompt pass produces hidden states, we pass the full hidden-state sequence through layers 8--15 repeatedly for $k=10$ iterations, then continue to the output head. No new tokens are appended, no token re-embedding is performed, and no extra chain-of-thought text is generated.
+Base model: \textbf{LiquidAI/LFM2-350M} \cite{lfm2}, a hybrid conv-attention language model ($\sim$350M parameters). We select a middle block of layers 8--15 and apply \textit{inner-block latent recurrence}: after the normal prompt pass produces hidden states, we pass the full hidden-state sequence through layers 8--15 repeatedly for $k=10$ iterations, then continue to the output head. No new tokens are appended, no token re-embedding is performed, and no extra chain-of-thought text is generated.
 
 \subsection{Training}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{ll}
 \toprule
@@ -116,11 +117,11 @@ Hardware & Kaggle T4 GPU \\
 The key implementation/training fix was \textbf{unfreezing layers 8--15}. In v5a the loop block was effectively frozen, yielding \texttt{full = direct = 0.525} and \texttt{noloop = 0.500} (loop inert). After unfreezing the loop block, the mechanism produced the causal gain reported below.
 
 \subsection{Evaluation protocol and gate}
-Behavioral/causal gate: \texttt{full > direct + 3pp}, \texttt{full - noloop >= 5pp}, and \texttt{zero} collapses. n100 is the first gate; n500 is confirmation only after n100 behavioral/causal pass. Node-probe and depth/latency diagnostics are reported but not used as the behavioral gate.
+Behavioral/causal gate: \texttt{full > 0.555} (fixed threshold; historical origin only, not a fair baseline), \texttt{full - noloop >= 0.05}, and \texttt{zero < 0.05}. n100 is the first gate; n500 is confirmation only after n100 behavioral/causal pass. Node-probe and depth/latency diagnostics are reported but not used as the behavioral gate.
 
 \section{Results}
 \subsection{Main causal ablation (n100 gate and n500 confirm)}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{llll}
 \toprule
@@ -138,7 +139,7 @@ Condition & n100 acc (200 rows) & n100 orig/swap & n500 acc (1000 rows) \\
 \subsection{T1 confound ablation: answer-CE only (no node-readout aux loss)}
 To test whether the gain came from the auxiliary node-readout loss, we trained the same setup with \texttt{NODE\_W=0} (answer CE only), same unfrozen block, data, steps, and hyperparameters.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lll}
 \toprule
@@ -150,12 +151,12 @@ Condition (no-aux, n100) & Acc & Orig/swap \\
 \bottomrule
 \end{tabular}
 \end{table}
-Gate: \textbf{GREEN} (full--direct = +0.105, full--noloop = +0.135, zero collapse). \textbf{Interpretation:} the latent-loop gain is \textit{not} caused by the auxiliary node-readout loss. The aux loss is also not helpful for node readability (node probe still $\sim$0.023--0.025, chance). However, the no-aux run has a smaller gap (+0.135 vs.\ +0.200) because \texttt{noloop} is higher (0.495 vs.\ 0.415), suggesting the aux loss may make the loop more load-bearing by suppressing a no-loop shortcut.
+Gate: \textbf{GREEN} (full--noloop = +0.135, zero collapse). \textbf{Interpretation:} the latent-loop gain is \textit{not} caused by the auxiliary node-readout loss. The aux loss is also not helpful for node readability (node probe still $\sim$0.023--0.025, chance). However, the no-aux run has a smaller gap (+0.135 vs.\ +0.200) because \texttt{noloop} is higher (0.495 vs.\ 0.415), suggesting the aux loss may make the loop more load-bearing by suppressing a no-loop shortcut.
 
 \subsection{Early-decode depth diagnostic (NLL and accuracy)}
 We decode/score the answer after $k$ latent iterations ($n=100$ examples, same v5b2 checkpoint).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -168,13 +169,13 @@ Avg tokens                 & 30.99 & 10.38 & 10.31 & 13.11 & 13.33 & 14.44 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig1_nll_vs_k.png}
 \caption{Early-decode answer NLL vs.\ loop depth $k$ (n100). Sharp drop by $k=2$, plateau after.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig2_acc_vs_k.png}
 \caption{Accuracy vs.\ loop depth $k$ (n100, greedy). Gain appears by $k=2$ and saturates around $k=4$--$6$ (peak $k=6 = 0.650$; $k=10 = 0.615$). The small non-monotonicity is within single-run noise.}
@@ -183,7 +184,7 @@ Avg tokens                 & 30.99 & 10.38 & 10.31 & 13.11 & 13.33 & 14.44 \\
 \textbf{Why NLL is low but accuracy is not 1.0:} NLL is low when the model assigns high probability to the produced/target answer tokens; accuracy is still $\sim$0.60--0.65 because many examples remain wrong (the model is often confidently wrong or fails to follow the exact answer form on hard cases). $k=0$ is degenerate (no loop iterations; long garbage output).
 
 \subsection{Latency (T4, batch=1, max\_new=32)}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrr}
 \toprule
@@ -198,7 +199,7 @@ Mode & Acc & ms/sample & Avg tokens \\
 Full $k=10$ is $\sim$16.7$\times$ slower than \texttt{noloop} in this fixed-depth measurement (includes generation). Since accuracy already saturates around $k=4$--$6$, \textbf{adaptive halting} is a direct way to allocate loop depth where it helps rather than paying a fixed $k=10$ cost on every example.
 
 \subsection{Node-readout probe (diagnostic)}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lll}
 \toprule
@@ -212,7 +213,7 @@ T1 no-aux (answer CE only) & 0.023 / 0.025 / 0.022 / 0.023 & near chance \\
 A simple linear readout at the measured position does not yet recover per-step node identity in either run. This leaves how the loop encodes intermediate content as an open question for richer probes and explicit cross-iteration state (gated residual, \S\ref{sec:future}).
 
 \subsection{Prior control: frozen loop (v5a)}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lr}
 \toprule
@@ -230,7 +231,7 @@ Frozen loop $\Rightarrow$ inert (\texttt{full = direct}). Unfreezing the loop bl
 \subsection{Multi-seed robustness (T4, n100, original selector)}
 We reran the v5b2 training config (same data/hparams/mechanism, unfrozen 8--15, +aux node CE) with two additional seeds (123, 456). Checkpoint selection used \texttt{node\_acc} (as in the original gate).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrrrr}
 \toprule
@@ -243,12 +244,12 @@ seed456 & 0.540 & 0.480 & 0.000 & +0.060 & 100 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Direction is consistent (full $>$ noloop, zero collapses) but magnitude varies; seed456 is marginal vs.\ direct baseline (0.54).
+Direction is consistent (full $>$ noloop, zero collapses) but magnitude varies; seed456 has the smallest gap (+0.060) under the noisy node-probe selector (see selection-fix below).
 
 \subsection{Selection-fix follow-up (T4b, n100) + n500 confirm}
 Diagnosis: the gate selected checkpoints by \texttt{node\_acc} (linear probe), which is near-chance noise ($\sim$0.01--0.02), making \texttt{best\_step} effectively random. One recipe fix (no mechanism change): select checkpoint by \textbf{full-probe answer accuracy} on n100.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrrrrl}
 \toprule
@@ -263,7 +264,7 @@ seed456 selfix & 0.640 & 0.510 & 0.000 & +0.130 & 300 & 100:0.540, 200:0.565, 30
 \end{table}
 
 \textbf{n500 selection-fix confirm (seed123 ckpt, best\_step=200):}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrr}
 \toprule
@@ -279,9 +280,9 @@ direct (same n500) & \textit{not measured} & no direct ckpt attached in this run
 \textbf{Read:} selection-fix stabilizes n100 (mean gap +0.157 $\pm$ 0.038, all seeds pass behavioral checks). n500 confirm is GREEN but with a smaller margin (gap +0.056; noloop rises to 0.522). The causal direction holds; the effect size is modest at n500.
 
 \subsection{Apple-to-apple controls at n500 (GPU eval-only)}
-To verify that the gain comes from the \textit{content} of the recurrent hidden state rather than a static mean shortcut or extra depth alone, we ran two controls eval-only on the same checkpoint/split family (`t4b seed123 selfix step0200`) at both n100 (CPU) and n500 (GPU T4, no retrain): \texttt{mean\_ablation} replaces the hidden state entering the looped block with the global sequence mean (computed from `HARD_VALID`, n=100, no test leakage), and \texttt{direct\_finetuned} is a separately trained no-loop model on the same data recipe.
+To verify that the gain comes from the \textit{content} of the recurrent hidden state rather than a static mean shortcut or extra depth alone, we ran two controls eval-only on the same checkpoint/split family (\texttt{t4b seed123 selfix step0200}) at both n100 (CPU) and n500 (GPU T4, no retrain): \texttt{mean\_ablation} replaces the hidden state entering the looped block with the global sequence mean (computed from \texttt{HARD\_VALID}, n=100, no test leakage), and \texttt{direct\_finetuned} is a separately trained no-loop model on the same data recipe.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrrr}
 \toprule
@@ -293,7 +294,7 @@ Condition & n100 (200 rows) & n500 (1000 rows) & n500 avg tok & n500 trunc \\
 \bottomrule
 \end{tabular}
 \end{table}
-Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. A multiseed n500 GPU confirmation with per-seed selection-fix checkpoints (`seed42$\to$step400`, `seed123$\to$step200`, `seed456$\to$step300`) is ongoing; an earlier seed42 run that hardcoded `step200` produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
+Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. A multiseed n500 GPU confirmation with per-seed selection-fix checkpoints (\texttt{seed42}$\to$\texttt{step400}, \texttt{seed123}$\to$\texttt{step200}, \texttt{seed456}$\to$\texttt{step300}) is ongoing; an earlier seed42 run that hardcoded `step200` produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
 
 \section{Discussion}
 \textbf{What is supported.} As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100$\to$n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.
@@ -318,34 +319,39 @@ Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-
 
 \section{Future Work}
 \label{sec:future}
-\textbf{Adaptive halting.} Stop the loop once the answer stabilizes or a confidence margin is reached, instead of running a fixed $k=10$ on every input. The depth curve (gain emerging by $k=2$ and saturating around $k=4$--$6$) suggests this can preserve accuracy while substantially reducing fixed-depth compute; a training-free gate on the existing checkpoint is the cheapest first test (agreement, confidence margin, inter-step KL, hidden-state delta/acceleration), followed by a lightweight learned halting head if needed.
+\textbf{Adaptive halting.} Stop the loop once the answer stabilizes or a confidence margin is reached, instead of running a fixed $k=10$ on every input. The depth curve (gain emerging by $k=2$ and saturating around $k=4$--$6$) suggests this can preserve accuracy while substantially reducing fixed-depth compute; a training-free gate on the existing checkpoint is the cheapest first test (agreement, confidence margin, inter-step KL, hidden-state delta/acceleration \cite{wu2025,chen2025}), followed by a lightweight learned halting head \cite{graves2016,banino2021} if needed.
 
-\textbf{Gated residual state.} Introduce a minimal learned gate over a persistent residual stream carried across loop iterations, $s_t = g \cdot \mathrm{cand} + (1-g)\cdot s_{t-1}$ (Highway / GRU-style), so multi-hop evidence accumulated in early iterations is not overwritten by later passes. This is a one-factor extension of the proof of concept, evaluated first on n100 and only then on n500.
+\textbf{Gated residual state.} Introduce a minimal learned gate over a persistent residual stream carried across loop iterations, $s_t = g \cdot \mathrm{cand} + (1-g)\cdot s_{t-1}$ (Highway / GRU-style \cite{srivastava2015,cho2014}), so multi-hop evidence accumulated in early iterations is not overwritten by later passes. This is a one-factor extension of the proof of concept, evaluated first on n100 and only then on n500.
 
-\textbf{From gated residual to test-time memory.} Recurrent depth improves reasoning manipulation but does not by itself add knowledge capacity (Ouro, \S6.1). Titans \cite{behrouz2025} and the MIRAS framework address this with a neural long-term memory whose weights update at test time via surprise-driven inner-loop gradient descent and an adaptive forgetting gate. Titan-Llama \cite{pan2026} shows such a Neural Memory Module can be \textit{retrofit} onto a pre-trained small LLM with a frozen backbone and a per-channel read gate $O = \hat{\lambda} O_{\mathrm{hist}} + (1-\hat{\lambda}) O_{\mathrm{local}}$. A staged path --- minimal gated residual $\to$ small Titans-like memory (\textit{Titans-lite}) $\to$ NMM retrofit on a larger LFM2 --- is a \textbf{directional motivation, not an evaluated result} on LFM2/inner-block loops. For agentic use, test-time memorization introduces \textbf{memory poisoning} risk (prompt injection), so write gating, sanitization, and explicit user confirmation before sensitive actions are required.
+\textbf{From gated residual to test-time memory.} Recurrent depth improves reasoning manipulation but does not by itself add knowledge capacity (Ouro \cite{zhu2025}, \S6.1). Titans \cite{behrouz2025} and the MIRAS framework \cite{miras2025} address this with a neural long-term memory whose weights update at test time via surprise-driven inner-loop gradient descent and an adaptive forgetting gate. Titan-Llama \cite{pan2026} shows such a Neural Memory Module can be \textit{retrofit} onto a pre-trained small LLM with a frozen backbone and a per-channel read gate $O = \hat{\lambda} O_{\mathrm{hist}} + (1-\hat{\lambda}) O_{\mathrm{local}}$. A staged path --- minimal gated residual $\to$ small Titans-like memory (\textit{Titans-lite}) $\to$ NMM retrofit on a larger LFM2 --- is a \textbf{directional motivation, not an evaluated result} on LFM2/inner-block loops. For agentic use, test-time memorization introduces \textbf{memory poisoning} risk (prompt injection), so write gating, sanitization, and explicit user confirmation before sensitive actions are required.
 
 \textbf{Broader validation and usability.} Finalize multi-seed n500 confirmation with per-seed selection-fix checkpoints, a modest data mixture plus general QA/math checks for retention, and lightweight confidence calibration / answer formatting for practical use.
 
-\section*{References}
 \begin{thebibliography}{99}
-\bibitem{hao2024} Hao, S., et al. (2024). Training Large Language Models to Reason in a Continuous Latent Space. \textit{arXiv:2412.06769} (Coconut).
-\bibitem{saunshi2025} Saunshi, N., et al. (2025). Reasoning with Latent Thoughts: On the Power of Looped Transformers. \textit{ICLR 2025}, arXiv:2502.17416.
-\bibitem{geiping2025} Geiping, J., et al. (2025). Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach. \textit{arXiv:2502.05171}.
-\bibitem{zhu2025} Zhu, R.-J., et al. (2025). Scaling Latent Reasoning via Looped Language Models (Ouro). \textit{arXiv:2510.25741}.
-\bibitem{barez2025} Barez, F., et al. (2025). Do Latent Tokens Think? A Causal and Adversarial Analysis of Chain-of-Continuous-Thought. \textit{arXiv:2512.21711}.
-\bibitem{zhang2026} Zhang, Y., et al. (2026). Dynamics Within Latent Chain-of-Thought: An Empirical Study of Causal Structure. \textit{arXiv:2601.09352}.
-\bibitem{pfau2024} Pfau, J., Merrill, W., \& Bowman, S. R. (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models. \textit{arXiv:2404.15758}.
-\bibitem{graves2016} Graves, A. (2016). Adaptive Computation Time for Recurrent Neural Networks. \textit{arXiv:1603.08983} (ACT).
-\bibitem{banino2021} Banino, Y., et al. (2021). PonderNet: Learning to Ponder. \textit{arXiv:2107.05407}.
-\bibitem{dehghani2019} Dehghani, M., et al. (2019). Universal Transformers. \textit{ICLR 2019}, arXiv:1807.03819.
-\bibitem{srivastava2015} Srivastava, R. K., et al. (2015). Highway Networks. \textit{arXiv:1505.00387}; Cho, K., et al. (2014). Learning Phrase Representations using RNN Encoder--Decoder (GRU). \textit{arXiv:1406.1078}.
-\bibitem{wu2025} Wu, W., et al. (2025). Two-Scale Latent Dynamics / acceleration-based exit. \textit{arXiv:2509.23314}; Chen, Y., et al. (2025). ITT. \textit{arXiv:2502.13842}.
-\bibitem{behrouz2025} Behrouz, A., Zhong, P., \& Mirrokni, V. (2025). Titans: Learning to Memorize at Test Time. \textit{NeurIPS 2025}, arXiv:2501.00663. (MIRAS: \url{https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/})
-\bibitem{pan2026} Pan, S., \& Behrouz, A. (2026). Titan-Llama: Retrofitting Pre-trained LLMs with External Neural Memory Modules. \textit{arXiv:2610.19210}.
-\bibitem{lfm2} Liquid AI. LFM2-350M model card. \url{https://huggingface.co/LiquidAI/LFM2-350M}.
+% Numeric citation style ([1], [2], ...) consistent with LaTeX \cite in article class.
+\bibitem{hao2024} S. Hao, N. Sze, Y. Su, et al. ``Training large language models to reason in a continuous latent space,'' \textit{arXiv:2412.06769}, 2024 (Coconut).
+\bibitem{saunshi2025} N. Saunshi, R. Liu, S. Zhang, et al. ``Reasoning with latent thoughts: On the power of looped transformers,'' in \textit{ICLR}, 2025, arXiv:2502.17416.
+\bibitem{geiping2025} J. Geiping, S. McLeish, W. Sawyer, et al. ``Scaling up test-time compute with latent reasoning: A recurrent depth approach,'' \textit{arXiv:2502.05171}, 2025.
+\bibitem{zhu2025} R.-J. Zhu, S. Wang, Y. Zhang, et al. ``Scaling latent reasoning via looped language models (Ouro),'' \textit{arXiv:2510.25741}, 2025.
+\bibitem{barez2025} F. Barez, A. F. T. Martins, et al. ``Do latent tokens think? A causal and adversarial analysis of chain-of-continuous-thought,'' \textit{arXiv:2512.21711}, 2025.
+\bibitem{zhang2026} Y. Zhang, et al. ``Dynamics within latent chain-of-thought: An empirical study of causal structure,'' \textit{arXiv:2601.09352}, 2026.
+\bibitem{pfau2024} J. Pfau, W. Merrill, and S. R. Bowman. ``Let's think dot by dot: Hidden computation in transformer language models,'' \textit{arXiv:2404.15758}, 2024.
+\bibitem{dehghani2019} M. Dehghani, S. Gouws, O. Vinyals, K. Gregor, and C. Raffel. ``Universal transformers,'' in \textit{ICLR}, 2019, arXiv:1807.03819.
+\bibitem{graves2016} A. Graves. ``Adaptive computation time for recurrent neural networks,'' \textit{arXiv:1603.08983}, 2016 (ACT).
+\bibitem{banino2021} Y. Banino, C. Baroni, B. Pardo, et al. ``PonderNet: Learning to ponder,'' \textit{arXiv:2107.05407}, 2021.
+\bibitem{srivastava2015} R. K. Srivastava, K. Greff, and J. Schmidhuber. ``Highway networks,'' \textit{arXiv:1505.00387}, 2015.
+\bibitem{cho2014} K. Cho, B. van Merri\"enboer, D. Bahdanau, and Y. Bengio. ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' \textit{arXiv:1406.1078}, 2014 (GRU).
+\bibitem{wu2025} W. Wu, et al. ``Two-scale latent dynamics / acceleration-based exit,'' \textit{arXiv:2509.23314}, 2025.
+\bibitem{chen2025} Y. Chen, et al. ``ITT,'' \textit{arXiv:2502.13842}, 2025.
+\bibitem{behrouz2025} A. Behrouz, P. Zhong, and V. Mirrokni. ``Titans: Learning to memorize at test time,'' in \textit{NeurIPS}, 2025, arXiv:2501.00663.
+\bibitem{miras2025} Google Research. ``Titans + MIRAS: Helping AI have long-term memory,'' \url{https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/}, 2025.
+\bibitem{pan2026} S. Pan and A. Behrouz. ``Titan-Llama: Retrofitting pre-trained LLMs with external neural memory modules,'' \textit{arXiv:2610.19210}, 2026.
+\bibitem{lfm2} Liquid AI. ``LFM2-350M model card,'' \url{https://huggingface.co/LiquidAI/LFM2-350M}, 2025.
 \end{thebibliography}
 
 \section*{Appendix A. Reproducibility}
+\begin{table}[H]
+\centering
 \begin{tabular}{ll}
 \toprule
 Artifact & Location \\
@@ -358,11 +364,12 @@ Standalone Python repro & \texttt{repro/} in GitHub repository \\
 Raw results (JSON) & \texttt{v5b2\_results/} in GitHub repository \\
 \bottomrule
 \end{tabular}
+\end{table}
 
 \bigskip
 GitHub repository: \url{https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
 
 \section*{Appendix B. Gate rule}
-Behavioral/causal gate: \texttt{full > 0.555} ($>$ direct + 3pp), \texttt{full - noloop >= 0.05}, \texttt{zero < 0.05}. n100 first; n500 only after n100 behavioral/causal pass. Diagnostics (node probe, depth curve, latency) reported separately.
+Behavioral/causal gate: \texttt{full > 0.555} (fixed threshold; historical origin from v5a, not a fair baseline), \texttt{full - noloop >= 0.05}, \texttt{zero < 0.05}. n100 first; n500 only after n100 behavioral/causal pass. Diagnostics (node probe, depth curve, latency) reported separately.
 
 \end{document}
