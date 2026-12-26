@@ -6,7 +6,7 @@ What this does (same as kaggle_v5b2_gate.ipynb):
   2. Loads LiquidAI/LFM2-350M (base).
   3. Builds LoopedLatentEngineV5B (loop layers 8-15, k=10) and unfreezes the loop block.
   4. Trains 400 steps on hard10 train_4k (answer CE + node CE aux, NODE_W=0.5).
-  5. Sweeps checkpoints by node_acc (diagnostic selector), picks best.
+  5. Selection-fix: sweeps checkpoints by full-probe answer acc on HARD_VALID (no test leakage).
   6. Runs early-decode loss sweep and the n100 causal gate: full / noloop / zero.
   7. Writes JSON results under <out_dir>/v5b2/results/hard10_loop_v5b2_4k/.
 
@@ -203,19 +203,24 @@ else:
     unfreeze_loop(engine)   # otherwise the loop block is frozen and nothing is trained
     train_v5b2(engine, HARD_TRAIN_4K, k=K, max_steps=MAX_STEPS,
                lr=1e-5, grad_accum=4, save_every=SAVE_EVERY)
-    # checkpoint sweep: pick by node_acc (diagnostic selector)
+    # selection-fix: pick by full-probe answer acc on HARD_VALID (n=100, no test leakage).
+    # node_acc is diagnostic only (~chance), never used as a selector or gate.
     sweep = []
     for st in [100, 200, 300, 400]:
         pth = os.path.join(CKPT_OUT_DIR, f'step{st:04d}.pt')
         if not os.path.exists(pth):
             continue
         load_v5b2_ckpt(engine, pth)
-        na = node_acc_v5b2(engine, HARD_TEST, k=K, n=100)
-        sweep.append({'step': st, 'node_acc': na['node_acc'], 'n_steps': na['n_steps'], 'ckpt': pth})
-        print('CKPT_SWEEP', sweep[-1], flush=True)
-    save_result_v5b2('hard10_loop_v5b2_4k_ckpt_sweep_nodeacc.json', {'sweep': sweep})
-    best = max(sweep, key=lambda x: x['node_acc']) if sweep else {
-        'step': MAX_STEPS, 'node_acc': None, 'ckpt': os.path.join(CKPT_OUT_DIR, 'latest.pt')}
+        res = eval_v5b2(engine, HARD_VALID, k=K, n=100, max_new=MAX_NEW,
+                        ablate='none', label=f'selection-fix valid n100 step{st}')
+        sweep.append({'step': st, 'valid_full_acc': res['acc'],
+                      'valid_orig': res['acc_orig'], 'valid_swap': res['acc_swap'],
+                      'avg_tokens': res['avg_tokens'], 'ckpt': pth})
+        print('CKPT_SWEEP_SELFIX', sweep[-1], flush=True)
+    save_result_v5b2('hard10_loop_v5b2_4k_ckpt_sweep_selfix.json',
+                     {'selector': 'valid_full_probe_acc', 'sweep': sweep})
+    best = max(sweep, key=lambda x: x['valid_full_acc']) if sweep else {
+        'step': MAX_STEPS, 'valid_full_acc': None, 'ckpt': os.path.join(CKPT_OUT_DIR, 'latest.pt')}
     load_v5b2_ckpt(engine, best['ckpt'])
     print('BEST_CKPT', best, flush=True)
 
@@ -242,12 +247,14 @@ checks = {
     'zero_collapsed': bool(zero < 0.05),
 }
 summary = {
-    'exp': EXP, 'n': args.n, 'direct_baseline_ref': DIRECT_BASELINE,
+    'exp': EXP, 'n': args.n, 'gate_full_threshold': GATE_MIN_FULL,
     'full': full, 'noloop': noloop, 'zero': zero,
     'full_minus_noloop': round(full - noloop, 5),
     'checks': checks,
     'GATE': 'GREEN' if all(checks.values()) else 'RED',
-    'note': 'Portable reproduction script (no Kaggle UI). Same mechanism as kaggle_v5b2_gate.ipynb.',
+    'note': 'Portable reproduction (no Kaggle UI), selection-fix by HARD_VALID full-probe acc. '
+            'GATE_MIN_FULL is a fixed threshold (historical origin 0.525 from v5a), NOT a fair baseline; '
+            'fair no-loop comparators are noloop (same ckpt) and direct_finetuned.',
 }
 save_result_v5b2(f'hard10_loop_v5b2_4k_n{args.n}_summary.json', summary)
 print('GATE_SUMMARY', json.dumps(summary, ensure_ascii=False), flush=True)

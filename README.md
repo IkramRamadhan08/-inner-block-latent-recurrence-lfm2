@@ -1,19 +1,27 @@
 ﻿# Inner-Block Latent Recurrence on LFM2-350M (Hard 10-Hop ProsQA)
 
+> **Headline (fair, apple-to-apple):** loop layers 8–15 (`k=10`, no CoT tokens) → n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 selection-fix confirm `full 0.578 / noloop 0.522 / zero 0.000`, `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
+
 Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
 We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
 
-- **Paper (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf)
-- **Paper source (HTML):** [`paper/lfm2_looped_latent_hard10_v5b2.html`](paper/lfm2_looped_latent_hard10_v5b2.html)
+- **Paper (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf) · **source:** [`paper/*.tex`](paper/lfm2_looped_latent_hard10_v5b2.tex) / [`*.html`](paper/lfm2_looped_latent_hard10_v5b2.html)
+- **Reproduce:** `python repro/reproduce_n100_gate.py` (selection-fix) · **clean sequential lab:** `../latent_loop_lab/` (sibling folder: `01–03` recipe + `04_halting.py` + residual/Titans templates; to be published as companion repo before release)
+
+<details>
+<summary>Kaggle run links (7 notebooks + confirmations)</summary>
+
 - **Kaggle n100 gate notebook:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2
 - **Kaggle n500 confirm notebook:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500
 - **T2+T3 (acc-by-k + latency):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t2t3
 - **T1 no-aux ablation:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t1-noaux
 - **T4 seeds (robustness):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4-seed456
-- **T4b selection-fix (in progress):** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
+- **T4b selection-fix:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
 - **n500 selection-fix confirm:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
 - **n500 apple-to-apple controls (GPU eval-only):** https://www.kaggle.com/code/ikramramadhan13/v5b2-apple2apple-n500-gpu
 - **n500 multiseed GPU (selection-fix):** https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed42-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed123-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed456-gpu
+
+</details>
 
 > **Status:** technical report / proof-of-concept (**not peer-reviewed**).  
 > Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, n100 + n500 confirm. n500 apple-to-apple controls are in; n500 multiseed GPU confirmation is being finalized with per-seed selection-fix checkpoints.
@@ -194,12 +202,14 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 
 ## Citation
 
+> **DOI status:** Zenodo draft is pending the final n500 multi-seed table + `v0.1-poc` tag; **no DOI is claimed yet**. Cite the GitHub repository below for now, and replace this entry with the DOI-bearing version once `v0.1-poc` is published.
+
 ```bibtex
 @misc{ramadhan2026latentloop,
   author = {Ramadhan, Ikram},
   title = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)},
   year = {2026},
-  howpublished = {GitHub repository / technical report},
+  howpublished = {GitHub repository / technical report (not peer-reviewed; Zenodo DOI pending)},
   url = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
 }
 ```

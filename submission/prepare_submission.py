@@ -159,14 +159,17 @@ Best regards,
             "related_identifiers": [
                 {"identifier": repo, "relation": "isSupplementTo", "scheme": "url"}
             ] if repo else [],
-            "notes": f"arXiv endorsement status: {status}. Prepared with submission/prepare_submission.py.",
+            "notes": "Technical report generated from the GitHub release; see related_identifiers for source code.",
         }
     }
     (OUT / "zenodo_metadata.json").write_text(
         json.dumps(zenodo_meta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
+    # ZENODO_TOKEN is only needed by zenodo_deposit.py, not for generating drafts.
     missing = [k for k in ("AUTHOR_EMAIL", "ORCID", "ARXIV_ACCOUNT_EMAIL", "ZENODO_TOKEN") if not env.get(k)]
+    print("Required for prepare only: AUTHOR_EMAIL, ORCID, ARXIV_ACCOUNT_EMAIL; "
+          "ZENODO_TOKEN is needed later by zenodo_deposit.py.")
     print("Generated submission drafts in:", OUT)
     for f in sorted(OUT.iterdir()):
         print(" -", f.name, f.stat().st_size, "bytes")
