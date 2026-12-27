@@ -230,7 +230,7 @@
   <tr><td><code>direct_finetuned</code></td><td><b>0.285</b></td><td><b>0.266</b></td><td>25.15</td><td>543</td></tr>
   <tr><td><b>full</b> (selection-fix confirm, seed123 step200)</td><td><b>0.675</b></td><td><b>0.578</b></td><td>&mdash;</td><td>&mdash;</td></tr>
 </table>
-<p>Both controls collapse or remain far below <code>full</code> at n500, supporting the causal role of the iterated hidden state. A multiseed n500 GPU confirmation with per-seed selection-fix checkpoints (seed42&rarr;step400, seed123&rarr;step200, seed456&rarr;step300) is ongoing; an earlier seed42 run that hardcoded step200 produced a degenerate <code>noloop</code> (971/1000 empty outputs) and is quarantined rather than reported.</p>
+<p>Both controls collapse or remain far below <code>full</code> at n500, supporting the causal role of the iterated hidden state. Multiseed n500 GPU Kaggle runs with per-seed selection-fix checkpoints (<code>seed42&rarr;step400</code>, <code>seed123&rarr;step200</code>, <code>seed456&rarr;step300</code>) are complete; result JSONs are pending pull/verification in this repo, so they are not reported here. An earlier seed42 run that hardcoded <code>step200</code> produced a degenerate <code>noloop</code> (971/1000 empty outputs) and is quarantined rather than reported.</p>
 
 <h2>6. Discussion</h2>
 <p><b>What is supported.</b> As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100&rarr;n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.</p>
@@ -241,7 +241,7 @@
 <h2>7. Scope and Current Boundaries</h2>
 <ul>
   <li><b>Focused validation.</b> Established on hard 10-hop ProsQA with LFM2-350M; broader task coverage (data mixture, general QA/math) is planned follow-up.</li>
-  <li><b>Robustness in progress.</b> Selection-fix stabilizes n100 across 3 seeds (gap +0.157&plusmn;0.038); n500 confirm passes (gap +0.056), apple-to-apple n500 controls are complete (<code>mean_ablation</code> 0.000, <code>direct_finetuned</code> 0.266), and n500 multi-seed GPU confirmation is underway.</li>
+  <li><b>Robustness in progress.</b> Selection-fix stabilizes n100 across 3 seeds (gap +0.157&plusmn;0.038); n500 confirm passes (gap +0.056), apple-to-apple n500 controls are complete (<code>mean_ablation</code> 0.000, <code>direct_finetuned</code> 0.266), and n500 multi-seed GPU runs are complete (JSONs pending pull/verification).</li>
   <li><b>Fixed-depth compute.</b> Fixed k=10 measures ~16.7&times; noloop ms/sample on T4; adaptive halting is planned to allocate depth on demand.</li>
   <li><b>Probe coverage.</b> A linear probe at a single position does not capture nonlinear/distributed state; representational analysis remains open.</li>
   <li><b>Status.</b> Technical report / proof-of-concept, not peer-reviewed.</li>

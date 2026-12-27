@@ -32,7 +32,7 @@ Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`
 
 ## Status saat ini
 - Kontrol apple-to-apple n100 + n500 (GPU eval-only) **sudah masuk** ke README, paper (`.tex`/`.html`/`.pdf`), dan `v5b2_results/`.
-- Konfirmasi n500 multiseed GPU **sedang difinalisasi** dengan checkpoint selection-fix per seed (`42→400`, `123→200`, `456→300`). Tabel headline n500 di paper sengaja belum dikunci sampai angka final itu masuk; setelah itu baru satu reconciliasi + tag `v0.1-poc` + Zenodo draft.
+- Konfirmasi n500 multiseed GPU: **run Kaggle ketiga seed sudah COMPLETE** (`42->400`, `123->200`, `456->300`), JSON hasil belum ditarik/diverifikasi ke repo ini. Tabel headline n500 di paper sengaja belum dikunci sampai angka final itu masuk; setelah itu baru satu reconciliasi + tag `v0.1-poc` + Zenodo draft.
 - ArXiv v1 menyusul setelah n500 final + endorsement aman (lihat bawah).
 
 ## 4) arXiv (setelah n500 apple-to-apple selesai + endorsement)

@@ -36,9 +36,9 @@ Outputs (JSON): `./artifacts/v5b2/results/hard10_loop_v5b2_4k/`
 - `hard10_loop_v5b2_4k_ckpt_sweep_selfix.json`
 - `hard10_loop_v5b2_4k_early_decode_loss.json`
 
-Reference numbers (reported): `full=0.615, noloop=0.415, zero=0.0` (direct baseline ref 0.525). Pass gate: `full > 0.555`, `full-noloop >= 0.05`, `zero < 0.05`.
+Reference numbers (reported): `full=0.615, noloop=0.415, zero=0.0` (same checkpoint). Pass gate: `full > 0.555` (fixed threshold; historical origin from v5a, not a fair baseline), `full-noloop >= 0.05`, `zero < 0.05`. (The historical v5a `0.525` is not used as a comparator.)
 
-> Note: training is stochastic (single seed=42 by default). Small variance is expected; the causal direction (full > noloop, zero collapsed) is the key check. Multi-seed n100 and n500 confirmations are recorded in `v5b2_results/`.
+> Note: training is stochastic (single seed=42 by default). Small variance is expected; the causal direction (full > noloop, zero collapsed) is the key check. Multi-seed n100 confirmations are recorded in `v5b2_results/`; n500 multiseed GPU runs are complete on Kaggle but result JSONs are pending pull/verification in this repo.
 
 ## 3) Eval-only (use an existing checkpoint)
 ```bash
@@ -52,7 +52,7 @@ Frozen reference outputs are committed under `v5b2_results/` (24 JSON files, plu
 - n500 apple-to-apple controls (GPU eval-only, same checkpoint/splits): `hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json`
 - selection-fix 3 seeds (n100): `hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json`
 - depth/latency (T2+T3): `hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json`
-- no-aux ablation (T1): `hard10_loop_v5b2_4k_t1_noaux_n100_summary.json`
+- no-aux ablation (T1): `hard10_loop_v5b2_4k_noaux_n100_summary.json`
 
 `v5b2_results/audit/` holds a quarantined seed42 n500 run that used the wrong checkpoint (`step0200` instead of the selection-fix `step0400`); **do not cite those numbers** (see `audit/README.md`).
 
