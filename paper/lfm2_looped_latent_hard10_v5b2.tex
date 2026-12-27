@@ -298,7 +298,7 @@ Condition & n100 (200 rows) & n500 (1000 rows) & n500 avg tok & n500 trunc \\
 \bottomrule
 \end{tabular}
 \end{table}
-Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. Multiseed n500 GPU Kaggle runs with per-seed selection-fix checkpoints (\texttt{seed42}$\to$\texttt{step400}, \texttt{seed123}$\to$\texttt{step200}, \texttt{seed456}$\to$\texttt{step300}) are complete; result JSONs are pending pull/verification in this repo, so they are not reported here. An earlier seed42 run that hardcoded \texttt{step200} produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
+Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. The canonical 3-seed n500 multiseed with per-seed selection-fix checkpoints (\texttt{seed42}$\to$\texttt{step400}, \texttt{seed123}$\to$\texttt{step200}, \texttt{seed456}$\to$\texttt{step300}) is reported in \S4.1 (mean full $0.581\pm0.015$, noloop $0.474\pm0.066$, gap $+0.107\pm0.081$; seed456 gap-miss +0.045). An earlier seed42 run that hardcoded \texttt{step200} produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
 
 \section{Discussion}
 \textbf{What is supported.} As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100$\to$n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.

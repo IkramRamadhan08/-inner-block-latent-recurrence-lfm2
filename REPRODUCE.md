@@ -59,7 +59,7 @@ Frozen reference outputs are committed under `v5b2_results/` (24 JSON files, plu
 ## 5) Kaggle notebooks (optional, same logic)
 The `kaggle_v5b2_*.ipynb` notebooks contain the same logic and were used for the reported Kaggle T4 runs. They remain available for convenience, but **Kaggle is not required** now that `repro/` scripts exist.
 
-Canonical n500 confirm notebook: `kaggle_v5b2_n500_selfix_confirm.ipynb` (selection-fix, evaluates step0200 by default).
+Canonical n500 multiseed (3-seed selection-fix, final PoC): `v5b2-multiseed-n500-seed{42,123,456}-gpu` (aggregate `v5b2_results/multiseed_n500_3seed_summary.json`); the earlier single-seed confirm notebook is `kaggle_v5b2_n500_selfix_confirm.ipynb` (seed123, step0200).
 
 For n500 apple-to-apple / multiseed eval-only on GPU (`enable_gpu=true`, same checkpoints and splits, **no retrain**), use `v5b2-apple2apple-n500-gpu` and `v5b2-multiseed-n500-seed{42,123,456}-gpu`. **Important:** the per-seed selection-fix checkpoint differs — `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`; hardcoding `BEST_STEP=200` for all seeds produces an invalid `noloop` measurement.
 

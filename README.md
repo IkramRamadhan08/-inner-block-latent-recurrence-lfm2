@@ -86,7 +86,7 @@ Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 
 | `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | **0.000** | 0.000 / 0.000 | 32.0 / 1000 |
 | `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | **0.266** | 0.266 / 0.266 | 25.15 / 543 |
 
-Both controls collapse or stay far below `full` at n500 (`0.578` selection-fix confirm / `0.601` earlier confirm), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
+Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.581?0.015`, `direct_finetuned 0.266`), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
 
 > Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately on the same data recipe/split family) — this is the fair no-loop comparator. Old `direct 0.525` (v5a) is historical only, never mixed into the fair tables. n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
 
@@ -198,7 +198,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Scope and Current Boundaries
 
 - Focused validation on 1 task (synthetic hard 10-hop ProsQA) and 1 model (LFM2-350M); broader data mixture and general benchmarks are planned.
-- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038); n500 confirm passes with a modest margin, apple-to-apple n500 controls are complete (`mean 0.000`, `direct_finetuned 0.266`), and n500 multi-seed GPU runs are complete (JSONs pending pull/verification).
+- Selection-fix stabilizes n100 across 3 seeds (+0.157?0.038). Canonical 3-seed n500 multiseed (selection-fix) is complete: `full 0.581?0.015`, `noloop 0.474?0.066`, `gap +0.107?0.081` (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (`mean 0.000`, `direct_finetuned 0.266`).
 - Fixed k=10 measures ~16.7x noloop on T4; adaptive halting is planned to allocate depth on demand.
 - The linear probe covers one readout position and does not capture nonlinear/distributed state; representational analysis remains open.
 - Not peer-reviewed (technical report / proof-of-concept).
