@@ -4,4 +4,11 @@ artifacts/
 .venv/
 submission/.env
 submission/out/
-
+# pulled ProsQA data snapshots (upstream data, not results)
+v5b2_results/prosqa_test.json
+v5b2_results/prosqa_train.json
+v5b2_results/prosqa_valid.json
+v5b2_results/test.json
+v5b2_results/train_2k.json
+v5b2_results/train_4k.json
+v5b2_results/valid.json

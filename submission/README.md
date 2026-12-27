@@ -32,15 +32,15 @@ Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`
 
 ## Status saat ini
 - Kontrol apple-to-apple n100 + n500 (GPU eval-only) **sudah masuk** ke README, paper (`.tex`/`.html`/`.pdf`), dan `v5b2_results/`.
-- Konfirmasi n500 multiseed GPU: **run Kaggle ketiga seed sudah COMPLETE** (`42->400`, `123->200`, `456->300`), JSON hasil belum ditarik/diverifikasi ke repo ini. Tabel headline n500 di paper sengaja belum dikunci sampai angka final itu masuk; setelah itu baru satu reconciliasi + tag `v0.1-poc` + Zenodo draft.
-- ArXiv v1 menyusul setelah n500 final + endorsement aman (lihat bawah).
+- Konfirmasi n500 multiseed GPU (3 seed, selection-fix) **COMPLETE + pulled** (`42->400`, `123->200`, `456->300`): seed123 `0.578/0.522 (+0.056)`, seed456 `0.565/0.520 (+0.045, gap-miss)`, seed42 `0.601/0.380 (+0.221)`; mean `full 0.581?0.015 / noloop 0.474?0.066 / gap +0.107?0.081`. Direction 3/3, margin modest/high-variance. `direct 0.525` tetap hanya konteks v5a, bukan komparator adil. Tabel headline n500 sudah dikunci; lanjut tag `v0.1-poc` + Zenodo draft.
+- ArXiv v1: angka n500 final sudah masuk paper; tinggal endorsement + akun arXiv (lihat bawah).
 
-## 4) arXiv (setelah n500 apple-to-apple selesai + endorsement)
+## 4) arXiv (n500 final sudah masuk; tinggal endorsement + submit)
 1. Daftar/verifikasi akun di `https://arxiv.org`, cek apakah butuh endorsement (untuk submitter baru di `cs.CL` sejak Jan 2026 **wajib** endorsement personal dari penulis arXiv mapan di domain tersebut, atau email institusi + paper arXiv yang sudah di-claim).
 2. START NEW SUBMISSION → `cs.CL` (secondary `cs.AI`) → sistem kirim endorsement request email → kirim template dari `submission/out/endorsement_request.txt` + kode 6 karakter ke endorser.
 3. Upload `submission/out/arxiv_main.tex` + `paper/figures/*.png` (arXiv akan kompilasi TeX di server; PDF HTML ada sebagai referensi visual).
 4. Tempel judul/abstract/comments dari `submission/out/arxiv_metadata.txt`, preview PDF, lalu Submit. Moderasi biasanya 1–3 hari kerja.
-5. Setelah n500 apple-to-apple/multi-seed final, update angka bila perlu → v2.
+5. Upload `submission/out/arxiv_main.tex` + `paper/figures/*.png` (arXiv kompilasi TeX di server; PDF HTML sebagai referensi visual). Preview PDF sebelum Submit.
 
 ## Catatan jujur
 - Paper ini **technical report / proof-of-concept, bukan peer-reviewed**; klaim dibatasi sengaja (1 task, 1 model), jadi jangan ditambah klaim SOTA/general saat submit.

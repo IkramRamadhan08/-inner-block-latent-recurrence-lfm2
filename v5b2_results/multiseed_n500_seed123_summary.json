@@ -1,0 +1,66 @@
+{
+  "exp": "hard10_loop_v5b2_4k_selfix_meanablation",
+  "eval_n": 500,
+  "best_step": 200,
+  "device": "cuda:0",
+  "gpu_name": "Tesla T4",
+  "torch_version": "2.11.0+cu130",
+  "hyperparams": {
+    "k": 10,
+    "max_new": 32,
+    "max_prefix": 1024,
+    "loop_range": [
+      8,
+      15
+    ]
+  },
+  "per_seed": {
+    "seed123": {
+      "seed": 123,
+      "ckpt": "/kaggle/input/v5b2-latent-lfm2-t4b-seed123/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0200.pt",
+      "full": {
+        "acc": 0.578,
+        "acc_orig": 0.568,
+        "acc_swap": 0.588,
+        "avg_tokens": 21.3,
+        "trunc": null,
+        "n": 1000
+      },
+      "noloop": {
+        "acc": 0.522,
+        "acc_orig": 0.526,
+        "acc_swap": 0.518,
+        "avg_tokens": 10.38,
+        "trunc": null,
+        "n": 1000
+      },
+      "delta_full_minus_noloop": 0.056
+    }
+  },
+  "aggregate": {
+    "full": {
+      "mean": 0.578,
+      "std": 0.0,
+      "values": [
+        0.578
+      ],
+      "n_seeds": 1
+    },
+    "noloop": {
+      "mean": 0.522,
+      "std": 0.0,
+      "values": [
+        0.522
+      ],
+      "n_seeds": 1
+    },
+    "delta_full_minus_noloop": {
+      "mean": 0.056,
+      "std": 0.0,
+      "values": [
+        0.056
+      ],
+      "n_seeds": 1
+    }
+  }
+}

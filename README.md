@@ -1,6 +1,6 @@
 # Inner-Block Latent Recurrence on LFM2-350M (Hard 10-Hop ProsQA)
 
-> **Headline (fair, apple-to-apple):** loop layers 8–15 (`k=10`, no CoT tokens) → n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 selection-fix confirm `full 0.578 / noloop 0.522 / zero 0.000`, `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
+> **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581?0.015 / noloop 0.474?0.066 / zero 0.000` (gap `+0.107?0.081`, direction 3/3; seed456 gap-miss +0.045), `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
 
 Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
 We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
@@ -19,12 +19,12 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 - **T4b selection-fix:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed123 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed456 , https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42
 - **n500 selection-fix confirm:** https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-n500-selfix-confirm
 - **n500 apple-to-apple controls (GPU eval-only):** https://www.kaggle.com/code/ikramramadhan13/v5b2-apple2apple-n500-gpu
-- **n500 multiseed GPU (selection-fix):** https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed42-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed123-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed456-gpu
+- **n500 multiseed GPU (selection-fix, COMPLETE):** https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed42-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed123-gpu , https://www.kaggle.com/code/ikramramadhan13/v5b2-multiseed-n500-seed456-gpu
 
 </details>
 
 > **Status:** technical report / proof-of-concept (**not peer-reviewed**).  
-> Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, n100 + n500 confirm. n500 apple-to-apple controls are in; n500 multiseed GPU Kaggle runs are complete; result JSONs are pending pull/verification in this repo.
+> Evidence is narrow: 1 task (hard 10-hop ProsQA), 1 model, n100 + n500 confirm. n500 apple-to-apple controls and **n500 multiseed (3-seed, selection-fix, per-seed checkpoints)** are in. See the 3-seed table below (direction consistent; gap modest/high-variance at n500).
 
 ## Quick reproduce
 
@@ -55,16 +55,27 @@ Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses t
 
 Balanced evaluation: each example scored in original + swapped answer order (`n` examples = `2n` rows), greedy decode (`max_new=32`).
 
-| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows) |
+| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows, 3-seed selection-fix, mean?std) |
 |---|---:|---:|---:|
-| `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.601** |
-| `noloop` (single pass, no repeated loop) | 0.415 | 0.44 / 0.39 | 0.380 |
-| `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 |
+| `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.581 ? 0.015** |
+| `noloop` (same ckpt, single pass) | 0.415 | 0.44 / 0.39 | 0.474 ? 0.066 |
+| `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 (prior confirm) |
 
 > **Fairness rule (important):** the historical `direct 0.525` from the old frozen-loop v5a run is **NOT** an apple-to-apple baseline for v5b2 (different run, frozen loop) and must **not** be used in gain claims. The only fair no-loop comparisons are **`noloop`** (same v5b2 checkpoint, single pass) and **`direct_finetuned`** below (separate no-loop checkpoint, same data recipe/split family). The fixed pre-registered gate threshold `full > 0.555` originates from that old reference but remains unchanged as a threshold only.
 
-**Fair deltas (n500):** original-selector confirm (`0.601/0.380`) gives `full - noloop = +0.221` (same checkpoint). Selection-fix confirm (`0.578/0.522`, same family as apple-to-apple controls) gives `full - noloop = +0.056` and `full - direct_finetuned = +0.312`.  
-**Gate (n500):** `full > 0.555` PASS, `full-noloop >= 0.05` PASS, `zero collapse` PASS => **GREEN**.
+**n500 multiseed per-seed (selection-fix, the canonical n500):**
+
+| Seed (best step) | full | noloop | gap | gate gap ?0.05 |
+|---|---:|---:|---:|:---:|
+| 123 (`step0200`) | 0.578 | 0.522 | +0.056 | PASS |
+| 456 (`step0300`) | 0.565 | 0.520 | +0.045 | FAIL (?0.005) |
+| 42 (`step0400`) | 0.601 | 0.380 | +0.221 | PASS |
+| **Mean ? std** | **0.581 ? 0.015** | **0.474 ? 0.066** | **+0.107 ? 0.081** | mean PASS; not all per-seed |
+
+**Fair deltas (n500, 3-seed mean):** `full - noloop = +0.107` (same-checkpoint ablation, mean). `full - direct_finetuned = +0.315` vs `direct_finetuned 0.266` (separate no-loop ckpt, same data recipe/split family).  
+**Gate (n500, 3-seed):** `full > 0.555` PASS (3/3), `mean gap >= 0.05` PASS, but **per-seed gap not uniform** (seed456 +0.045). `zero` collapse PASS (prior confirm). => **Direction GREEN; margin modest/high-variance.**
+
+> **Reconciliation (two earlier n500 numbers):** `0.601/0.380` was seed42 (step400); `0.578/0.522` was seed123 (step200). Both are real selection-fix runs ? different seeds, not a contradiction. The 3-seed table above is the canonical final n500.
 
 ### Apple-to-apple controls (n100 CPU + n500 GPU, eval-only, same checkpoint/protocol)
 
@@ -88,14 +99,13 @@ Both controls collapse or stay far below `full` at n500 (`0.578` selection-fix c
 - **Latency (T4, T3, fixed k=10):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample`, `zero 1814 ms/sample` (batch=1, max_new=32). Since accuracy saturates around k=4–6, adaptive halting is the planned follow-up to allocate depth on demand.
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 smallest gap +0.060 under noisy node-probe selector) => **partial robustness**.
 - **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
-- **n500 selection-fix confirm (seed123 ckpt, best_step=200):** `full 0.578 / noloop 0.522 / zero 0.0` (gap +0.056) — **GREEN** (passes gate) but modest margin; `direct_n500` not measured in this run. Causal direction holds at n500.
-- **n500 multiseed GPU:** Kaggle runs for all 3 seeds are **COMPLETE** (`seed42/123/456`); result JSONs are pending pull/verification into this repo. Per-seed selection-fix checkpoints: `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`. An earlier `seed42` run wrongly used `step0200` and produced a degenerate `noloop 0.018` (971/1000 empty outputs); those JSONs are quarantined under `v5b2_results/audit/` and **excluded** from all tables.
+- **n500 multiseed GPU (COMPLETE, canonical):** per-seed selection-fix checkpoints `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`. Results: `123: 0.578/0.522 (+0.056)`, `456: 0.565/0.520 (+0.045)`, `42: 0.601/0.380 (+0.221)`; mean `full 0.581?0.015`, `noloop 0.474?0.066`, `gap +0.107?0.081`. Direction consistent; seed456 gap misses 0.05 by 0.005 (high variance, noloop seed42 outlier-low). An earlier `seed42` run wrongly used `step0200` (degenerate `noloop 0.018`, 971/1000 empty) is quarantined under `v5b2_results/audit/` and **excluded**.
 
 ## What is / is not claimed
 
 **Claimed (proof of concept):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100) and confirms at n500.
 
-**Scope / in progress:** validation currently centers on one task and model; apple-to-apple controls (`mean_ablation` + `direct_finetuned`) are complete at both n100 and n500 (GPU eval-only), while n500 multiseed GPU Kaggle runs are complete; result JSONs are pending pull/verification in this repo. Broader benchmarks, efficiency via adaptive halting, and explicit per-step decodability are planned follow-ups rather than claims made here.
+**Scope / next (v6):** validation currently centers on one task and model. Apple-to-apple controls (`mean_ablation` + `direct_finetuned`) and 3-seed n500 multiseed (selection-fix) are complete; causal direction is consistent 3/3 but n500 gap is modest/high-variance (seed456 +0.045 misses 0.05). Next: adaptive halting, gated residual, broader task generalization (v6) ? planned, not claimed.
 
 ## Repository Structure
 
@@ -169,11 +179,11 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 2. Attach the matching T4b kernel output as a data source (contains the selected checkpoint).
 3. Settings: **GPU T4**, **Internet ON** → Run All.
 
-(`kaggle_v5b2_n500_gate.ipynb` is the earlier original-selector n500 run; the selection-fix confirm above is the canonical reference.)
+(`kaggle_v5b2_n500_gate.ipynb` is the earlier original-selector n500 run; the 3-seed selection-fix multiseed table above is the canonical n500 reference. `multiseed_n500_3seed_summary.json` is the aggregate source of truth.)
 
 ### Notes for replication
 
-- **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 confirmation, and n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`) are included; n500 multi-seed GPU Kaggle runs are complete but result JSONs are pending pull/verification in this repo.
+- **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`), and 3-seed n500 multiseed (selection-fix) are included (`multiseed_n500_3seed_summary.json`).
 - **Historical reference (0.525, NOT fair):** frozen-loop v5a run from local research logs; used only as warm-start init and as the origin of the fixed gate threshold `0.555`, never as an apple-to-apple baseline. Fair comparator: `direct_finetuned` (0.285 n100 / 0.266 n500).
 - **Environment:** Python 3.10+ with `torch`, `transformers`, `gdown` (see `requirements.txt`). Original reported runs: Kaggle T4.
 - **Data/checkpoint download:** handled by script/notebook via public `gdown` links (Internet required).

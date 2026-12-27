@@ -1,0 +1,80 @@
+{
+  "exp": "hard10_loop_v5b2_4k_selfix_meanablation",
+  "eval_n": 500,
+  "protocol": "multiseed n500 gpu eval-only, per-seed selection-fix checkpoints, full+noloop modes",
+  "seeds": {
+    "123": {
+      "best_step": 200,
+      "full": 0.578,
+      "noloop": 0.522,
+      "delta_full_minus_noloop": 0.056,
+      "full_orig": 0.568,
+      "full_swap": 0.588,
+      "noloop_orig": 0.526,
+      "noloop_swap": 0.518
+    },
+    "456": {
+      "best_step": 300,
+      "full": 0.565,
+      "noloop": 0.52,
+      "delta_full_minus_noloop": 0.045,
+      "full_orig": 0.56,
+      "full_swap": 0.57,
+      "noloop_orig": 0.518,
+      "noloop_swap": 0.522
+    },
+    "42": {
+      "best_step": 400,
+      "full": 0.601,
+      "noloop": 0.38,
+      "delta_full_minus_noloop": 0.221,
+      "full_orig": 0.6,
+      "full_swap": 0.602,
+      "noloop_orig": 0.392,
+      "noloop_swap": 0.368
+    }
+  },
+  "aggregate": {
+    "full": {
+      "mean": 0.581333,
+      "std": 0.014885,
+      "values": [
+        0.578,
+        0.565,
+        0.601
+      ],
+      "n_seeds": 3
+    },
+    "noloop": {
+      "mean": 0.474,
+      "std": 0.066473,
+      "values": [
+        0.522,
+        0.52,
+        0.38
+      ],
+      "n_seeds": 3
+    },
+    "delta_full_minus_noloop": {
+      "mean": 0.107333,
+      "std": 0.0805,
+      "values": [
+        0.056,
+        0.045,
+        0.221
+      ],
+      "n_seeds": 3
+    }
+  },
+  "gate": {
+    "full_gt_0_555_all": true,
+    "gap_ge_0_05_all": false,
+    "mean_gap_ge_0_05": true,
+    "note": "zero ablation not rerun in multiseed jobs; zero=0.000 confirmed in prior n500/n100 confirms on same ckpts/protocol"
+  },
+  "sources": [
+    "multiseed_n500_seed123_summary.json",
+    "multiseed_n500_seed456_summary.json",
+    "multiseed_n500_seed42_summary.json"
+  ]
+}

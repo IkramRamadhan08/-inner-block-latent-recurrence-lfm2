@@ -111,15 +111,22 @@
 <p>Behavioral/causal gate: <code>full &gt; 0.555</code> (fixed threshold; historical origin only, not a fair baseline), <code>full - noloop &gt;= 0.05</code>, and <code>zero &lt; 0.05</code>. n100 is the first gate; n500 is confirmation only after n100 behavioral/causal pass. Node-probe and depth/latency diagnostics are reported but not used as the behavioral gate.</p>
 
 <h2>5. Results</h2>
-<h3>5.1 Main causal ablation (n100 gate and n500 confirm)</h3>
+<h3>5.1 Main causal ablation (n100 gate and n500 3-seed confirm, canonical)</h3>
 <table>
-  <tr><th>Condition</th><th>n100 acc (200 rows)</th><th>n100 orig/swap</th><th>n500 acc (1000 rows)</th><th>Pass criterion</th></tr>
-  <tr><td><b>full</b> (loop k=10)</td><td><b>0.615</b></td><td>0.63 / 0.60</td><td><b>0.601</b></td><td>&gt; 0.555 threshold: PASS</td></tr>
-  <tr><td><b>noloop</b></td><td>0.415</td><td>0.44 / 0.39</td><td>0.380</td><td>full-noloop &gt;= 5pp: PASS (+0.200 / +0.221)</td></tr>
-  <tr><td><b>zero</b></td><td>0.000</td><td>0.00 / 0.00</td><td>0.000</td><td>collapse: PASS</td></tr>
+  <tr><th>Condition</th><th>n100 acc (200 rows)</th><th>n100 orig/swap</th><th>n500 3-seed (mean&plusmn;std)</th></tr>
+  <tr><td><b>full</b> (loop k=10)</td><td><b>0.615</b></td><td>0.63 / 0.60</td><td><b>0.581 &plusmn; 0.015</b></td></tr>
+  <tr><td><code>noloop</code> (same ckpt)</td><td>0.415</td><td>0.44 / 0.39</td><td>0.474 &plusmn; 0.066</td></tr>
+  <tr><td><code>zero</code></td><td>0.000</td><td>0.00 / 0.00</td><td>0.000 (prior confirm)</td></tr>
 </table>
-<p><b>Fairness rule (important):</b> the historical <code>direct 0.525</code> from the frozen-loop v5a run is <b>NOT</b> an apple-to-apple baseline for v5b2 (different run, frozen loop) and must <b>not</b> be used in gain claims. It is used only as warm-start init and as the origin of the fixed, unchanged gate threshold <code>full &gt; 0.555</code>. Fair no-loop comparators: <code>noloop</code> (same checkpoint, single pass) and <code>direct_finetuned</code> (Section 5.9, separate no-loop checkpoint, same data recipe/split family). Fair n500 delta vs <code>direct_finetuned</code>: <code>0.578 - 0.266 = +0.312</code> on the same checkpoint family as the controls.</p>
-<p><b>Gate outcome:</b> n100 behavioral/causal checks PASS. n500 confirmation <b>GREEN</b>.</p>
+<p><b>Fairness rule:</b> historical <code>direct 0.525</code> (frozen-loop v5a) is <i>not</i> an apple-to-apple baseline for v5b2 and is never used in gain claims; it remains only as init + fixed gate-threshold origin (0.555). Fair no-loop comparators: <code>noloop</code> (same ckpt) and <code>direct_finetuned</code> (apple-to-apple controls).</p>
+<table>
+  <tr><th>Seed (best step)</th><th>full</th><th>noloop</th><th>gap</th><th>gap gate &ge;0.05</th></tr>
+  <tr><td>123 (step0200)</td><td>0.578</td><td>0.522</td><td>+0.056</td><td>PASS</td></tr>
+  <tr><td>456 (step0300)</td><td>0.565</td><td>0.520</td><td>+0.045</td><td>FAIL (&minus;0.005)</td></tr>
+  <tr><td>42 (step0400)</td><td>0.601</td><td>0.380</td><td>+0.221</td><td>PASS</td></tr>
+  <tr><td><b>Mean &plusmn; std</b></td><td><b>0.581 &plusmn; 0.015</b></td><td><b>0.474 &plusmn; 0.066</b></td><td><b>+0.107 &plusmn; 0.081</b></td><td>mean PASS; not uniform</td></tr>
+</table>
+<p><b>Gate outcome (3-seed n500, canonical):</b> full&gt;0.555 PASS (3/3). Mean gap +0.107 PASS; per-seed gap not uniform (seed456 +0.045). zero collapse PASS (prior confirm). <b>Causal direction GREEN; margin modest/high-variance.</b> Reconciliation: 0.601/0.380 = seed42, 0.578/0.522 = seed123.</p>
 
 <h3>5.2 T1 confound ablation: answer-CE only (no node-readout aux loss)</h3>
 <p>To test whether the gain came from the auxiliary node-readout loss, we trained the same setup with <code>NODE_W=0</code> (answer CE only), same unfrozen block, data, steps, and hyperparameters.</p>
@@ -203,7 +210,7 @@
 </table>
 <p>Direction is consistent (full&gt;noloop, zero collapses) but magnitude varies; seed456 has the smallest gap (+0.060) under the noisy node-probe selector (see selection-fix below).</p>
 
-<h3>5.8 Selection-fix follow-up (T4b, n100) + n500 confirm</h3>
+<h3>5.8 Selection-fix follow-up (T4b, n100) + n500 multiseed (canonical)</h3>
 <p>Diagnosis: the gate selected checkpoints by <code>node_acc</code> (linear probe), which is near-chance noise (~0.01–0.02), making <code>best_step</code> effectively random. One recipe fix (no mechanism change): select checkpoint by <b>full-probe answer accuracy</b> on n100.</p>
 <table>
   <tr><th>Run (selection-fix)</th><th>full</th><th>noloop</th><th>zero</th><th>gap</th><th>best_step</th><th>Probe sweep (full acc by step)</th></tr>
@@ -241,14 +248,14 @@
 <h2>7. Scope and Current Boundaries</h2>
 <ul>
   <li><b>Focused validation.</b> Established on hard 10-hop ProsQA with LFM2-350M; broader task coverage (data mixture, general QA/math) is planned follow-up.</li>
-  <li><b>Robustness in progress.</b> Selection-fix stabilizes n100 across 3 seeds (gap +0.157&plusmn;0.038); n500 confirm passes (gap +0.056), apple-to-apple n500 controls are complete (<code>mean_ablation</code> 0.000, <code>direct_finetuned</code> 0.266), and n500 multi-seed GPU runs are complete (JSONs pending pull/verification).</li>
+  <li><b>Robustness (narrow, completed for this PoC).</b> n100 selection-fix 3-seed gap +0.157&plusmn;0.038. Canonical 3-seed n500 multiseed: full 0.581&plusmn;0.015, noloop 0.474&plusmn;0.066, gap +0.107&plusmn;0.081 (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (<code>mean_ablation</code> 0.000, <code>direct_finetuned</code> 0.266).</li>
   <li><b>Fixed-depth compute.</b> Fixed k=10 measures ~16.7&times; noloop ms/sample on T4; adaptive halting is planned to allocate depth on demand.</li>
   <li><b>Probe coverage.</b> A linear probe at a single position does not capture nonlinear/distributed state; representational analysis remains open.</li>
   <li><b>Status.</b> Technical report / proof-of-concept, not peer-reviewed.</li>
 </ul>
 
 <h2>8. Conclusion</h2>
-<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss). A one-change selection-fix (full-probe ckpt selection, not noisy node probe) stabilizes n100 across 3 seeds (mean gap +0.157&plusmn;0.038), and an n500 confirm passes the behavioral gate (full 0.578 / noloop 0.522 / zero 0.0, gap +0.056). This establishes a <b>proof of concept</b>: extra iterative latent computation in a middle block can deliver a causal behavioral gain without CoT tokens. The natural next steps are <b>adaptive halting</b> (depth on demand, motivated by k=4&ndash;6 saturation) and <b>gated residual state</b> (explicit memory across iterations), together with broader task coverage.</p>
+<p>Inner-block latent recurrence can causally improve a 350M hybrid LLM on hard 10-hop ProsQA when the looped block is unfrozen. The gain survives a key confound ablation (no auxiliary node-readout loss). A one-change selection-fix stabilizes n100 across 3 seeds (mean gap +0.157&plusmn;0.038), and a canonical 3-seed n500 multiseed preserves causal direction (full 0.581&plusmn;0.015 / noloop 0.474&plusmn;0.066 / zero 0.000, mean gap +0.107&plusmn;0.081; seed456 misses 0.05 gap gate by 0.005, margin modest/high-variance). This establishes a <b>proof of concept</b>. Next (v6): <b>adaptive halting</b>, <b>gated residual state</b>, and broader task generalization.</p>
 
 <h2>9. Future Work</h2>
 <p><b>Adaptive halting.</b> Stop the loop once the answer stabilizes or a confidence margin is reached, instead of running a fixed k=10 on every input. The depth curve (gain emerging by k=2 and saturating around k=4&ndash;6) suggests this can preserve accuracy while substantially reducing fixed-depth compute; a training-free gate on the existing checkpoint is the cheapest first test, followed by a lightweight learned halting head if needed.</p>

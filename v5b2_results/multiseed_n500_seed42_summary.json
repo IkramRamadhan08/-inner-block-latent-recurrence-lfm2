@@ -1,0 +1,66 @@
+{
+  "exp": "hard10_loop_v5b2_4k_selfix_meanablation",
+  "eval_n": 500,
+  "best_step": 400,
+  "device": "cuda:0",
+  "gpu_name": "Tesla T4",
+  "torch_version": "2.11.0+cu130",
+  "hyperparams": {
+    "k": 10,
+    "max_new": 32,
+    "max_prefix": 1024,
+    "loop_range": [
+      8,
+      15
+    ]
+  },
+  "per_seed": {
+    "seed42": {
+      "seed": 42,
+      "ckpt": "/kaggle/input/notebooks/ikramramadhan13/v5b2-latent-lfm2-t4b-seed42/v5b2/checkpoints/hard10_loop_v5b2_4k_seed42_selfix/k10/step0400.pt",
+      "full": {
+        "acc": 0.601,
+        "acc_orig": 0.6,
+        "acc_swap": 0.602,
+        "avg_tokens": 14.6,
+        "trunc": null,
+        "n": 1000
+      },
+      "noloop": {
+        "acc": 0.38,
+        "acc_orig": 0.392,
+        "acc_swap": 0.368,
+        "avg_tokens": 7.73,
+        "trunc": null,
+        "n": 1000
+      },
+      "delta_full_minus_noloop": 0.221
+    }
+  },
+  "aggregate": {
+    "full": {
+      "mean": 0.601,
+      "std": 0.0,
+      "values": [
+        0.601
+      ],
+      "n_seeds": 1
+    },
+    "noloop": {
+      "mean": 0.38,
+      "std": 0.0,
+      "values": [
+        0.38
+      ],
+      "n_seeds": 1
+    },
+    "delta_full_minus_noloop": {
+      "mean": 0.221,
+      "std": 0.0,
+      "values": [
+        0.221
+      ],
+      "n_seeds": 1
+    }
+  }
+}
