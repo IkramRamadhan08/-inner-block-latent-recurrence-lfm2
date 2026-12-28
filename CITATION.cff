@@ -1,0 +1,32 @@
+﻿cff-version: 1.2.0
+message: "If you use this work, please cite this technical report."
+title: "Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)"
+type: report
+authors:
+  - family-names: Ramadhan
+    given-names: Ikram
+repository-code: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
+url: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
+version: v0.1-poc
+date-released: "2026-12-27"
+license: Apache-2.0
+keywords:
+  - latent reasoning
+  - looped transformer
+  - recurrent depth
+  - LFM2-350M
+  - ProsQA
+  - multi-hop reasoning
+abstract: >-
+  Technical report / behavioral proof-of-concept: inner-block latent recurrence on
+  LFM2-350M for hard 10-hop ProsQA, with causal ablations, confound control,
+  depth/latency diagnostics, and multi-seed confirmation. Not peer-reviewed.
+preferred-citation:
+  type: report
+  authors:
+    - family-names: Ramadhan
+      given-names: Ikram
+  title: "Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)"
+  year: 2026
+  url: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
+  notes: "Technical report (not peer-reviewed). Zenodo DOI pending publication."

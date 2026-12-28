@@ -212,7 +212,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 
 ## Citation
 
-> **DOI status:** Zenodo draft is pending the final n500 multi-seed table + `v0.1-poc` tag; **no DOI is claimed yet**. Cite the GitHub repository below for now, and replace this entry with the DOI-bearing version once `v0.1-poc` is published.
+> **DOI status:** n500 3-seed selection-fix is locked and tag `v0.1-poc` is pushed; **no Zenodo DOI is claimed yet** (draft not published). Cite the GitHub repository below for now, and replace this entry with the DOI-bearing version once the Zenodo record is published.
 
 ```bibtex
 @misc{ramadhan2026latentloop,

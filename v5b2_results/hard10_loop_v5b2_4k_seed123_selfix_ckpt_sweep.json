@@ -1,0 +1,32 @@
+{
+ "sweep": [
+  {
+   "step": 100,
+   "node_acc": 0.012,
+   "n_steps": 1000,
+   "full_probe_acc": 0.535,
+   "ckpt": "/kaggle/working/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0100.pt"
+  },
+  {
+   "step": 200,
+   "node_acc": 0.015,
+   "n_steps": 1000,
+   "full_probe_acc": 0.675,
+   "ckpt": "/kaggle/working/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0200.pt"
+  },
+  {
+   "step": 300,
+   "node_acc": 0.019,
+   "n_steps": 1000,
+   "full_probe_acc": 0.59,
+   "ckpt": "/kaggle/working/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0300.pt"
+  },
+  {
+   "step": 400,
+   "node_acc": 0.013,
+   "n_steps": 1000,
+   "full_probe_acc": 0.63,
+   "ckpt": "/kaggle/working/v5b2/checkpoints/hard10_loop_v5b2_4k_seed123_selfix/k10/step0400.pt"
+  }
+ ]
+}

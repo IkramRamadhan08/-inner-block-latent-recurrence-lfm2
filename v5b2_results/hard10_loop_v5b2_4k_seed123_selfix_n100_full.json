@@ -1,0 +1,1615 @@
+{
+ "acc": 0.675,
+ "acc_orig": 0.64,
+ "acc_swap": 0.71,
+ "n": 200,
+ "n_examples": 100,
+ "avg_tokens": 21.53,
+ "truncated": 0,
+ "mode": "looped_v5b2",
+ "k": 10,
+ "ablate": "none",
+ "sec": 3560.2,
+ "details": [
+  {
+   "i": 0,
+   "which": "orig",
+   "target": "Yara is a klorpus.",
+   "pred": "yara is a klorpus.",
+   "ok": true,
+   "out": " The answer is Yara is a klorpus......... The answer is Yara is a klorpus..."
+  },
+  {
+   "i": 1,
+   "which": "swap",
+   "target": "Yara is a klorpus.",
+   "pred": "yara is a klorpus.",
+   "ok": true,
+   "out": " The answer is Yara is a klorpus......... The answer is Yara is a klorpus..."
+  },
+  {
+   "i": 2,
+   "which": "orig",
+   "target": "Cleo is a shumpus.",
+   "pred": "cleo is a shumpus.",
+   "ok": true,
+   "out": " The answer is Cleo is a shumpus.......... The answer is Cleo is a shumpus.."
+  },
+  {
+   "i": 3,
+   "which": "swap",
+   "target": "Cleo is a shumpus.",
+   "pred": "cleo is a shumpus.",
+   "ok": true,
+   "out": " The answer is Cleo is a shumpus.......... The answer is Cleo is a shumpus.."
+  },
+  {
+   "i": 4,
+   "which": "orig",
+   "target": "Ivy is a crimpus.",
+   "pred": "ivy is a crimpus.",
+   "ok": true,
+   "out": " The answer is Ivy is a crimpus......... The answer is Ivy is a crimpus....."
+  },
+  {
+   "i": 5,
+   "which": "swap",
+   "target": "Ivy is a crimpus.",
+   "pred": "ivy is a crimpus.",
+   "ok": true,
+   "out": " The answer is Ivy is a crimpus.......... The answer is Ivy is a crimpus...."
+  },
+  {
+   "i": 6,
+   "which": "orig",
+   "target": "Tara is a torppus.",
+   "pred": "tara is a timpus.",
+   "ok": false,
+   "out": " The answer is Tara is a timpus.......... The answer is Tara is a timpus...."
+  },
+  {
+   "i": 7,
+   "which": "swap",
+   "target": "Tara is a torppus.",
+   "pred": "tara is a torppus.",
+   "ok": true,
+   "out": " The answer is Tara is a torppus......... The answer is Tara is a torppus..."
+  },
+  {
+   "i": 8,
+   "which": "orig",
+   "target": "Pia is a zhorpus.",
+   "pred": "pia is a jompus.",
+   "ok": false,
+   "out": " The answer is Pia is a jompus.......... The answer is Pia is a jompus.."
+  },
+  {
+   "i": 9,
+   "which": "swap",
+   "target": "Pia is a zhorpus.",
+   "pred": "pia is a jompus.",
+   "ok": false,
+   "out": " The answer is Pia is a jompus.......... The answer is Pia is a jompus.."
+  },
+  {
+   "i": 10,
+   "which": "orig",
+   "target": "Jack is a morppus.",
+   "pred": "jack is a morppus.",
+   "ok": true,
+   "out": " The answer is Jack is a morppus......... The answer is Jack is a morppus....."
+  },
+  {
+   "i": 11,
+   "which": "swap",
+   "target": "Jack is a morppus.",
+   "pred": "jack is a morppus.",
+   "ok": true,
+   "out": " The answer is Jack is a morppus......... The answer is Jack is a morppus....."
+  },
+  {
+   "i": 12,
+   "which": "orig",
+   "target": "Rosa is a urppus.",
+   "pred": "rosa is a lorpus.",
+   "ok": false,
+   "out": " The answer is Rosa is a lorpus.......... The answer is Rosa is a lorpus...."
+  },
+  {
+   "i": 13,
+   "which": "swap",
+   "target": "Rosa is a urppus.",
+   "pred": "rosa is a lorpus.",
+   "ok": false,
+   "out": " The answer is Rosa is a lorpus.......... The answer is Rosa is a lorpus...."
+  },
+  {
+   "i": 14,
+   "which": "orig",
+   "target": "Gia is a sterpus.",
+   "pred": "gia is a quorppus.",
+   "ok": false,
+   "out": " The answer is Gia is a quorppus.......... The answer is Gia is a quorppus"
+  },
+  {
+   "i": 15,
+   "which": "swap",
+   "target": "Gia is a sterpus.",
+   "pred": "gia is a sterpus.",
+   "ok": true,
+   "out": " The answer is Gia is a sterpus.......... The answer is Gia is a sterpus...."
+  },
+  {
+   "i": 16,
+   "which": "orig",
+   "target": "Uma is a vorppus.",
+   "pred": "uma is a vorppus.",
+   "ok": true,
+   "out": " The answer is Uma is a vorppus......... The answer is Uma is a vorppus....."
+  },
+  {
+   "i": 17,
+   "which": "swap",
+   "target": "Uma is a vorppus.",
+   "pred": "uma is a vorppus.",
+   "ok": true,
+   "out": " The answer is Uma is a vorppus......... The answer is Uma is a vorppus....."
+  },
+  {
+   "i": 18,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": " The answer is Ned is a lumppus.......... The lumppus........."
+  },
+  {
+   "i": 19,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": " The answer is Ned is a lumppus.......... The lumppus........."
+  },
+  {
+   "i": 20,
+   "which": "orig",
+   "target": "Zane is a tumpus.",
+   "pred": "zane is a zhorpus.",
+   "ok": false,
+   "out": " The answer is Zane is a zhorpus......... The answer is Zane is a zhorpus..."
+  },
+  {
+   "i": 21,
+   "which": "swap",
+   "target": "Zane is a tumpus.",
+   "pred": "zane is a zhorpus.",
+   "ok": false,
+   "out": " The answer is Zane is a zhorpus......... The answer is Zane is a zhorpus..."
+  },
+  {
+   "i": 22,
+   "which": "orig",
+   "target": "Sam is a numpus.",
+   "pred": "sam is a numpus.",
+   "ok": true,
+   "out": " The answer is Sam is a numpus. Sam is a numpus.... The answer is Sam is a numpus......"
+  },
+  {
+   "i": 23,
+   "which": "swap",
+   "target": "Sam is a numpus.",
+   "pred": "sam is a numpus.",
+   "ok": true,
+   "out": " The answer is Sam is a numpus......... The answer is Sam is a numpus......."
+  },
+  {
+   "i": 24,
+   "which": "orig",
+   "target": "Ben is a grimpus.",
+   "pred": "ben is a grimpus.",
+   "ok": true,
+   "out": " The answer is Ben is a grimpus.... The j The j The grimpus. Ben is a grimpus...."
+  },
+  {
+   "i": 25,
+   "which": "swap",
+   "target": "Ben is a grimpus.",
+   "pred": "ben is a rompus.",
+   "ok": false,
+   "out": " The answer is Ben is a rompus.... The j The j The j is rompus....... The j. Ben"
+  },
+  {
+   "i": 26,
+   "which": "orig",
+   "target": "Pia is a flimpus.",
+   "pred": "pia is a shumpus.",
+   "ok": false,
+   "out": " The answer is Pia is a shumpus.......... The answer is Pia is a shumpus.."
+  },
+  {
+   "i": 27,
+   "which": "swap",
+   "target": "Pia is a flimpus.",
+   "pred": "pia is a flimpus.",
+   "ok": true,
+   "out": " The answer is Pia is a flimpus.......... The answer is Pia is a flimpus.."
+  },
+  {
+   "i": 28,
+   "which": "orig",
+   "target": "Eli is a bompus.",
+   "pred": "eli is a bompus.",
+   "ok": true,
+   "out": " The answer is Eli is a bompus.......... The bompus..........."
+  },
+  {
+   "i": 29,
+   "which": "swap",
+   "target": "Eli is a bompus.",
+   "pred": "eli is a bompus.",
+   "ok": true,
+   "out": " The answer is Eli is a bompus.......... The bompus..........."
+  },
+  {
+   "i": 30,
+   "which": "orig",
+   "target": "Wade is a sorppus.",
+   "pred": "wade is a sorppus.",
+   "ok": true,
+   "out": " The answer is Wade is a sorppus......... The answer is Wade is a sorppus....."
+  },
+  {
+   "i": 31,
+   "which": "swap",
+   "target": "Wade is a sorppus.",
+   "pred": "wade is a sorppus.",
+   "ok": true,
+   "out": " The answer is Wade is a sorppus......... The answer is Wade is a sorppus....."
+  },
+  {
+   "i": 32,
+   "which": "orig",
+   "target": "Dan is a blorpus.",
+   "pred": "dan is a yelpus.",
+   "ok": false,
+   "out": " The answer is Dan is a yelpus. Dan is a yelpus.... The answer is Dan is a yelpus..."
+  },
+  {
+   "i": 33,
+   "which": "swap",
+   "target": "Dan is a blorpus.",
+   "pred": "dan is a yelpus.",
+   "ok": false,
+   "out": " The answer is Dan is a yelpus. Dan is a yelpus.... The answer is Dan is a yelpus..."
+  },
+  {
+   "i": 34,
+   "which": "orig",
+   "target": "Luca is a lumppus.",
+   "pred": "luca is a lumppus.",
+   "ok": true,
+   "out": " The answer is Luca is a lumppus......... The answer is Luca is a lumppus....."
+  },
+  {
+   "i": 35,
+   "which": "swap",
+   "target": "Luca is a lumppus.",
+   "pred": "luca is a lumppus.",
+   "ok": true,
+   "out": " The answer is Luca is a lumppus......... The answer is Luca is a lumppus....."
+  },
+  {
+   "i": 36,
+   "which": "orig",
+   "target": "Luca is a impus.",
+   "pred": "luca is a impus.",
+   "ok": true,
+   "out": " The answer is Luca is a impus.......... The j The j The j The j."
+  },
+  {
+   "i": 37,
+   "which": "swap",
+   "target": "Luca is a impus.",
+   "pred": "luca is a impus.",
+   "ok": true,
+   "out": " The answer is Luca is a impus.......... The j The j The j The j."
+  },
+  {
+   "i": 38,
+   "which": "orig",
+   "target": "Gia is a vumpus.",
+   "pred": "gia is a vumpus.",
+   "ok": true,
+   "out": " The answer is Gia is a vumpus......... The answer is Gia is a vumpus..."
+  },
+  {
+   "i": 39,
+   "which": "swap",
+   "target": "Gia is a vumpus.",
+   "pred": "gia is a vumpus.",
+   "ok": true,
+   "out": " The answer is Gia is a vumpus......... The answer is Gia is a vumpus..."
+  },
+  {
+   "i": 40,
+   "which": "orig",
+   "target": "Luca is a felpus.",
+   "pred": "luca is a morppus.",
+   "ok": false,
+   "out": " The answer is Luca is a morppus.......... The answer is Luca is a morppus...."
+  },
+  {
+   "i": 41,
+   "which": "swap",
+   "target": "Luca is a felpus.",
+   "pred": "luca is a morppus.",
+   "ok": false,
+   "out": " The answer is Luca is a morppus.......... The answer is Luca is a morppus...."
+  },
+  {
+   "i": 42,
+   "which": "orig",
+   "target": "Wade is a moppus.",
+   "pred": "wade is a moppus.",
+   "ok": true,
+   "out": " The answer is Wade is a moppus.......... The answer is Wade is a moppus...."
+  },
+  {
+   "i": 43,
+   "which": "swap",
+   "target": "Wade is a moppus.",
+   "pred": "wade is a moppus.",
+   "ok": true,
+   "out": " The answer is Wade is a moppus.......... The answer is Wade is a moppus...."
+  },
+  {
+   "i": 44,
+   "which": "orig",
+   "target": "Maya is a jompus.",
+   "pred": "maya is a jompus.",
+   "ok": true,
+   "out": " The answer is Maya is a jompus.......... The answer is Maya is a jompus...."
+  },
+  {
+   "i": 45,
+   "which": "swap",
+   "target": "Maya is a jompus.",
+   "pred": "maya is a jompus.",
+   "ok": true,
+   "out": " The answer is Maya is a jompus.......... The jompus........."
+  },
+  {
+   "i": 46,
+   "which": "orig",
+   "target": "Umar is a numpus.",
+   "pred": "umar is a numpus.",
+   "ok": true,
+   "out": " The answer is Umar is a numpus.......... The numpus.........."
+  },
+  {
+   "i": 47,
+   "which": "swap",
+   "target": "Umar is a numpus.",
+   "pred": "umar is a numpus.",
+   "ok": true,
+   "out": " The answer is Umar is a numpus.......... The answer is Umar is a numpus...."
+  },
+  {
+   "i": 48,
+   "which": "orig",
+   "target": "Noah is a sorppus.",
+   "pred": "noah is a sorppus.",
+   "ok": true,
+   "out": " The answer is Noah is a sorppus.... The answer is Noah is a sorppus.........."
+  },
+  {
+   "i": 49,
+   "which": "swap",
+   "target": "Noah is a sorppus.",
+   "pred": "noah is a sorppus.",
+   "ok": true,
+   "out": " The answer is Noah is a sorppus.... The answer is Noah is a sorppus.........."
+  },
+  {
+   "i": 50,
+   "which": "orig",
+   "target": "Jack is a hilpus.",
+   "pred": "jack is a vumpus.",
+   "ok": false,
+   "out": " The answer is Jack is a vumpus......... The answer is Jack is a vumpus....."
+  },
+  {
+   "i": 51,
+   "which": "swap",
+   "target": "Jack is a hilpus.",
+   "pred": "jack is a vumpus.",
+   "ok": false,
+   "out": " The answer is Jack is a vumpus.... The answer is Jack is a vumpus.........."
+  },
+  {
+   "i": 52,
+   "which": "orig",
+   "target": "Seth is a vumpus.",
+   "pred": "seth is a vumpus.",
+   "ok": true,
+   "out": " The answer is Seth is a vumpus.......... The answer is Seth is a vumpus...."
+  },
+  {
+   "i": 53,
+   "which": "swap",
+   "target": "Seth is a vumpus.",
+   "pred": "seth is a vumpus.",
+   "ok": true,
+   "out": " The answer is Seth is a vumpus.......... The answer is Seth is a vumpus...."
+  },
+  {
+   "i": 54,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "max is a rompus.",
+   "ok": true,
+   "out": " The answer is Max is a rompus.... The answer is Max is a rompus.......... The answer"
+  },
+  {
+   "i": 55,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "max is a rompus.",
+   "ok": true,
+   "out": " The answer is Max is a rompus.... The answer is Max is a rompus.......... The answer"
+  },
+  {
+   "i": 56,
+   "which": "orig",
+   "target": "Zane is a vropus.",
+   "pred": "zane is a vropus.",
+   "ok": true,
+   "out": " The answer is Zane is a vropus.......... The answer is Zane is a vropus.."
+  },
+  {
+   "i": 57,
+   "which": "swap",
+   "target": "Zane is a vropus.",
+   "pred": "zane is a vropus.",
+   "ok": true,
+   "out": " The answer is Zane is a vropus.......... The answer is Zane is a vropus.."
+  },
+  {
+   "i": 58,
+   "which": "orig",
+   "target": "Quinn is a jompus.",
+   "pred": "quinn is a jompus.",
+   "ok": true,
+   "out": " The answer is Quinn is a jompus.... The answer is Quinn is a jompus.........."
+  },
+  {
+   "i": 59,
+   "which": "swap",
+   "target": "Quinn is a jompus.",
+   "pred": "quinn is a jompus.",
+   "ok": true,
+   "out": " The answer is Quinn is a jompus.... The answer is Quinn is a jompus.........."
+  },
+  {
+   "i": 60,
+   "which": "orig",
+   "target": "Ada is a sorppus.",
+   "pred": "ada is a sorppus.",
+   "ok": true,
+   "out": " The answer is Ada is a sorppus......... The answer is Ada is a sorppus..."
+  },
+  {
+   "i": 61,
+   "which": "swap",
+   "target": "Ada is a sorppus.",
+   "pred": "ada is a sorppus.",
+   "ok": true,
+   "out": " The answer is Ada is a sorppus......... The answer is Ada is a sorppus..."
+  },
+  {
+   "i": 62,
+   "which": "orig",
+   "target": "Yara is a lempus.",
+   "pred": "yara is a lempus.",
+   "ok": true,
+   "out": " The answer is Yara is a lempus.......... The answer is Yara is a lempus.."
+  },
+  {
+   "i": 63,
+   "which": "swap",
+   "target": "Yara is a lempus.",
+   "pred": "yara is a lempus.",
+   "ok": true,
+   "out": " The answer is Yara is a lempus......... The answer is Yara is a lempus..."
+  },
+  {
+   "i": 64,
+   "which": "orig",
+   "target": "Max is a porppus.",
+   "pred": "max is a porppus.",
+   "ok": true,
+   "out": " The answer is Max is a porppus......... The answer is Max is a porppus....."
+  },
+  {
+   "i": 65,
+   "which": "swap",
+   "target": "Max is a porppus.",
+   "pred": "max is a porppus.",
+   "ok": true,
+   "out": " The answer is Max is a porppus......... The answer is Max is a porppus....."
+  },
+  {
+   "i": 66,
+   "which": "orig",
+   "target": "Vera is a gerpus.",
+   "pred": "vera is a felpus.",
+   "ok": false,
+   "out": " The answer is Vera is a felpus.......... The j The j The j. Vera is a felpus.."
+  },
+  {
+   "i": 67,
+   "which": "swap",
+   "target": "Vera is a gerpus.",
+   "pred": "vera is a gerpus.",
+   "ok": true,
+   "out": " The answer is Vera is a gerpus.......... The j The j The j. Vera is a gerpus.."
+  },
+  {
+   "i": 68,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a zumpus.",
+   "ok": true,
+   "out": " The answer is Vera is a zumpus.... The answer is Vera is a zumpus.........."
+  },
+  {
+   "i": 69,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a zumpus.",
+   "ok": true,
+   "out": " The answer is Vera is a zumpus.... The answer is Vera is a zumpus.........."
+  },
+  {
+   "i": 70,
+   "which": "orig",
+   "target": "Rosa is a yelpus.",
+   "pred": "rosa is a yelpus.",
+   "ok": true,
+   "out": " The answer is Rosa is a yelpus.......... The answer is Rosa is a yelpus...."
+  },
+  {
+   "i": 71,
+   "which": "swap",
+   "target": "Rosa is a yelpus.",
+   "pred": "rosa is a yelpus.",
+   "ok": true,
+   "out": " The answer is Rosa is a yelpus.......... The answer is Rosa is a yelpus...."
+  },
+  {
+   "i": 72,
+   "which": "orig",
+   "target": "Yara is a kerpus.",
+   "pred": "yara is a kerpus.",
+   "ok": true,
+   "out": " The answer is Yara is a kerpus.......... The kerpus.........."
+  },
+  {
+   "i": 73,
+   "which": "swap",
+   "target": "Yara is a kerpus.",
+   "pred": "yara is a kerpus.",
+   "ok": true,
+   "out": " The answer is Yara is a kerpus.......... The lumppus........."
+  },
+  {
+   "i": 74,
+   "which": "orig",
+   "target": "Yara is a shumpus.",
+   "pred": "yara is a shumpus.",
+   "ok": true,
+   "out": " The answer is Yara is a shumpus.......... The answer is Yara is a shumpus.."
+  },
+  {
+   "i": 75,
+   "which": "swap",
+   "target": "Yara is a shumpus.",
+   "pred": "yara is a shumpus.",
+   "ok": true,
+   "out": " The answer is Yara is a shumpus.......... The answer is Yara is a shumpus.."
+  },
+  {
+   "i": 76,
+   "which": "orig",
+   "target": "Noah is a vorppus.",
+   "pred": "noah is a vorppus.",
+   "ok": true,
+   "out": " The answer is Noah is a vorppus......... The answer is Noah is a vorppus....."
+  },
+  {
+   "i": 77,
+   "which": "swap",
+   "target": "Noah is a vorppus.",
+   "pred": "noah is a vorppus.",
+   "ok": true,
+   "out": " The answer is Noah is a vorppus......... The answer is Noah is a vorppus....."
+  },
+  {
+   "i": 78,
+   "which": "orig",
+   "target": "Rex is a lempus.",
+   "pred": "rex is a lempus.",
+   "ok": true,
+   "out": " The answer is Rex is a lempus.... The answer is Rex is a lempus.........."
+  },
+  {
+   "i": 79,
+   "which": "swap",
+   "target": "Rex is a lempus.",
+   "pred": "rex is a lempus.",
+   "ok": true,
+   "out": " The answer is Rex is a lempus.... The answer is Rex is a lempus.........."
+  },
+  {
+   "i": 80,
+   "which": "orig",
+   "target": "Xena is a worppus.",
+   "pred": "xena is a worppus.",
+   "ok": true,
+   "out": " The answer is Xena is a worppus.......... The answer is Xena is a worppus.."
+  },
+  {
+   "i": 81,
+   "which": "swap",
+   "target": "Xena is a worppus.",
+   "pred": "xena is a worppus.",
+   "ok": true,
+   "out": " The answer is Xena is a worppus.......... The answer is Xena is a worppus.."
+  },
+  {
+   "i": 82,
+   "which": "orig",
+   "target": "Rex is a jompus.",
+   "pred": "rex is a jompus.",
+   "ok": true,
+   "out": " The answer is Rex is a jompus.......... The answer is Rex is a jompus...."
+  },
+  {
+   "i": 83,
+   "which": "swap",
+   "target": "Rex is a jompus.",
+   "pred": "rex is a jompus.",
+   "ok": true,
+   "out": " The answer is Rex is a jompus.......... The answer is Rex is a jompus...."
+  },
+  {
+   "i": 84,
+   "which": "orig",
+   "target": "Olga is a snerpus.",
+   "pred": "olga is a lumppus.",
+   "ok": false,
+   "out": " The answer is Olga is a lumppus.... The answer is Olga is a lumppus.........."
+  },
+  {
+   "i": 85,
+   "which": "swap",
+   "target": "Olga is a snerpus.",
+   "pred": "olga is a lumppus.",
+   "ok": false,
+   "out": " The answer is Olga is a lumppus.... The answer is Olga is a lumppus.........."
+  },
+  {
+   "i": 86,
+   "which": "orig",
+   "target": "Tara is a terpus.",
+   "pred": "tara is a grimpus.",
+   "ok": false,
+   "out": " The answer is Tara is a grimpus.......... The answer is Tara is a grimpus.."
+  },
+  {
+   "i": 87,
+   "which": "swap",
+   "target": "Tara is a terpus.",
+   "pred": "tara is a grimpus.",
+   "ok": false,
+   "out": " The answer is Tara is a grimpus......... The answer is Tara is a grimpus..."
+  },
+  {
+   "i": 88,
+   "which": "orig",
+   "target": "Luca is a storpus.",
+   "pred": "luca is a storpus.",
+   "ok": true,
+   "out": " The answer is Luca is a storpus.......... The answer is Luca is a storpus...."
+  },
+  {
+   "i": 89,
+   "which": "swap",
+   "target": "Luca is a storpus.",
+   "pred": "luca is a storpus.",
+   "ok": true,
+   "out": " The answer is Luca is a storpus.......... The answer is Luca is a storpus...."
+  },
+  {
+   "i": 90,
+   "which": "orig",
+   "target": "Uma is a humppus.",
+   "pred": "uma is a humppus.",
+   "ok": true,
+   "out": " The answer is Uma is a humppus.... The answer is Uma is a humppus.........."
+  },
+  {
+   "i": 91,
+   "which": "swap",
+   "target": "Uma is a humppus.",
+   "pred": "uma is a humppus.",
+   "ok": true,
+   "out": " The answer is Uma is a humppus.... The bompus......... The bompus...."
+  },
+  {
+   "i": 92,
+   "which": "orig",
+   "target": "Tom is a impus.",
+   "pred": "tom is a impus.",
+   "ok": true,
+   "out": " The answer is Tom is a impus.......... The answer is Tom is a impus......"
+  },
+  {
+   "i": 93,
+   "which": "swap",
+   "target": "Tom is a impus.",
+   "pred": "tom is a impus.",
+   "ok": true,
+   "out": " The answer is Tom is a impus.......... The answer is Tom is a impus......"
+  },
+  {
+   "i": 94,
+   "which": "orig",
+   "target": "Gia is a dreppus.",
+   "pred": "gia is a dreppus.",
+   "ok": true,
+   "out": " The answer is Gia is a dreppus......... The answer is Gia is a dreppus..."
+  },
+  {
+   "i": 95,
+   "which": "swap",
+   "target": "Gia is a dreppus.",
+   "pred": "gia is a dreppus.",
+   "ok": true,
+   "out": " The answer is Gia is a dreppus......... The answer is Gia is a dreppus..."
+  },
+  {
+   "i": 96,
+   "which": "orig",
+   "target": "Zoe is a crimpus.",
+   "pred": "zoe is a crimpus.",
+   "ok": true,
+   "out": " The answer is Zoe is a crimpus.......... The answer is Zoe is a crimpus...."
+  },
+  {
+   "i": 97,
+   "which": "swap",
+   "target": "Zoe is a crimpus.",
+   "pred": "zoe is a crimpus.",
+   "ok": true,
+   "out": " The answer is Zoe is a crimpus.......... The answer is Zoe is a crimpus...."
+  },
+  {
+   "i": 98,
+   "which": "orig",
+   "target": "Ned is a flimpus.",
+   "pred": "ned is a rorppus.",
+   "ok": false,
+   "out": " The answer is Ned is a rorppus.... The answer is Ned is a rorppus........"
+  },
+  {
+   "i": 99,
+   "which": "swap",
+   "target": "Ned is a flimpus.",
+   "pred": "ned is a rorppus.",
+   "ok": false,
+   "out": " The answer is Ned is a rorppus.... The answer is Ned is a rorppus........"
+  },
+  {
+   "i": 100,
+   "which": "orig",
+   "target": "Quinn is a jorppus.",
+   "pred": "quinn is a jorppus.",
+   "ok": true,
+   "out": " The answer is Quinn is a jorppus......... The answer is Quinn is a jorppus..."
+  },
+  {
+   "i": 101,
+   "which": "swap",
+   "target": "Quinn is a jorppus.",
+   "pred": "quinn is a jorppus.",
+   "ok": true,
+   "out": " The answer is Quinn is a jorppus......... The answer is Quinn is a jorppus..."
+  },
+  {
+   "i": 102,
+   "which": "orig",
+   "target": "Quinn is a vumpus.",
+   "pred": "quinn is a vumpus.",
+   "ok": true,
+   "out": " The answer is Quinn is a vumpus.......... The answer is Quinn is a vumpus...."
+  },
+  {
+   "i": 103,
+   "which": "swap",
+   "target": "Quinn is a vumpus.",
+   "pred": "quinn is a vumpus.",
+   "ok": true,
+   "out": " The answer is Quinn is a vumpus.......... The answer is Quinn is a vumpus...."
+  },
+  {
+   "i": 104,
+   "which": "orig",
+   "target": "Liam is a morppus.",
+   "pred": "liam is a morppus.",
+   "ok": true,
+   "out": " The answer is Liam is a morppus......... The answer is Liam is a morppus..."
+  },
+  {
+   "i": 105,
+   "which": "swap",
+   "target": "Liam is a morppus.",
+   "pred": "liam is a morppus.",
+   "ok": true,
+   "out": " The answer is Liam is a morppus......... The answer is Liam is a morppus..."
+  },
+  {
+   "i": 106,
+   "which": "orig",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": " The answer is Ned is a lumppus. Ned is a lumppus.... The answer is Ned is a lumppus..."
+  },
+  {
+   "i": 107,
+   "which": "swap",
+   "target": "Ned is a lumppus.",
+   "pred": "ned is a lumppus.",
+   "ok": true,
+   "out": " The answer is Ned is a lumppus. Ned is a lumppus.... The answer is Ned is a lumppus..."
+  },
+  {
+   "i": 108,
+   "which": "orig",
+   "target": "Eli is a yelpus.",
+   "pred": "eli is a vumpus.",
+   "ok": false,
+   "out": " The answer is Eli is a vumpus.......... The answer is Eli is a vumpus...."
+  },
+  {
+   "i": 109,
+   "which": "swap",
+   "target": "Eli is a yelpus.",
+   "pred": "eli is a vumpus.",
+   "ok": false,
+   "out": " The answer is Eli is a vumpus.......... The answer is Eli is a vumpus...."
+  },
+  {
+   "i": 110,
+   "which": "orig",
+   "target": "Vera is a rempus.",
+   "pred": "vera is a gwompus.",
+   "ok": false,
+   "out": " The answer is Vera is a gwompus......... The answer is Vera is a gwompus..."
+  },
+  {
+   "i": 111,
+   "which": "swap",
+   "target": "Vera is a rempus.",
+   "pred": "vera is a gwompus.",
+   "ok": false,
+   "out": " The answer is Vera is a gwompus.......... The answer is Vera is a gwompus.."
+  },
+  {
+   "i": 112,
+   "which": "orig",
+   "target": "Finn is a quamppus.",
+   "pred": "finn is a quamppus.",
+   "ok": true,
+   "out": " The answer is Finn is a quamppus.... The answer is Finn is a quamppus........"
+  },
+  {
+   "i": 113,
+   "which": "swap",
+   "target": "Finn is a quamppus.",
+   "pred": "finn is a quamppus.",
+   "ok": true,
+   "out": " The answer is Finn is a quamppus.... The answer is Finn is a quamppus........"
+  },
+  {
+   "i": 114,
+   "which": "orig",
+   "target": "Wade is a terpus.",
+   "pred": "wade is a impus.",
+   "ok": false,
+   "out": " The answer is Wade is a impus.......... The answer is Wade is a impus......"
+  },
+  {
+   "i": 115,
+   "which": "swap",
+   "target": "Wade is a terpus.",
+   "pred": "wade is a terpus.",
+   "ok": true,
+   "out": " The answer is Wade is a terpus.......... The answer is Wade is a terpus......"
+  },
+  {
+   "i": 116,
+   "which": "orig",
+   "target": "Seth is a grompus.",
+   "pred": "seth is a sorppus.",
+   "ok": false,
+   "out": " The answer is Seth is a sorppus......... The answer is Seth is a sorppus....."
+  },
+  {
+   "i": 117,
+   "which": "swap",
+   "target": "Seth is a grompus.",
+   "pred": "seth is a sorppus.",
+   "ok": false,
+   "out": " The answer is Seth is a sorppus......... The answer is Seth is a sorppus....."
+  },
+  {
+   "i": 118,
+   "which": "orig",
+   "target": "Jack is a lempus.",
+   "pred": "jack is a bompus.",
+   "ok": false,
+   "out": " The answer is Jack is a bompus.... The bompus......... The bompus....."
+  },
+  {
+   "i": 119,
+   "which": "swap",
+   "target": "Jack is a lempus.",
+   "pred": "jack is a bompus.",
+   "ok": false,
+   "out": " The answer is Jack is a bompus......... The bompus............"
+  },
+  {
+   "i": 120,
+   "which": "orig",
+   "target": "Ivy is a storpus.",
+   "pred": "ivy is a yorppus.",
+   "ok": false,
+   "out": " The answer is Ivy is a yorppus......... The answer is Ivy is a yorppus."
+  },
+  {
+   "i": 121,
+   "which": "swap",
+   "target": "Ivy is a storpus.",
+   "pred": "ivy is a yorppus.",
+   "ok": false,
+   "out": " The answer is Ivy is a yorppus......... The answer is Ivy is a yorppus."
+  },
+  {
+   "i": 122,
+   "which": "orig",
+   "target": "Ivy is a kerpus.",
+   "pred": "ivy is a kerpus.",
+   "ok": true,
+   "out": " The answer is Ivy is a kerpus.......... The kerpus.........."
+  },
+  {
+   "i": 123,
+   "which": "swap",
+   "target": "Ivy is a kerpus.",
+   "pred": "ivy is a kerpus.",
+   "ok": true,
+   "out": " The answer is Ivy is a kerpus.......... The kerpus.........."
+  },
+  {
+   "i": 124,
+   "which": "orig",
+   "target": "Jude is a hilpus.",
+   "pred": "jude is a urppus.",
+   "ok": false,
+   "out": " The answer is Jude is a urppus.......... The answer is Jude is a urppus...."
+  },
+  {
+   "i": 125,
+   "which": "swap",
+   "target": "Jude is a hilpus.",
+   "pred": "jude is a hilpus.",
+   "ok": true,
+   "out": " The answer is Jude is a hilpus.......... The answer is Jude is a hilpus......"
+  },
+  {
+   "i": 126,
+   "which": "orig",
+   "target": "Ben is a gwompus.",
+   "pred": "ben is a humppus.",
+   "ok": false,
+   "out": " The answer is Ben is a humppus.... The j The j The j. Ben is a humppus......"
+  },
+  {
+   "i": 127,
+   "which": "swap",
+   "target": "Ben is a gwompus.",
+   "pred": "j is a humppus.",
+   "ok": false,
+   "out": " The answer is Ben is a humppus.... The j The j The j is a humppus........"
+  },
+  {
+   "i": 128,
+   "which": "orig",
+   "target": "Vera is a dreppus.",
+   "pred": "vera is a dreppus.",
+   "ok": true,
+   "out": " The answer is Vera is a dreppus.......... The answer is Vera is a dreppus...."
+  },
+  {
+   "i": 129,
+   "which": "swap",
+   "target": "Vera is a dreppus.",
+   "pred": "vera is a dreppus.",
+   "ok": true,
+   "out": " The answer is Vera is a dreppus.......... The answer is Vera is a dreppus...."
+  },
+  {
+   "i": 130,
+   "which": "orig",
+   "target": "Xena is a norppus.",
+   "pred": "xena is a norppus.",
+   "ok": true,
+   "out": " The answer is Xena is a norppus.......... The answer is Xena is a norppus.."
+  },
+  {
+   "i": 131,
+   "which": "swap",
+   "target": "Xena is a norppus.",
+   "pred": "xena is a norppus.",
+   "ok": true,
+   "out": " The answer is Xena is a norppus.......... The answer is Xena is a norppus.."
+  },
+  {
+   "i": 132,
+   "which": "orig",
+   "target": "Ada is a urppus.",
+   "pred": "ada is a dreppus.",
+   "ok": false,
+   "out": " The answer is Ada is a dreppus......... The answer is Ada is a dreppus..."
+  },
+  {
+   "i": 133,
+   "which": "swap",
+   "target": "Ada is a urppus.",
+   "pred": "ada is a dreppus.",
+   "ok": false,
+   "out": " The answer is Ada is a dreppus......... The answer is Ada is a dreppus..."
+  },
+  {
+   "i": 134,
+   "which": "orig",
+   "target": "Noah is a grompus.",
+   "pred": "noah is a zorppus.",
+   "ok": false,
+   "out": " The answer is Noah is a zorppus.... The answer is Noah is a zorppus........"
+  },
+  {
+   "i": 135,
+   "which": "swap",
+   "target": "Noah is a grompus.",
+   "pred": "noah is a zorppus.",
+   "ok": false,
+   "out": " The answer is Noah is a zorppus.... The answer is Noah is a zorppus........"
+  },
+  {
+   "i": 136,
+   "which": "orig",
+   "target": "Gia is a rorppus.",
+   "pred": "gia is a rorppus.",
+   "ok": true,
+   "out": " The answer is Gia is a rorppus......... The answer is Gia is a rorppus."
+  },
+  {
+   "i": 137,
+   "which": "swap",
+   "target": "Gia is a rorppus.",
+   "pred": "gia is a rorppus.",
+   "ok": true,
+   "out": " The answer is Gia is a rorppus......... The answer is Gia is a rorppus."
+  },
+  {
+   "i": 138,
+   "which": "orig",
+   "target": "Max is a shumpus.",
+   "pred": "max is a urppus.",
+   "ok": false,
+   "out": " The answer is Max is a urppus.... The answer is Max is a urppus.........."
+  },
+  {
+   "i": 139,
+   "which": "swap",
+   "target": "Max is a shumpus.",
+   "pred": "max is a urppus.",
+   "ok": false,
+   "out": " The answer is Max is a urppus.... The answer is Max is a urppus.........."
+  },
+  {
+   "i": 140,
+   "which": "orig",
+   "target": "Xena is a vropus.",
+   "pred": "xena is a vropus.",
+   "ok": true,
+   "out": " The answer is Xena is a vropus.......... The answer is Xena is a vropus.."
+  },
+  {
+   "i": 141,
+   "which": "swap",
+   "target": "Xena is a vropus.",
+   "pred": "xena is a vropus.",
+   "ok": true,
+   "out": " The answer is Xena is a vropus.......... The answer is Xena is a vropus.."
+  },
+  {
+   "i": 142,
+   "which": "orig",
+   "target": "Sally is a jompus.",
+   "pred": "sally is a jompus.",
+   "ok": true,
+   "out": " The answer is Sally is a jompus.... The answer is Sally is a jompus.........."
+  },
+  {
+   "i": 143,
+   "which": "swap",
+   "target": "Sally is a jompus.",
+   "pred": "sally is a vorppus.",
+   "ok": false,
+   "out": " The answer is Sally is a vorppus......... The answer is Sally is a vorppus....."
+  },
+  {
+   "i": 144,
+   "which": "orig",
+   "target": "Noah is a rempus.",
+   "pred": "noah is a rempus.",
+   "ok": true,
+   "out": " The answer is Noah is a rempus.......... The answer is Noah is a rempus......"
+  },
+  {
+   "i": 145,
+   "which": "swap",
+   "target": "Noah is a rempus.",
+   "pred": "noah is a rempus.",
+   "ok": true,
+   "out": " The answer is Noah is a rempus.......... The answer is Noah is a rempus......"
+  },
+  {
+   "i": 146,
+   "which": "orig",
+   "target": "Max is a rompus.",
+   "pred": "max is a chorpus.",
+   "ok": false,
+   "out": " The answer is Max is a chorpus.... The answer is Max is a chorpus.........."
+  },
+  {
+   "i": 147,
+   "which": "swap",
+   "target": "Max is a rompus.",
+   "pred": "max is a chorpus.",
+   "ok": false,
+   "out": " The answer is Max is a chorpus.... The answer is Max is a chorpus.........."
+  },
+  {
+   "i": 148,
+   "which": "orig",
+   "target": "Cleo is a urppus.",
+   "pred": "cleo is a scrompus.",
+   "ok": false,
+   "out": " The answer is Cleo is a scrompus......... The answer is Cleo is a scrompus..."
+  },
+  {
+   "i": 149,
+   "which": "swap",
+   "target": "Cleo is a urppus.",
+   "pred": "cleo is a urppus.",
+   "ok": true,
+   "out": " The answer is Cleo is a urppus......... The answer is Cleo is a urppus..."
+  },
+  {
+   "i": 150,
+   "which": "orig",
+   "target": "Wade is a numpus.",
+   "pred": "wade is a numpus.",
+   "ok": true,
+   "out": " The answer is Wade is a numpus......... The answer is Wade is a numpus......."
+  },
+  {
+   "i": 151,
+   "which": "swap",
+   "target": "Wade is a numpus.",
+   "pred": "wade is a numpus.",
+   "ok": true,
+   "out": " The answer is Wade is a numpus.......... The answer is Wade is a numpus......"
+  },
+  {
+   "i": 152,
+   "which": "orig",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a porppus.",
+   "ok": false,
+   "out": " The answer is Vera is a porppus......... The answer is Vera is a porppus....."
+  },
+  {
+   "i": 153,
+   "which": "swap",
+   "target": "Vera is a zumpus.",
+   "pred": "vera is a porppus.",
+   "ok": false,
+   "out": " The answer is Vera is a porppus......... The answer is Vera is a porppus....."
+  },
+  {
+   "i": 154,
+   "which": "orig",
+   "target": "Eve is a bompus.",
+   "pred": "eve is a bompus.",
+   "ok": true,
+   "out": " The answer is Eve is a bompus......... The bompus............"
+  },
+  {
+   "i": 155,
+   "which": "swap",
+   "target": "Eve is a bompus.",
+   "pred": "eve is a bompus.",
+   "ok": true,
+   "out": " The answer is Eve is a bompus......... The bompus............"
+  },
+  {
+   "i": 156,
+   "which": "orig",
+   "target": "Nora is a morppus.",
+   "pred": "nora is a morppus.",
+   "ok": true,
+   "out": " The answer is Nora is a morppus......... The answer is Nora is a morppus..."
+  },
+  {
+   "i": 157,
+   "which": "swap",
+   "target": "Nora is a morppus.",
+   "pred": "nora is a morppus.",
+   "ok": true,
+   "out": " The answer is Nora is a morppus......... The answer is Nora is a morppus..."
+  },
+  {
+   "i": 158,
+   "which": "orig",
+   "target": "Quinn is a gwompus.",
+   "pred": "quinn is a porppus.",
+   "ok": false,
+   "out": " The answer is Quinn is a porppus......... The answer is Quinn is a porppus....."
+  },
+  {
+   "i": 159,
+   "which": "swap",
+   "target": "Quinn is a gwompus.",
+   "pred": "quinn is a porppus.",
+   "ok": false,
+   "out": " The answer is Quinn is a porppus......... The answer is Quinn is a porppus....."
+  },
+  {
+   "i": 160,
+   "which": "orig",
+   "target": "Pia is a storpus.",
+   "pred": "pia is a storpus.",
+   "ok": true,
+   "out": " The answer is Pia is a storpus......... The answer is Pia is a storpus..."
+  },
+  {
+   "i": 161,
+   "which": "swap",
+   "target": "Pia is a storpus.",
+   "pred": "pia is a storpus.",
+   "ok": true,
+   "out": " The answer is Pia is a storpus......... The answer is Pia is a storpus..."
+  },
+  {
+   "i": 162,
+   "which": "orig",
+   "target": "Rex is a yumpus.",
+   "pred": "rex is a yumpus.",
+   "ok": true,
+   "out": " The answer is Rex is a yumpus......... The answer is Rex is a yumpus....."
+  },
+  {
+   "i": 163,
+   "which": "swap",
+   "target": "Rex is a yumpus.",
+   "pred": "rex is a yumpus.",
+   "ok": true,
+   "out": " The answer is Rex is a yumpus......... The answer is Rex is a yumpus....."
+  },
+  {
+   "i": 164,
+   "which": "orig",
+   "target": "Sally is a lorpus.",
+   "pred": "sally is a lorpus.",
+   "ok": true,
+   "out": " The answer is Sally is a lorpus.......... The answer is Sally is a lorpus...."
+  },
+  {
+   "i": 165,
+   "which": "swap",
+   "target": "Sally is a lorpus.",
+   "pred": "sally is a lorpus.",
+   "ok": true,
+   "out": " The answer is Sally is a lorpus.......... The answer is Sally is a lorpus...."
+  },
+  {
+   "i": 166,
+   "which": "orig",
+   "target": "Jude is a yumpus.",
+   "pred": "jude is a lempus.",
+   "ok": false,
+   "out": " The answer is Jude is a lempus......... The answer is Jude is a lempus....."
+  },
+  {
+   "i": 167,
+   "which": "swap",
+   "target": "Jude is a yumpus.",
+   "pred": "jude is a lempus.",
+   "ok": false,
+   "out": " The answer is Jude is a lempus......... The answer is Jude is a lempus....."
+  },
+  {
+   "i": 168,
+   "which": "orig",
+   "target": "Seth is a humppus.",
+   "pred": "seth is a humppus.",
+   "ok": true,
+   "out": " The answer is Seth is a humppus.......... The answer is Seth is a humppus...."
+  },
+  {
+   "i": 169,
+   "which": "swap",
+   "target": "Seth is a humppus.",
+   "pred": "seth is a humppus.",
+   "ok": true,
+   "out": " The answer is Seth is a humppus.......... The answer is Seth is a humppus...."
+  },
+  {
+   "i": 170,
+   "which": "orig",
+   "target": "Sally is a grompus.",
+   "pred": "sally is a numpus.",
+   "ok": false,
+   "out": " The answer is Sally is a numpus.... The answer is Sally is a numpus.......... The num"
+  },
+  {
+   "i": 171,
+   "which": "swap",
+   "target": "Sally is a grompus.",
+   "pred": "sally is a numpus.",
+   "ok": false,
+   "out": " The answer is Sally is a numpus.... The answer is Sally is a numpus.......... The num"
+  },
+  {
+   "i": 172,
+   "which": "orig",
+   "target": "Max is a vorppus.",
+   "pred": "max is a vorppus.",
+   "ok": true,
+   "out": " The answer is Max is a vorppus.... The answer is Max is a vorppus.........."
+  },
+  {
+   "i": 173,
+   "which": "swap",
+   "target": "Max is a vorppus.",
+   "pred": "max is a vorppus.",
+   "ok": true,
+   "out": " The answer is Max is a vorppus.... The answer is Max is a vorppus.........."
+  },
+  {
+   "i": 174,
+   "which": "orig",
+   "target": "Vera is a brimpus.",
+   "pred": "vera is a brimpus.",
+   "ok": true,
+   "out": " The answer is Vera is a brimpus.......... The answer is Vera is a brimpus...."
+  },
+  {
+   "i": 175,
+   "which": "swap",
+   "target": "Vera is a brimpus.",
+   "pred": "vera is a brimpus.",
+   "ok": true,
+   "out": " The answer is Vera is a brimpus.......... The answer is Vera is a brimpus...."
+  },
+  {
+   "i": 176,
+   "which": "orig",
+   "target": "Pia is a chorpus.",
+   "pred": "pia is a chorpus.",
+   "ok": true,
+   "out": " The answer is Pia is a chorpus......... The answer is Pia is a chorpus..."
+  },
+  {
+   "i": 177,
+   "which": "swap",
+   "target": "Pia is a chorpus.",
+   "pred": "pia is a chorpus.",
+   "ok": true,
+   "out": " The answer is Pia is a chorpus......... The answer is Pia is a chorpus..."
+  },
+  {
+   "i": 178,
+   "which": "orig",
+   "target": "Zoe is a grimpus.",
+   "pred": "zoe is a yorppus.",
+   "ok": false,
+   "out": " The answer is Zoe is a yorppus.......... The answer is Zoe is a yorppus"
+  },
+  {
+   "i": 179,
+   "which": "swap",
+   "target": "Zoe is a grimpus.",
+   "pred": "zoe is a yorppus.",
+   "ok": false,
+   "out": " The answer is Zoe is a yorppus.......... The answer is Zoe is a yorppus"
+  },
+  {
+   "i": 180,
+   "which": "orig",
+   "target": "Kira is a porppus.",
+   "pred": "kira is a porppus.",
+   "ok": true,
+   "out": " The answer is Kira is a porppus......... The answer is Kira is a porppus..."
+  },
+  {
+   "i": 181,
+   "which": "swap",
+   "target": "Kira is a porppus.",
+   "pred": "kira is a porppus.",
+   "ok": true,
+   "out": " The answer is Kira is a porppus......... The answer is Kira is a porppus..."
+  },
+  {
+   "i": 182,
+   "which": "orig",
+   "target": "Ava is a tumpus.",
+   "pred": "ava is a worppus.",
+   "ok": false,
+   "out": " The answer is Ava is a worppus.... The answer is Ava is a worppus........"
+  },
+  {
+   "i": 183,
+   "which": "swap",
+   "target": "Ava is a tumpus.",
+   "pred": "ava is a worppus.",
+   "ok": false,
+   "out": " The answer is Ava is a worppus.... The answer is Ava is a worppus........"
+  },
+  {
+   "i": 184,
+   "which": "orig",
+   "target": "Jack is a kerpus.",
+   "pred": "jack is a kerpus.",
+   "ok": true,
+   "out": " The answer is Jack is a kerpus.......... The answer is Jack is a kerpus......"
+  },
+  {
+   "i": 185,
+   "which": "swap",
+   "target": "Jack is a kerpus.",
+   "pred": "jack is a kerpus.",
+   "ok": true,
+   "out": " The answer is Jack is a kerpus.......... The answer is Jack is a kerpus......"
+  },
+  {
+   "i": 186,
+   "which": "orig",
+   "target": "Vera is a terpus.",
+   "pred": "vera is a zamppus.",
+   "ok": false,
+   "out": " The answer is Vera is a zamppus......... The answer is Vera is a zamppus....."
+  },
+  {
+   "i": 187,
+   "which": "swap",
+   "target": "Vera is a terpus.",
+   "pred": "vera is a terpus.",
+   "ok": true,
+   "out": " The answer is Vera is a terpus.......... The answer is Vera is a terpus......"
+  },
+  {
+   "i": 188,
+   "which": "orig",
+   "target": "Umar is a chorpus.",
+   "pred": "umar is a sorppus.",
+   "ok": false,
+   "out": " The answer is Umar is a sorppus......... The answer is Umar is a sorppus..."
+  },
+  {
+   "i": 189,
+   "which": "swap",
+   "target": "Umar is a chorpus.",
+   "pred": "umar is a sorppus.",
+   "ok": false,
+   "out": " The answer is Umar is a sorppus......... The answer is Umar is a sorppus..."
+  },
+  {
+   "i": 190,
+   "which": "orig",
+   "target": "Uma is a quorppus.",
+   "pred": "uma is a gwompus.",
+   "ok": false,
+   "out": " The answer is Uma is a gwompus......... The answer is Uma is a gwompus..."
+  },
+  {
+   "i": 191,
+   "which": "swap",
+   "target": "Uma is a quorppus.",
+   "pred": "uma is a quorppus.",
+   "ok": true,
+   "out": " The answer is Uma is a quorppus......... The answer is Uma is a quorppus..."
+  },
+  {
+   "i": 192,
+   "which": "orig",
+   "target": "Rex is a quamppus.",
+   "pred": "rex is a quamppus.",
+   "ok": true,
+   "out": " The answer is Rex is a quamppus.... The answer is Rex is a quamppus........"
+  },
+  {
+   "i": 193,
+   "which": "swap",
+   "target": "Rex is a quamppus.",
+   "pred": "rex is a quamppus.",
+   "ok": true,
+   "out": " The answer is Rex is a quamppus.... The answer is Rex is a quamppus........"
+  },
+  {
+   "i": 194,
+   "which": "orig",
+   "target": "Zane is a zorppus.",
+   "pred": "zane is a jompus.",
+   "ok": false,
+   "out": " The answer is Zane is a jompus......... The answer is Zane is a jompus..."
+  },
+  {
+   "i": 195,
+   "which": "swap",
+   "target": "Zane is a zorppus.",
+   "pred": "zane is a jompus.",
+   "ok": false,
+   "out": " The answer is Zane is a jompus......... The answer is Zane is a jompus..."
+  },
+  {
+   "i": 196,
+   "which": "orig",
+   "target": "Rosa is a moppus.",
+   "pred": "rosa is a moppus.",
+   "ok": true,
+   "out": " The answer is Rosa is a moppus.......... The answer is Rosa is a moppus...."
+  },
+  {
+   "i": 197,
+   "which": "swap",
+   "target": "Rosa is a moppus.",
+   "pred": "rosa is a moppus.",
+   "ok": true,
+   "out": " The answer is Rosa is a moppus......... The answer is Rosa is a moppus....."
+  },
+  {
+   "i": 198,
+   "which": "orig",
+   "target": "Nora is a worppus.",
+   "pred": "nora is a worppus.",
+   "ok": true,
+   "out": " The answer is Nora is a worppus......... The answer is Nora is a worppus..."
+  },
+  {
+   "i": 199,
+   "which": "swap",
+   "target": "Nora is a worppus.",
+   "pred": "nora is a worppus.",
+   "ok": true,
+   "out": " The answer is Nora is a worppus......... The answer is Nora is a worppus..."
+  }
+ ]
+}
