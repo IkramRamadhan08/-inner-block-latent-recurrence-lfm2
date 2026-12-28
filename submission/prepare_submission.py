@@ -36,6 +36,9 @@ def load_env(path: Path) -> dict[str, str]:
             continue
         k, v = line.split("=", 1)
         v = v.strip().strip('"').strip("'")
+        # strip inline comments for unquoted values (e.g. KEY=value  # note)
+        if " #" in v:
+            v = v.split(" #", 1)[0].strip()
         data[k.strip()] = v
     return data
 
