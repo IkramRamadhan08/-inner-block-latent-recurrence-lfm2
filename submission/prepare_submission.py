@@ -69,7 +69,7 @@ def main() -> None:
     affiliation = env.get("AFFILIATION", "Independent Researcher")
     email = env.get("AUTHOR_EMAIL", "")
     orcid = env.get("ORCID", "").strip()
-    title = env.get("PAPER_TITLE", "Inner-Block Latent Recurrence on a Small Hybrid LLM")
+    title = env.get("PAPER_TITLE", "Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA")
     repo = env.get("GITHUB_REPO", "")
     primary = env.get("ARXIV_PRIMARY", "cs.CL")
     secondary = env.get("ARXIV_SECONDARY", "cs.AI")

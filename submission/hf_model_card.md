@@ -17,17 +17,19 @@ library_name: transformers
 pipeline_tag: text-generation
 ---
 
-# Inner-Block Latent Recurrence on a Small Hybrid LLM
+# Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA
 
-**A behavioral proof-of-concept on hard 10-hop ProsQA (LFM2-350M)**
+**Technical report / behavioral proof-of-concept (not peer-reviewed)**
 
 > **Status:** Independent technical report / proof-of-concept (**not peer-reviewed**). This repository documents an experiment and reproduction artifact, not a production model release.
 
 ## Abstract
 
-We study whether a small hybrid language model can gain multi-hop reasoning capacity by *recurrently refining hidden states inside the model*, rather than emitting explicit chain-of-thought tokens. Concretely, we apply **inner-block latent recurrence** to **LiquidAI LFM2-350M** (a 350M-parameter hybrid conv-attention model), looping middle layers **8-15** for `K=10` inner iterations in hidden-state space (no token re-embedding, no generated CoT).
+Explicit chain-of-thought (CoT) improves multi-hop reasoning but externalizes intermediate computation as tokens. We ask whether a compact hybrid language model can obtain extra computation *inside* its hidden states without emitting CoT tokens. We introduce **inner-block latent recurrence** on **LiquidAI LFM2-350M** (a 350M-parameter hybrid conv-attention model): after a standard prompt pass, the hidden-state sequence is iterated `K=10` times through middle layers **8-15**, with no token re-embedding or appended latent tokens; only the looped block is unfrozen during training.
 
-On **hard 10-hop ProsQA** (depth 10, distractor 6), the trained looped model substantially outperforms its own single-pass (`noloop`) control under an apple-to-apple evaluation protocol. Causal ablations (`zero` / `mean_ablation`) collapse performance, and a matched-compute control (`direct_finetuned`) remains far below the looped model, indicating that the gain comes from latent recurrence rather than extra compute or prompt/selection artifacts.
+On **hard 10-hop ProsQA** (depth 10, distractor 6; balanced original/swapped answer order), a three-seed selection-fix evaluation gives `full 0.581 ± 0.015` vs. same-checkpoint single-pass `noloop 0.474 ± 0.066` at n500 (1000 rows/seed; mean gap `+0.107 ± 0.081`, direction 3/3) and `0.643 ± 0.030` vs. `0.487 ± 0.063` at n100 (`+0.157 ± 0.038`). Zeroing the loop state and replacing it with its global mean both collapse accuracy to `0.000`; a separately finetuned no-loop model reaches `0.266` at n500, and removing the auxiliary node-readout loss preserves the gain (`+0.135` at n100). Answer NLL drops sharply by `k=2`, accuracy saturates near `k=4-6`, and fixed `k=10` costs ~16.7x single-pass latency.
+
+The n500 margin is modest and high-variance (one seed yields `+0.045`; with three seeds the across-seed 95% *t*-interval for the mean gap is approximately `[-0.09, +0.31]`), a linear node probe remains near chance, and evidence covers one model, one task family, and three seeds. We therefore present a **behavioral proof-of-concept rather than a general reasoning claim**, and release code, frozen results, figures, and a reference checkpoint for replication.
 
 ## Method (at a glance)
 
@@ -48,7 +50,7 @@ On **hard 10-hop ProsQA** (depth 10, distractor 6), the trained looped model sub
 
 - **Mean gap (full - noloop):** n100 `+0.157 +/- 0.038`; n500 `+0.107 +/- 0.081` (direction consistent 3/3 seeds).
 - **Causal/compute controls (n500):** `mean_ablation = 0.000`, `direct_finetuned = 0.266`.
-- **Note:** n500 gap is modest/high-variance (seed456 gap +0.045 misses 0.05 by a small margin); effect direction is consistent across all 3 seeds.
+- **Note:** n500 gap is modest and high-variance (seed456 `+0.045`; across-seed 95% *t*-interval for the mean gap ≈ `[-0.09, +0.31]`), so the effect direction is consistent across all 3 seeds but the magnitude is not statistically decisive.
 
 ## Available Checkpoint (Hugging Face)
 
@@ -58,8 +60,9 @@ This repository includes a canonical trained checkpoint (PyTorch):
 
 > The checkpoint is a research/reproduction artifact. Loading requires the code from the GitHub repository and the base model `LiquidAI/LFM2-350M` (subject to upstream license).
 
-## Reproduce
+## Paper and Reproduce
 
+- **Full report (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf) (LaTeX source and figures also included in this repository)
 - **Code / paper / frozen results:** https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2
 - **Quick gate:** `python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100` (see `REPRODUCE.md`)
 - **Release/tag:** `v0.1-poc`
@@ -76,7 +79,7 @@ This repository includes a canonical trained checkpoint (PyTorch):
 ```bibtex
 @misc{ramadhan2026latentloop,
   author = {Ramadhan, Ikram},
-  title  = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)},
+  title  = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year   = {2026},
   note   = {Technical report / proof-of-concept, not peer-reviewed. Zenodo DOI pending.},
   url    = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}

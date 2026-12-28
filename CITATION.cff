@@ -1,32 +1,41 @@
 ﻿cff-version: 1.2.0
 message: "If you use this work, please cite this technical report."
-title: "Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)"
+title: "Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA"
 type: report
 authors:
   - family-names: Ramadhan
     given-names: Ikram
 repository-code: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
-url: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
+url: "https://huggingface.co/eightttttt/inner-block-latent-recurrence-lfm2"
 version: v0.1-poc
-date-released: "2026-12-27"
-license: Apache-2.0
+date-released: "2026-12-28"
+license: CC-BY-4.0
 keywords:
   - latent reasoning
   - looped transformer
   - recurrent depth
-  - LFM2-350M
-  - ProsQA
+  - inner-block recurrence
+  - test-time compute
   - multi-hop reasoning
+  - ProsQA
+  - LFM2-350M
+  - causal ablation
 abstract: >-
   Technical report / behavioral proof-of-concept: inner-block latent recurrence on
-  LFM2-350M for hard 10-hop ProsQA, with causal ablations, confound control,
-  depth/latency diagnostics, and multi-seed confirmation. Not peer-reviewed.
+  LiquidAI LFM2-350M for hard 10-hop ProsQA. Middle layers 8-15 are iterated K=10
+  times in hidden-state space without chain-of-thought tokens. Three-seed
+  selection-fix evaluation gives full 0.581 +/- 0.015 vs same-checkpoint noloop
+  0.474 +/- 0.066 at n500 (gap +0.107 +/- 0.081, direction 3/3) and 0.643 +/-
+  0.030 vs 0.487 +/- 0.063 at n100; zero and mean-ablation controls collapse to
+  0.000 and a separately finetuned no-loop model reaches 0.266. With one model,
+  one task family, and three seeds, the margin is modest and not statistically
+  decisive. Report text/figures: CC BY 4.0; code: Apache-2.0. Not peer-reviewed.
 preferred-citation:
   type: report
   authors:
     - family-names: Ramadhan
       given-names: Ikram
-  title: "Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)"
+  title: "Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA"
   year: 2026
   url: "https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2"
   notes: "Technical report (not peer-reviewed). Zenodo DOI pending publication."

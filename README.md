@@ -1,6 +1,6 @@
-# Inner-Block Latent Recurrence on LFM2-350M (Hard 10-Hop ProsQA)
+# Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA
 
-> **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581?0.015 / noloop 0.474?0.066 / zero 0.000` (gap `+0.107?0.081`, direction 3/3; seed456 gap-miss +0.045), `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
+> **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581±0.015 / noloop 0.474±0.066 / zero 0.000` (gap `+0.107±0.081`, direction 3/3; seed456 `+0.045`), `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
 
 Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
 We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
@@ -55,27 +55,27 @@ Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses t
 
 Balanced evaluation: each example scored in original + swapped answer order (`n` examples = `2n` rows), greedy decode (`max_new=32`).
 
-| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows, 3-seed selection-fix, mean?std) |
+| Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows, 3-seed selection-fix, mean±std) |
 |---|---:|---:|---:|
-| `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.581 ? 0.015** |
-| `noloop` (same ckpt, single pass) | 0.415 | 0.44 / 0.39 | 0.474 ? 0.066 |
+| `full` (loop k=10, layers 8-15) | **0.615** | 0.63 / 0.60 | **0.581 ± 0.015** |
+| `noloop` (same ckpt, single pass) | 0.415 | 0.44 / 0.39 | 0.474 ± 0.066 |
 | `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 (prior confirm) |
 
 > **Fairness rule (important):** the historical `direct 0.525` from the old frozen-loop v5a run is **NOT** an apple-to-apple baseline for v5b2 (different run, frozen loop) and must **not** be used in gain claims. The only fair no-loop comparisons are **`noloop`** (same v5b2 checkpoint, single pass) and **`direct_finetuned`** below (separate no-loop checkpoint, same data recipe/split family). The fixed pre-registered gate threshold `full > 0.555` originates from that old reference but remains unchanged as a threshold only.
 
 **n500 multiseed per-seed (selection-fix, the canonical n500):**
 
-| Seed (best step) | full | noloop | gap | gate gap ?0.05 |
+| Seed (best step) | full | noloop | gap | Direction |
 |---|---:|---:|---:|:---:|
-| 123 (`step0200`) | 0.578 | 0.522 | +0.056 | PASS |
-| 456 (`step0300`) | 0.565 | 0.520 | +0.045 | FAIL (?0.005) |
-| 42 (`step0400`) | 0.601 | 0.380 | +0.221 | PASS |
-| **Mean ? std** | **0.581 ? 0.015** | **0.474 ? 0.066** | **+0.107 ? 0.081** | mean PASS; not all per-seed |
+| 123 (`step0200`) | 0.578 | 0.522 | +0.056 | full > noloop |
+| 456 (`step0300`) | 0.565 | 0.520 | +0.045 | full > noloop |
+| 42 (`step0400`) | 0.601 | 0.380 | +0.221 | full > noloop |
+| **Mean ± std** | **0.581 ± 0.015** | **0.474 ± 0.066** | **+0.107 ± 0.081** | 3/3 positive |
 
 **Fair deltas (n500, 3-seed mean):** `full - noloop = +0.107` (same-checkpoint ablation, mean). `full - direct_finetuned = +0.315` vs `direct_finetuned 0.266` (separate no-loop ckpt, same data recipe/split family).  
 **Gate (n500, 3-seed):** `full > 0.555` PASS (3/3), `mean gap >= 0.05` PASS, but **per-seed gap not uniform** (seed456 +0.045). `zero` collapse PASS (prior confirm). => **Direction GREEN; margin modest/high-variance.**
 
-> **Reconciliation (two earlier n500 numbers):** `0.601/0.380` was seed42 (step400); `0.578/0.522` was seed123 (step200). Both are real selection-fix runs ? different seeds, not a contradiction. The 3-seed table above is the canonical final n500.
+> **Reconciliation (two earlier n500 numbers):** `0.601/0.380` was seed42 (step400); `0.578/0.522` was seed123 (step200). Both are real selection-fix runs — different seeds, not a contradiction. The 3-seed table above is the canonical final n500.
 
 ### Apple-to-apple controls (n100 CPU + n500 GPU, eval-only, same checkpoint/protocol)
 
@@ -86,7 +86,7 @@ Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 
 | `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | **0.000** | 0.000 / 0.000 | 32.0 / 1000 |
 | `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | **0.266** | 0.266 / 0.266 | 25.15 / 543 |
 
-Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.581?0.015`, `direct_finetuned 0.266`), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
+Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.581±0.015`, `direct_finetuned 0.266`), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
 
 > Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately on the same data recipe/split family) — this is the fair no-loop comparator. Old `direct 0.525` (v5a) is historical only, never mixed into the fair tables. n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
 
@@ -99,13 +99,13 @@ Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.5
 - **Latency (T4, T3, fixed k=10):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample`, `zero 1814 ms/sample` (batch=1, max_new=32). Since accuracy saturates around k=4–6, adaptive halting is the planned follow-up to allocate depth on demand.
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 smallest gap +0.060 under noisy node-probe selector) => **partial robustness**.
 - **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
-- **n500 multiseed GPU (COMPLETE, canonical):** per-seed selection-fix checkpoints `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`. Results: `123: 0.578/0.522 (+0.056)`, `456: 0.565/0.520 (+0.045)`, `42: 0.601/0.380 (+0.221)`; mean `full 0.581?0.015`, `noloop 0.474?0.066`, `gap +0.107?0.081`. Direction consistent; seed456 gap misses 0.05 by 0.005 (high variance, noloop seed42 outlier-low). An earlier `seed42` run wrongly used `step0200` (degenerate `noloop 0.018`, 971/1000 empty) is quarantined under `v5b2_results/audit/` and **excluded**.
+- **n500 multiseed GPU (COMPLETE, canonical):** per-seed selection-fix checkpoints `seed42 -> step0400`, `seed123 -> step0200`, `seed456 -> step0300`. Results: `123: 0.578/0.522 (+0.056)`, `456: 0.565/0.520 (+0.045)`, `42: 0.601/0.380 (+0.221)`; mean `full 0.581±0.015`, `noloop 0.474±0.066`, `gap +0.107±0.081`. Direction consistent; seed456 gap misses 0.05 by 0.005 (high variance, noloop seed42 outlier-low). An earlier `seed42` run wrongly used `step0200` (degenerate `noloop 0.018`, 971/1000 empty) is quarantined under `v5b2_results/audit/` and **excluded**.
 
 ## What is / is not claimed
 
 **Claimed (proof of concept):** inner-block latent recurrence can causally improve hard 10-hop ProsQA accuracy in this setting when the looped block is trained/unfrozen; the gain survives a no-aux confound ablation (T1); the causal direction (full>noloop, zero collapse) replicates across 3 seeds (n100) and confirms at n500.
 
-**Scope / next (v6):** validation currently centers on one task and model. Apple-to-apple controls (`mean_ablation` + `direct_finetuned`) and 3-seed n500 multiseed (selection-fix) are complete; causal direction is consistent 3/3 but n500 gap is modest/high-variance (seed456 +0.045 misses 0.05). Next: adaptive halting, gated residual, broader task generalization (v6) ? planned, not claimed.
+**Scope / next (v6):** validation currently centers on one task and model. Apple-to-apple controls (`mean_ablation` + `direct_finetuned`) and 3-seed n500 multiseed (selection-fix) are complete; causal direction is consistent 3/3 but n500 gap is modest/high-variance (seed456 +0.045 misses 0.05). Next: adaptive halting, gated residual, broader task generalization (v6) — planned, not claimed.
 
 ## Repository Structure
 
@@ -198,7 +198,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Scope and Current Boundaries
 
 - Focused validation on 1 task (synthetic hard 10-hop ProsQA) and 1 model (LFM2-350M); broader data mixture and general benchmarks are planned.
-- Selection-fix stabilizes n100 across 3 seeds (+0.157?0.038). Canonical 3-seed n500 multiseed (selection-fix) is complete: `full 0.581?0.015`, `noloop 0.474?0.066`, `gap +0.107?0.081` (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (`mean 0.000`, `direct_finetuned 0.266`).
+- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038). Canonical 3-seed n500 multiseed (selection-fix) is complete: `full 0.581±0.015`, `noloop 0.474±0.066`, `gap +0.107±0.081` (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (`mean 0.000`, `direct_finetuned 0.266`).
 - Fixed k=10 measures ~16.7x noloop on T4; adaptive halting is planned to allocate depth on demand.
 - The linear probe covers one readout position and does not capture nonlinear/distributed state; representational analysis remains open.
 - Not peer-reviewed (technical report / proof-of-concept).
@@ -217,7 +217,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ```bibtex
 @misc{ramadhan2026latentloop,
   author = {Ramadhan, Ikram},
-  title = {Inner-Block Latent Recurrence on a Small Hybrid LLM: A Behavioral Proof-of-Concept on Hard 10-Hop ProsQA (LFM2-350M)},
+  title = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year = {2026},
   howpublished = {GitHub repository / technical report (not peer-reviewed; Zenodo DOI pending)},
   url = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
