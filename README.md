@@ -73,7 +73,7 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 | **Mean ± std** | **0.581 ± 0.015** | **0.474 ± 0.066** | **+0.107 ± 0.081** | 3/3 positive |
 
 **Fair deltas (n500, 3-seed mean):** `full - noloop = +0.107` (same-checkpoint ablation, mean). `full - direct_finetuned = +0.315` vs `direct_finetuned 0.266` (separate no-loop ckpt, same data recipe/split family).  
-**Gate (n500, 3-seed):** `full > 0.555` PASS (3/3), `mean gap >= 0.05` PASS, but **per-seed gap not uniform** (seed456 +0.045). `zero` collapse PASS (prior confirm). => **Direction GREEN; margin modest/high-variance.**
+**Gate (n500, 3-seed, historical rule):** `full > 0.555` holds (3/3) and mean gap `+0.107 >= 0.05`, but **per-seed gap is not uniform** (seed456 `+0.045`). `zero` collapse confirmed. Direction is consistent; margin is modest/high-variance.
 
 > **Reconciliation (two earlier n500 numbers):** `0.601/0.380` was seed42 (step400); `0.578/0.522` was seed123 (step200). Both are real selection-fix runs — different seeds, not a contradiction. The 3-seed table above is the canonical final n500.
 
@@ -95,7 +95,7 @@ Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.5
 - **Early-decode answer NLL by loop depth** (n100): `k=0: 9.575 -> k=2: 0.192 -> k=4: 0.091 -> k=6: 0.077 -> k=8: 0.075 -> k=10: 0.077` (sharp drop, then plateau).
 - **Accuracy by loop depth k** (n100, T2): `k=0: 0.000, k=2: 0.500, k=4: 0.585, k=6: 0.650, k=8: 0.610, k=10: 0.615` (saturates around k=4–6).
 - **Node linear probe (negative):** ~`0.013 / 0.016 / 0.016 / 0.017` at steps 100/200/300/400 (chance ~0.01). Node CE `4.17 -> 4.09` (chance `ln(100)=4.605`).
-- **T1 confound ablation (no node_readout_CE, answer CE only, same config):** `full 0.630 / noloop 0.495 / zero 0.000` (gap +0.135, gate GREEN) — gain is **not** caused by aux loss. (But gap smaller than v5b2 +aux: +0.135 vs +0.200; noloop higher 0.495 vs 0.415.)
+- **T1 confound ablation (no node_readout_CE, answer CE only, same config):** `full 0.630 / noloop 0.495 / zero 0.000` (gap +0.135) — gain is **not** caused by the aux loss. (But gap smaller than v5b2 +aux: +0.135 vs +0.200; noloop higher 0.495 vs 0.415.)
 - **Latency (T4, T3, fixed k=10):** `noloop 936 ms/sample`, `full k=10 15656 ms/sample`, `zero 1814 ms/sample` (batch=1, max_new=32). Since accuracy saturates around k=4–6, adaptive halting is the planned follow-up to allocate depth on demand.
 - **Multi-seed robustness (T4, n100, 3 seeds incl. original):** seed42 `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200), seed123 `0.59 / 0.485 / 0.0` (+0.105), seed456 `0.54 / 0.48 / 0.0` (+0.060). Mean±std: `full 0.582±0.038`, `noloop 0.460±0.039`, `zero 0.000±0.000`, `gap +0.122±0.072`. Direction consistent; magnitude variable (seed456 smallest gap +0.060 under noisy node-probe selector) => **partial robustness**.
 - **Selection-fix follow-up (T4b, 3 seeds, n100):** diagnosis = original gate picked ckpt by `node_acc` noise. Fix (recipe only): select by full-probe answer acc. seed42 selfix `full 0.615 / noloop 0.415 / zero 0.0` (gap +0.200, step400), seed123 selfix `0.675 / 0.535 / 0.0` (gap +0.140, step200), seed456 selfix `0.640 / 0.510 / 0.0` (gap +0.130, step300). Mean±std: `full 0.643±0.030`, `noloop 0.487±0.063`, `zero 0.000±0.000`, `gap +0.157±0.038`. All behavioral/causal checks pass.
@@ -212,15 +212,17 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 
 ## Citation
 
-> **DOI status:** n500 3-seed selection-fix is locked and tag `v0.1-poc` is pushed; **no Zenodo DOI is claimed yet** (draft not published). Cite the GitHub repository below for now, and replace this entry with the DOI-bearing version once the Zenodo record is published.
+- **DOI (Zenodo):** https://doi.org/10.5281/zenodo.25704642
+- **Hugging Face:** https://huggingface.co/eightttttt/inner-block-latent-recurrence-lfm2
 
 ```bibtex
-@misc{ramadhan2026latentloop,
-  author = {Ramadhan, Ikram},
+@misc{ramadhan2026innerblock,
+  author = {Ikram Ramadhan},
   title = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year = {2026},
-  howpublished = {GitHub repository / technical report (not peer-reviewed; Zenodo DOI pending)},
-  url = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
+  doi = {10.5281/zenodo.25704642},
+  url = {https://doi.org/10.5281/zenodo.25704642},
+  note = {Technical report / proof-of-concept, not peer-reviewed. v0.1-poc.}
 }
 ```
 
