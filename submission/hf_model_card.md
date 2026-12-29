@@ -87,15 +87,15 @@ This repository includes a canonical trained checkpoint (PyTorch):
 
 ## Citation
 
-- **DOI (Zenodo):** https://doi.org/10.5281/zenodo.25704642
+- **DOI (Zenodo):** https://doi.org/10.5281/zenodo.25738263
 
 `ibtex
 @misc{ramadhan2026innerblock,
   author = {Ramadhan, Ikram},
   title  = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year   = {2026},
-  doi    = {10.5281/zenodo.25704642},
-  url    = {https://doi.org/10.5281/zenodo.25704642},
+  doi    = {10.5281/zenodo.25738263},
+  url    = {https://doi.org/10.5281/zenodo.25738263},
   note   = {Technical report / proof-of-concept, not peer-reviewed}
 }
 `ibtex

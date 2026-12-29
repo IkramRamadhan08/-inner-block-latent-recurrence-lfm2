@@ -9,7 +9,7 @@ repository-code: "https://github.com/IkramRamadhan08/-inner-block-latent-recurre
 url: "https://huggingface.co/eightttttt/inner-block-latent-recurrence-lfm2"
 version: v0.1-poc
 date-released: "2026-12-28"
-doi: 10.5281/zenodo.25704642
+doi: 10.5281/zenodo.25738263
 license: CC-BY-4.0
 keywords:
   - latent reasoning
@@ -38,6 +38,6 @@ preferred-citation:
       given-names: Ikram
   title: "Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA"
   year: 2026
-  doi: 10.5281/zenodo.25704642
-  url: "https://doi.org/10.5281/zenodo.25704642"
+  doi: 10.5281/zenodo.25738263
+  url: "https://doi.org/10.5281/zenodo.25738263"
   notes: "Technical report (not peer-reviewed)."
