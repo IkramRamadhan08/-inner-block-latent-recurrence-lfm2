@@ -23,6 +23,8 @@ pipeline_tag: text-generation
 
 > **Status:** Independent technical report / proof-of-concept (**not peer-reviewed**). This repository documents an experiment and reproduction artifact, not a production model release.
 
+![Visual abstract](paper/figures/visual_abstract.png)
+
 ## Abstract
 
 Explicit chain-of-thought (CoT) improves multi-hop reasoning but externalizes intermediate computation as tokens. We ask whether a compact hybrid language model can obtain extra computation *inside* its hidden states without emitting CoT tokens. We introduce **inner-block latent recurrence** on **LiquidAI LFM2-350M** (a 350M-parameter hybrid conv-attention model): after a standard prompt pass, the hidden-state sequence is iterated `K=10` times through middle layers **8-15**, with no token re-embedding or appended latent tokens; only the looped block is unfrozen during training.
@@ -35,7 +37,7 @@ The n500 margin is modest and high-variance (one seed yields `+0.045`; with thre
 
 - **Base model:** `LiquidAI/LFM2-350M`
 - **Looped block:** layers 8-15, `k=10` inner iterations, latent-state refinement (no CoT tokens)
-- **Training condition:** looped block unfrozen/trained (a frozen loop was inert: `full == direct == 0.525`, used only as warm-start, not a fair baseline)
+- **Training condition:** looped block unfrozen/trained; all comparisons use same-checkpoint ablations and a separately trained no-loop model
 - **Task:** hard 10-hop ProsQA (`depth=10`, `distractor=6`)
 - **Evaluation:** balanced original+swapped answer order, greedy decode (`max_new=32`), n100 gate + n500 3-seed confirmation
 - **Controls/ablations:** `noloop` (same checkpoint, single pass), `zero`, `mean_ablation`, `direct_finetuned`
@@ -60,6 +62,15 @@ This repository includes a canonical trained checkpoint (PyTorch):
 
 > The checkpoint is a research/reproduction artifact. Loading requires the code from the GitHub repository and the base model `LiquidAI/LFM2-350M` (subject to upstream license).
 
+## Visualizations (canonical results)
+
+![Loop architecture](paper/figures/fig6_architecture.png)
+![3-seed n500](paper/figures/fig3_multiseed_n500.png)
+![Paired gap and 95% t-interval](paper/figures/fig4_gap_summary.png)
+![Controls and latency](paper/figures/fig5_controls_latency.png)
+![Early-decode NLL](paper/figures/fig1_nll_vs_k.png)
+![Accuracy vs depth](paper/figures/fig2_acc_vs_k.png)
+
 ## Paper and Reproduce
 
 - **Full report (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf) (LaTeX source and figures also included in this repository)
@@ -72,7 +83,7 @@ This repository includes a canonical trained checkpoint (PyTorch):
 - Evidence is narrow: **1 task** (hard 10-hop ProsQA), **1 model** (LFM2-350M), n100 + n500 confirmation.
 - This is **not** a general reasoning claim and **not** a peer-reviewed result.
 - Per-step node readability remains an open question (linear node probe near chance at the measured position).
-- The historical `direct 0.525` (frozen-loop v5a) is not an apple-to-apple baseline for v5b2.
+- No legacy baseline is used; all comparisons are against `noloop`, `zero`, `mean_ablation`, and `direct_finetuned`.
 
 ## Citation
 

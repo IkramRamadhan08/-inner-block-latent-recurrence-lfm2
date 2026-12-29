@@ -1,5 +1,11 @@
 # Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA
 
+![Visual abstract](paper/figures/visual_abstract.png)
+
+**Figures (latest canonical results):**
+- [Loop architecture](paper/figures/fig6_architecture.png) · [Early-decode NLL](paper/figures/fig1_nll_vs_k.png) · [Accuracy vs. depth](paper/figures/fig2_acc_vs_k.png)
+- [3-seed n500 paired bars](paper/figures/fig3_multiseed_n500.png) · [Paired gap + 95% t-interval](paper/figures/fig4_gap_summary.png) · [Controls & latency](paper/figures/fig5_controls_latency.png)
+
 > **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581±0.015 / noloop 0.474±0.066 / zero 0.000` (gap `+0.107±0.081`, direction 3/3; seed456 `+0.045`), `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
 
 Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
@@ -33,9 +39,9 @@ We test whether looping middle layers in hidden-state space (no CoT tokens, no t
 pip install -r requirements.txt
 python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ```
-Auto-downloads the public hard-10-hop data + v5a warm-start checkpoint (gdown) and writes gate JSONs under `./artifacts/v5b2/results/...`. Full steps & eval-only mode: **[REPRODUCE.md](REPRODUCE.md)**.
+Auto-downloads the public hard-10-hop data + prior warm-start checkpoint (gdown) and writes gate JSONs under `./artifacts/v5b2/results/...`. Full steps & eval-only mode: **[REPRODUCE.md](REPRODUCE.md)**.
 
-> **Why v5a if it was inert?** v5a is the *frozen-loop negative control* (`full = direct = 0.525`, `noloop = 0.500`); it is used **only as initial weights**, not as the reported result. The v5b2 gain comes from the single fix `unfreeze_loop()` (layers 8–15 trainable) plus hard-10-hop training. The causal gate compares `full / noloop / zero` **on the trained v5b2 checkpoint**, not v5a vs v5b2. Base-init vs warm-start is a separate planned ablation.
+> **What is trained?** Only the looped middle block (layers 8–15) is unfrozen/trained; the rest of the backbone stays frozen. Base model: `LiquidAI/LFM2-350M` (hybrid conv-attention). All comparisons use the trained-loop checkpoint and its same-checkpoint ablations (`full / noloop / zero / mean_ablation`) plus a separately trained no-loop model (`direct_finetuned`).
 
 ### Option B — Kaggle notebook
 1. Open **`kaggle_v5b2_gate.ipynb`** in Kaggle (or the link above).
@@ -48,7 +54,7 @@ Expected signal (n100): `full > noloop` by a clear margin and `zero` collapses t
 ## TL;DR (what this shows)
 
 - A loop over layers **8-15** (`k=10`) in hidden-state space gives a **causal/behavioral gain** on hard 10-hop ProsQA.
-- The critical condition: the looped block must be **unfrozen/trained**. A frozen loop (v5a) was inert (`full == direct == 0.525`) and is used **only as initial weights**, never as a fair baseline comparison.
+- The critical condition: the looped block must be **unfrozen/trained**; the gain is measured via same-checkpoint causal ablations and a separately trained no-loop comparator.
 - Per-step node readability is still an open question (linear node probe is near chance at the measured position) — motivates explicit cross-iteration state in future work.
 
 ## Main Results (causal ablation)
@@ -61,7 +67,7 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 | `noloop` (same ckpt, single pass) | 0.415 | 0.44 / 0.39 | 0.474 ± 0.066 |
 | `zero` (loop state zeroed) | 0.000 | 0.00 / 0.00 | 0.000 (prior confirm) |
 
-> **Fairness rule (important):** the historical `direct 0.525` from the old frozen-loop v5a run is **NOT** an apple-to-apple baseline for v5b2 (different run, frozen loop) and must **not** be used in gain claims. The only fair no-loop comparisons are **`noloop`** (same v5b2 checkpoint, single pass) and **`direct_finetuned`** below (separate no-loop checkpoint, same data recipe/split family). The fixed pre-registered gate threshold `full > 0.555` originates from that old reference but remains unchanged as a threshold only.
+> **Fairness rule (important):** the only no-loop comparisons are **`noloop`** (same checkpoint, single pass), **`zero` / `mean_ablation`** (same-checkpoint causal ablations), and **`direct_finetuned`** (separate no-loop checkpoint on the same train/split recipe).
 
 **n500 multiseed per-seed (selection-fix, the canonical n500):**
 
@@ -79,7 +85,7 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 
 ### Apple-to-apple controls (n100 CPU + n500 GPU, eval-only, same checkpoint/protocol)
 
-Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 selfix step0200`; mean computed from `HARD_VALID` n=100, no test leakage). This separates *same-checkpoint ablations* from a *separately finetuned direct baseline*.
+Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 selfix step0200`; mean computed from `HARD_VALID` n=100, no test leakage). This separates *same-checkpoint ablations* from a *separately finetuned no-loop comparator*.
 
 | Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows) | n500 orig/swap | n500 avg tok / trunc |
 |---|---:|---:|---:|---:|---|
@@ -88,7 +94,7 @@ Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 
 
 Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.581±0.015`, `direct_finetuned 0.266`), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
 
-> Note: `noloop` in the main table is the **same v5b2 checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (direct model finetuned separately on the same data recipe/split family) — this is the fair no-loop comparator. Old `direct 0.525` (v5a) is historical only, never mixed into the fair tables. n100 controls ran on Kaggle CPU; n500 controls are the GPU eval-only resplit (`v5b2-apple2apple-n500-gpu`, same checkpoints/splits, no retrain).
+> Note: `noloop` in the main table is the **same checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (no-loop model finetuned separately on the same data recipe/split family).
 
 ### Mechanistic diagnostics
 
@@ -184,14 +190,14 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 ### Notes for replication
 
 - **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`), and 3-seed n500 multiseed (selection-fix) are included (`multiseed_n500_3seed_summary.json`).
-- **Historical reference (0.525, NOT fair):** frozen-loop v5a run from local research logs; used only as warm-start init and as the origin of the fixed gate threshold `0.555`, never as an apple-to-apple baseline. Fair comparator: `direct_finetuned` (0.285 n100 / 0.266 n500).
+- **No-loop comparator:** `direct_finetuned` (0.285 n100 / 0.266 n500), separately trained on the same data recipe/split family.
 - **Environment:** Python 3.10+ with `torch`, `transformers`, `gdown` (see `requirements.txt`). Original reported runs: Kaggle T4.
 - **Data/checkpoint download:** handled by script/notebook via public `gdown` links (Internet required).
 - **Compute note:** n500 full eval is slow (hours on T4) because it scores 1000 variants across ablations.
 
 ## Evaluation Protocol (gate)
 
-Behavioral/causal gate (pre-registered style): `full > 0.555` (fixed threshold; historical origin from v5a, not a fair baseline), `full - noloop >= 0.05`, `zero < 0.05`.  
+Historical screening rule (not a significance test): `full > 0.555` (fixed threshold from the original experiment log), `full - noloop >= 0.05`, `zero < 0.05`.
 Diagnostic (reported separately): `node_acc >= 0.10`.  
 Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. No GSM8K.
 

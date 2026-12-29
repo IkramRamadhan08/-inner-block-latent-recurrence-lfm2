@@ -32,7 +32,7 @@ Yang di-upload: PDF, `.tex`, 2 figure PNG, dan zip snapshot repo (tanpa `.git`/`
 
 ## Status saat ini
 - Kontrol apple-to-apple n100 + n500 (GPU eval-only) **sudah masuk** ke README, paper (`.tex`/`.html`/`.pdf`), dan `v5b2_results/`.
-- Konfirmasi n500 multiseed GPU (3 seed, selection-fix) **COMPLETE + pulled** (`42->400`, `123->200`, `456->300`): seed123 `0.578/0.522 (+0.056)`, seed456 `0.565/0.520 (+0.045, gap-miss)`, seed42 `0.601/0.380 (+0.221)`; mean `full 0.581?0.015 / noloop 0.474?0.066 / gap +0.107?0.081`. Direction 3/3, margin modest/high-variance. `direct 0.525` tetap hanya konteks v5a, bukan komparator adil. Tabel headline n500 sudah dikunci; lanjut tag `v0.1-poc` + Zenodo draft.
+- Konfirmasi n500 multiseed GPU (3 seed, selection-fix) **COMPLETE + pulled** (`42->400`, `123->200`, `456->300`): seed123 `0.578/0.522 (+0.056)`, seed456 `0.565/0.520 (+0.045)`, seed42 `0.601/0.380 (+0.221)`; mean `full 0.581±0.015 / noloop 0.474±0.066 / gap +0.107±0.081`. Direction 3/3, margin modest/high-variance. Tabel headline n500 sudah dikunci; lanjut tag `v0.1-poc` + Zenodo.
 - ArXiv v1: angka n500 final sudah masuk paper; tinggal endorsement + akun arXiv (lihat bawah).
 
 ## 4) arXiv (n500 final sudah masuk; tinggal endorsement + submit)

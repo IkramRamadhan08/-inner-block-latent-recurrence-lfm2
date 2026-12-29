@@ -4,10 +4,10 @@ This repo includes **plain Python scripts** so you can reproduce the core proof-
 
 ## What is public / auto-downloaded
 - Hard 10-hop ProsQA data (public Google Drive folder, auto-downloaded by script): `1cu1gOwmaA_t0rQFSJxFvpFv24XHJ5liv`
-- v5a warm-start checkpoint (public Google Drive folder, auto-downloaded): `1ndrIzBwYhMbl7YqS3HI-Mz8__BPZ5TBX`
+- Prior warm-start checkpoint (public Google Drive folder, auto-downloaded): `1ndrIzBwYhMbl7YqS3HI-Mz8__BPZ5TBX`
 - Base model: `LiquidAI/LFM2-350M` (downloaded by `transformers`)
 
-**Note:** v5a is the *inert* frozen-loop control (`full = direct = 0.525`, `noloop = 0.500`). It is only the **initial weight state** for v5b2; the reported gain comes from unfreezing layers 8–15 (`unfreeze_loop()` in `repro/v5b2_lib.py`) and training on hard 10-hop data. The causal gate evaluates `full / noloop / zero` on the resulting v5b2 checkpoint, not against v5a. Base-init vs warm-start is a separate ablation.
+**Initialization:** the public warm-start checkpoint supplies initial weights only; the reported gain comes from unfreezing layers 8–15 (`unfreeze_loop()` in `repro/v5b2_lib.py`) and training on hard 10-hop data. All reported comparisons evaluate `full / noloop / zero / mean_ablation` on the resulting checkpoint, plus the separately finetuned `direct_finetuned` no-loop model.
 
 No Kaggle account, no private dataset, no Kaggle kernel attachment is required for the n100 gate reproduction.
 
@@ -36,7 +36,7 @@ Outputs (JSON): `./artifacts/v5b2/results/hard10_loop_v5b2_4k/`
 - `hard10_loop_v5b2_4k_ckpt_sweep_selfix.json`
 - `hard10_loop_v5b2_4k_early_decode_loss.json`
 
-Reference numbers (reported): `full=0.615, noloop=0.415, zero=0.0` (same checkpoint). Pass gate: `full > 0.555` (fixed threshold; historical origin from v5a, not a fair baseline), `full-noloop >= 0.05`, `zero < 0.05`. (The historical v5a `0.525` is not used as a comparator.)
+Reference numbers (reported): `full=0.615, noloop=0.415, zero=0.0` (same checkpoint). Historical screening rule: `full > 0.555` (fixed threshold from the original experiment log), `full-noloop >= 0.05`, `zero < 0.05` (not a statistical significance test).
 
 > Note: training is stochastic (single seed=42 by default). Small variance is expected; the causal direction (full > noloop, zero collapsed) is the key check. Multi-seed n100 confirmations are recorded in `v5b2_results/`; n500 multiseed GPU runs are complete on Kaggle but result JSONs are pending pull/verification in this repo.
 

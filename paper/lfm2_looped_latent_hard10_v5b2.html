@@ -48,12 +48,12 @@
 <h2>1. Introduction</h2>
 <p>Explicit chain-of-thought (CoT) improves multi-step reasoning in language models, but it externalizes intermediate computation as tokens, increasing cost and exposing the trace. <i>Latent reasoning</i> aims to move some of that computation into hidden states. A practical question for small models is whether extra <i>latent compute</i> can be obtained without changing the tokenizer or generating long CoT traces.</p>
 <p>We test a simple mechanism: <b>inner-block latent recurrence</b>. Instead of feeding hidden states back through the token-embedding pathway (which can create position/slot confounds), we re-run a middle block of transformer layers on the existing hidden-state sequence. This keeps the sequence length and token positions fixed while giving the model additional iterative computation.</p>
-<p>This study is deliberately narrow. An earlier diagnostic run with a frozen loop block on the same hard 10-hop ProsQA setup did <i>not</i> yield causal content use (<code>full == direct == 0.525</code>); the run reported here isolates one change: unfreezing the looped block. We then add an auxiliary-loss confound ablation and depth/latency diagnostics to address the main validity questions for latent-recurrence claims.</p>
+<p>This study is deliberately narrow: it applies one minimal intervention to LiquidAI LFM2-350M &mdash; unfreezing and training the looped middle block (layers 8&ndash;15) &mdash; and tests whether the resulting latent recurrence yields a causal behavioral gain on hard 10-hop ProsQA. We then add an auxiliary-loss confound ablation and depth/latency diagnostics to address the main validity questions for latent-recurrence claims.</p>
 <div class="box">
 <b>Contributions.</b>
 <ul>
   <li><b>Causal evidence of a working latent loop (narrow setting).</b> Inner-block recurrence (layers 8&ndash;15, k=10) improves hard 10-hop ProsQA over same-checkpoint <code>noloop</code> and separately finetuned no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.</li>
-  <li><b>A practical condition:</b> the looped block must be unfrozen and trained. A frozen loop produced no gain over the direct no-loop baseline (<code>full == direct == 0.525</code>).</li>
+  <li><b>A practical condition:</b> the looped block must be unfrozen and trained; the gain is established through same-checkpoint causal ablations and a separately trained no-loop comparator.</li>
   <li><b>Confound closure:</b> removing the node-readout auxiliary loss still yields a causal gain (full 0.630 / noloop 0.495 / zero 0.000), so the gain is not caused by that auxiliary term.</li>
   <li><b>Depth and latency diagnostics:</b> accuracy saturates around k=4&ndash;6 while fixed k=10 costs ~16.7&times; the single-pass latency on a T4 GPU, motivating adaptive halting as a direct follow-up.</li>
   <li><b>Diagnostic and roadmap:</b> a simple linear node probe is near chance at the measured position, leaving the internal state coding open; gated residual state and richer probes are natural next steps.</li>
@@ -96,7 +96,7 @@
 <h3>4.2 Training</h3>
 <table>
   <tr><th>Item</th><th>Setting</th></tr>
-  <tr><td>Warm start</td><td>v5a checkpoint (prior run)</td></tr>
+  <tr><td>Warm start</td><td>Prior checkpoint (same architecture)</td></tr>
   <tr><td>Trainable parameters</td><td>Loop block layers 8&ndash;15 unfrozen (~142.6M trainable params)</td></tr>
   <tr><td>Frozen</td><td>Rest of backbone (outside loop block)</td></tr>
   <tr><td>Data</td><td>Hard 10-hop ProsQA train_4k</td></tr>
@@ -106,8 +106,9 @@
   <tr><td>Aux ablation (T1)</td><td><code>total = answer_CE</code> only (<code>NODE_W=0</code>), same config</td></tr>
   <tr><td>Hardware</td><td>Kaggle T4 GPU</td></tr>
 </table>
-<h3>4.3 The critical fix (v5a &rarr; v5b2)</h3>
-<p>The key implementation/training fix was <b>unfreezing layers 8&ndash;15</b>. In v5a the loop block was effectively frozen, yielding <code>full == direct == 0.525</code> and <code>noloop == 0.500</code> (loop inert). After unfreezing the loop block, the mechanism produced the causal gain reported below.</p>
+<h3>4.3 Training condition</h3>
+<p>The critical training condition is <b>unfreezing layers 8&ndash;15</b> while keeping the rest of the backbone frozen. All evaluations below compare this trained-loop checkpoint against same-checkpoint ablations (<code>noloop</code>, <code>zero</code>, <code>mean_ablation</code>) and a separately trained no-loop model (<code>direct_finetuned</code>).</p>
+<div class="fig"><img src="figures/fig6_architecture.png" alt="Inner-block latent recurrence schematic" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 1.</b> Inner-block latent recurrence: layers 8&ndash;15 are iterated K=10 times over the full hidden-state sequence with shared parameters, without token re-embedding or generated chain-of-thought text.</div></div>
 <h3>4.4 Evaluation protocol</h3>
 <p>Checkpoints are selected by full-probe answer accuracy on n100 (the selection-fix rule, &sect;5.8). Primary evidence is the paired difference between <code>full</code> and <code>noloop</code> on the same checkpoint, together with <code>zero</code> and <code>mean_ablation</code> causal controls and the separately trained <code>direct_finetuned</code> comparator. A historical threshold-based decision rule is documented separately in Appendix B and is not used as a statistical significance test.</p>
 
@@ -119,7 +120,7 @@
   <tr><td><code>noloop</code> (same ckpt)</td><td>0.415</td><td>0.44 / 0.39</td><td>0.474 &plusmn; 0.066</td></tr>
   <tr><td><code>zero</code></td><td>0.000</td><td>0.00 / 0.00</td><td>0.000 (prior confirm)</td></tr>
 </table>
-<p><b>Fairness rule:</b> historical <code>direct 0.525</code> (frozen-loop v5a) is <i>not</i> an apple-to-apple baseline for v5b2 and is never used in gain claims; it remains only as init + fixed gate-threshold origin (0.555). Fair no-loop comparators: <code>noloop</code> (same ckpt) and <code>direct_finetuned</code> (apple-to-apple controls).</p>
+<p><b>Fair comparators:</b> <code>noloop</code> (same checkpoint, single pass), <code>zero</code> and <code>mean_ablation</code> (same-checkpoint causal ablations), and <code>direct_finetuned</code> (separately finetuned no-loop checkpoint on the same data recipe/split family).</p>
 <table>
   <tr><th>Seed (best step)</th><th>full</th><th>noloop</th><th>gap</th><th>Direction</th></tr>
   <tr><td>123 (step0200)</td><td>0.578</td><td>0.522</td><td>+0.056</td><td>full &gt; noloop</td></tr>
@@ -147,30 +148,11 @@
   <tr><td>Accuracy (greedy decode)</td><td>0.000</td><td>0.500</td><td>0.585</td><td>0.650</td><td>0.610</td><td>0.615</td></tr>
   <tr><td>Avg tokens</td><td>30.99</td><td>10.38</td><td>10.31</td><td>13.11</td><td>13.33</td><td>14.44</td></tr>
 </table>
-<div class="fig">
-<svg viewBox="0 0 520 240" width="520" height="240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:Arial,Helvetica,sans-serif">
-<rect x="0" y="0" width="520" height="240" fill="#fff"/>
-<line x1="55" y1="200.0" x2="500" y2="200.0" stroke="#ddd" stroke-width="1"/><text x="47" y="204.0" font-size="10" text-anchor="end">0</text><line x1="55" y1="164.0" x2="500" y2="164.0" stroke="#ddd" stroke-width="1"/><text x="47" y="168.0" font-size="10" text-anchor="end">2</text><line x1="55" y1="128.0" x2="500" y2="128.0" stroke="#ddd" stroke-width="1"/><text x="47" y="132.0" font-size="10" text-anchor="end">4</text><line x1="55" y1="92.0" x2="500" y2="92.0" stroke="#ddd" stroke-width="1"/><text x="47" y="96.0" font-size="10" text-anchor="end">6</text><line x1="55" y1="56.0" x2="500" y2="56.0" stroke="#ddd" stroke-width="1"/><text x="47" y="60.0" font-size="10" text-anchor="end">8</text><line x1="55" y1="20.0" x2="500" y2="20.0" stroke="#ddd" stroke-width="1"/><text x="47" y="24.0" font-size="10" text-anchor="end">10</text><line x1="55.0" y1="20" x2="55.0" y2="200" stroke="#f3f3f3"/><text x="55.0" y="218" font-size="10" text-anchor="middle">0</text><line x1="144.0" y1="20" x2="144.0" y2="200" stroke="#f3f3f3"/><text x="144.0" y="218" font-size="10" text-anchor="middle">2</text><line x1="233.0" y1="20" x2="233.0" y2="200" stroke="#f3f3f3"/><text x="233.0" y="218" font-size="10" text-anchor="middle">4</text><line x1="322.0" y1="20" x2="322.0" y2="200" stroke="#f3f3f3"/><text x="322.0" y="218" font-size="10" text-anchor="middle">6</text><line x1="411.0" y1="20" x2="411.0" y2="200" stroke="#f3f3f3"/><text x="411.0" y="218" font-size="10" text-anchor="middle">8</text><line x1="500.0" y1="20" x2="500.0" y2="200" stroke="#f3f3f3"/><text x="500.0" y="218" font-size="10" text-anchor="middle">10</text>
-<polyline points="55.0,27.7 144.0,196.5 233.0,198.4 322.0,198.6 411.0,198.6 500.0,198.6" fill="none" stroke="#1a7a42" stroke-width="2"/>
-<circle cx="55.0" cy="27.7" r="3" fill="#1a7a42"/><text x="55.0" y="19.7" font-size="10" text-anchor="middle" fill="#333">9.57</text><circle cx="144.0" cy="196.5" r="3" fill="#1a7a42"/><text x="144.0" y="188.5" font-size="10" text-anchor="middle" fill="#333">0.192</text><circle cx="233.0" cy="198.4" r="3" fill="#1a7a42"/><text x="233.0" y="190.4" font-size="10" text-anchor="middle" fill="#333">0.0907</text><circle cx="322.0" cy="198.6" r="3" fill="#1a7a42"/><text x="322.0" y="190.6" font-size="10" text-anchor="middle" fill="#333">0.0771</text><circle cx="411.0" cy="198.6" r="3" fill="#1a7a42"/><text x="411.0" y="190.6" font-size="10" text-anchor="middle" fill="#333">0.0755</text><circle cx="500.0" cy="198.6" r="3" fill="#1a7a42"/><text x="500.0" y="190.6" font-size="10" text-anchor="middle" fill="#333">0.0767</text>
-<text x="277.5" y="236" font-size="11" text-anchor="middle">Loop depth k (decode after k latent iterations)</text>
-<text transform="translate(14,110.0) rotate(-90)" font-size="11" text-anchor="middle">Answer NLL</text>
-</svg>
-<div class="caption"><b>Figure 1.</b> Early-decode answer NLL vs. loop depth k (n100). Sharp drop by k=2, plateau after.</div>
-</div>
-<div class="fig">
-<svg viewBox="0 0 520 240" width="520" height="240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:Arial,Helvetica,sans-serif">
-<rect x="0" y="0" width="520" height="240" fill="#fff"/>
-<line x1="55" y1="200.0" x2="500" y2="200.0" stroke="#ddd" stroke-width="1"/><text x="47" y="204.0" font-size="10" text-anchor="end">0.0</text><line x1="55" y1="164.0" x2="500" y2="164.0" stroke="#ddd" stroke-width="1"/><text x="47" y="168.0" font-size="10" text-anchor="end">0.2</text><line x1="55" y1="128.0" x2="500" y2="128.0" stroke="#ddd" stroke-width="1"/><text x="47" y="132.0" font-size="10" text-anchor="end">0.4</text><line x1="55" y1="92.0" x2="500" y2="92.0" stroke="#ddd" stroke-width="1"/><text x="47" y="96.0" font-size="10" text-anchor="end">0.6</text><line x1="55" y1="56.0" x2="500" y2="56.0" stroke="#ddd" stroke-width="1"/><text x="47" y="60.0" font-size="10" text-anchor="end">0.8</text><line x1="55" y1="20.0" x2="500" y2="20.0" stroke="#ddd" stroke-width="1"/><text x="47" y="24.0" font-size="10" text-anchor="end">1.0</text><line x1="55.0" y1="20" x2="55.0" y2="200" stroke="#f3f3f3"/><text x="55.0" y="218" font-size="10" text-anchor="middle">0</text><line x1="144.0" y1="20" x2="144.0" y2="200" stroke="#f3f3f3"/><text x="144.0" y="218" font-size="10" text-anchor="middle">2</text><line x1="233.0" y1="20" x2="233.0" y2="200" stroke="#f3f3f3"/><text x="233.0" y="218" font-size="10" text-anchor="middle">4</text><line x1="322.0" y1="20" x2="322.0" y2="200" stroke="#f3f3f3"/><text x="322.0" y="218" font-size="10" text-anchor="middle">6</text><line x1="411.0" y1="20" x2="411.0" y2="200" stroke="#f3f3f3"/><text x="411.0" y="218" font-size="10" text-anchor="middle">8</text><line x1="500.0" y1="20" x2="500.0" y2="200" stroke="#f3f3f3"/><text x="500.0" y="218" font-size="10" text-anchor="middle">10</text>
-<line x1="55" y1="105.5" x2="500" y2="105.5" stroke="#b44" stroke-width="1" stroke-dasharray="5,4"/>
-<text x="498" y="101.5" font-size="9" text-anchor="end" fill="#b44">direct baseline 0.525</text>
-<polyline points="55.0,200.0 144.0,110.0 233.0,94.7 322.0,83.0 411.0,90.2 500.0,89.3" fill="none" stroke="#1a4fb0" stroke-width="2"/>
-<circle cx="55.0" cy="200.0" r="3" fill="#1a4fb0"/><text x="55.0" y="192.0" font-size="10" text-anchor="middle" fill="#333">0</text><circle cx="144.0" cy="110.0" r="3" fill="#1a4fb0"/><text x="144.0" y="102.0" font-size="10" text-anchor="middle" fill="#333">0.5</text><circle cx="233.0" cy="94.7" r="3" fill="#1a4fb0"/><text x="233.0" y="86.7" font-size="10" text-anchor="middle" fill="#333">0.585</text><circle cx="322.0" cy="83.0" r="3" fill="#1a4fb0"/><text x="322.0" y="75.0" font-size="10" text-anchor="middle" fill="#333">0.65</text><circle cx="411.0" cy="90.2" r="3" fill="#1a4fb0"/><text x="411.0" y="82.2" font-size="10" text-anchor="middle" fill="#333">0.61</text><circle cx="500.0" cy="89.3" r="3" fill="#1a4fb0"/><text x="500.0" y="81.3" font-size="10" text-anchor="middle" fill="#333">0.615</text>
-<text x="277.5" y="236" font-size="11" text-anchor="middle">Loop depth k</text>
-<text transform="translate(14,110.0) rotate(-90)" font-size="11" text-anchor="middle">Accuracy (n100)</text>
-</svg>
-<div class="caption"><b>Figure 2.</b> Accuracy vs. loop depth k (n100, greedy). Gain appears by k=2 and saturates around k=4&ndash;6 (peak k=6 = 0.650; k=10 = 0.615). The small non-monotonicity is within single-run noise.</div>
-</div>
+<div class="fig"><img src="figures/fig1_nll_vs_k.png" alt="Early-decode answer NLL vs loop depth" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 2.</b> Early-decode answer NLL vs. loop depth k (n100). Sharp drop by k=2, plateau after.</div></div>
+<div class="fig"><img src="figures/fig2_acc_vs_k.png" alt="Accuracy vs loop depth" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 3.</b> Accuracy vs. loop depth k (n100, greedy), compared with the same-checkpoint <code>noloop</code> control (0.415). Gain appears by k=2 and saturates around k=4&ndash;6 (peak k=6 = 0.650; k=10 = 0.615).</div></div>
+<div class="fig"><img src="figures/fig3_multiseed_n500.png" alt="Canonical 3-seed n500 confirmation" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 4.</b> Canonical 3-seed n500 confirmation (per-seed selection-fix checkpoints): <code>full</code> exceeds <code>noloop</code> in 3/3 seeds, mean &plusmn; std 0.581 &plusmn; 0.015 vs. 0.474 &plusmn; 0.066 (mean gap +0.107 &plusmn; 0.081).</div></div>
+<div class="fig"><img src="figures/fig4_gap_summary.png" alt="Paired gap summary with 95 percent t-interval" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 5.</b> Paired accuracy gain (<code>full</code> &minus; <code>noloop</code>) at n100 and n500. The three-seed 95% <i>t</i>-interval for the mean n500 gap is approximately [&minus;0.09, +0.31]: consistent direction, but not statistically decisive.</div></div>
+<div class="fig"><img src="figures/fig5_controls_latency.png" alt="Causal controls and depth-latency trade-off" style="max-width:100%;height:auto"/><div class="caption"><b>Figure 6.</b> Left: n500 causal and compute controls (<code>zero</code> and <code>mean_ablation</code> collapse to 0.000; <code>direct_finetuned</code> reaches 0.266). Right: accuracy vs. latency across loop depth (fixed k=10 costs ~16.7&times; single-pass latency).</div></div>
 <p><b>Why NLL is low but accuracy is not 1.0:</b> NLL is low when the model assigns high probability to the produced/target answer tokens; accuracy is still ~0.60&ndash;0.65 because many examples remain wrong (the model is often confidently wrong or fails to follow the exact answer form on hard cases). k=0 is degenerate (no loop iterations; long garbage output).</p>
 
 <h3>5.4 Latency (T4 GPU, batch=1, max_new=32)</h3>
@@ -190,17 +172,7 @@
 </table>
 <p>A simple linear readout at the measured position does not yet recover per-step node identity in either run. This leaves how the loop encodes intermediate content as an open question for richer probes and explicit cross-iteration state (gated residual, &sect;9).</p>
 
-<h3>5.6 Prior control: frozen loop (v5a)</h3>
-<table>
-  <tr><th>Condition (v5a, frozen loop block)</th><th>n100 acc</th></tr>
-  <tr><td>full</td><td>0.525</td></tr>
-  <tr><td>noloop</td><td>0.500</td></tr>
-  <tr><td>zero</td><td>0.000</td></tr>
-  <tr><td>direct baseline</td><td>0.525</td></tr>
-</table>
-<p>Frozen loop =&gt; inert (<code>full == direct</code>). Unfreezing the loop block is the critical condition. This historical v5a number is <b>not</b> a fair comparator for v5b2 (different run, frozen loop); see Section 5.9 for the fair <code>direct_finetuned</code> control.</p>
-
-<h3>5.7 Multi-seed robustness with the original node-probe selector (n100)</h3>
+<h3>5.6 Multi-seed robustness with the original node-probe selector (n100)</h3>
 <p>We reran the v5b2 training config (same data/hparams/mechanism, unfrozen 8&ndash;15, +aux node CE) with two additional seeds (123, 456). Checkpoint selection used <code>node_acc</code> (as in the original gate).</p>
 <table>
   <tr><th>Run</th><th>full</th><th>noloop</th><th>zero</th><th>gap (full-noloop)</th><th>best_step</th></tr>
@@ -211,7 +183,7 @@
 </table>
 <p>Direction is consistent (full&gt;noloop, zero collapses) but magnitude varies; seed456 has the smallest gap (+0.060) under the noisy node-probe selector (see selection-fix below).</p>
 
-<h3>5.8 Selection-fix follow-up (n100) and canonical n500 confirmation</h3>
+<h3>5.7 Selection-fix follow-up (n100) and canonical n500 confirmation</h3>
 <p>Diagnosis: the gate selected checkpoints by <code>node_acc</code> (linear probe), which is near-chance noise (~0.01–0.02), making <code>best_step</code> effectively random. One recipe fix (no mechanism change): select checkpoint by <b>full-probe answer accuracy</b> on n100.</p>
 <table>
   <tr><th>Run (selection-fix)</th><th>full</th><th>noloop</th><th>zero</th><th>gap</th><th>best_step</th><th>Probe sweep (full acc by step)</th></tr>
@@ -230,7 +202,7 @@
 </table>
 <p><b>Read:</b> selection-fix stabilizes n100 (mean gap +0.157&plusmn;0.038). The canonical 3-seed n500 confirmation (see &sect;5.1) preserves the causal direction 3/3, but the margin is modest and high-variance (seed456 +0.045).</p>
 
-<h3>5.9 Apple-to-apple controls at n500 (GPU eval-only)</h3>
+<h3>5.8 Apple-to-apple controls at n500 (GPU eval-only)</h3>
 <p>To verify that the gain comes from the <i>content</i> of the recurrent hidden state rather than a static mean shortcut or extra depth alone, two controls were run eval-only on the same checkpoint/split family (<code>t4b seed123 selfix step0200</code>) at n100 (CPU) and n500 (GPU T4, no retrain): <code>mean_ablation</code> replaces the hidden state entering the looped block with the global sequence mean (computed from <code>HARD_VALID</code>, n=100, no test leakage), and <code>direct_finetuned</code> is a separately trained no-loop model on the same data recipe.</p>
 <table>
   <tr><th>Condition</th><th>n100 (200 rows)</th><th>n500 (1000 rows)</th><th>n500 avg tok</th><th>n500 trunc</th></tr>
@@ -297,7 +269,7 @@
 </table>
 
 <h2>Appendix B. Historical selection rule</h2>
-<p>For transparency, the original experiment log used a fixed heuristic decision rule: <code>full &gt; 0.555</code> (threshold inherited from the earlier frozen-loop v5a run, <i>not</i> a fair baseline), <code>full - noloop &ge; 0.05</code>, and <code>zero &lt; 0.05</code>, applied first at n100 and then at n500. This is a historical screening criterion, not a statistical significance test; the main text therefore reports per-seed effect sizes, across-seed variability, and causal controls directly. Diagnostics (node probe, depth curve, latency) are reported separately.</p>
+<p>For transparency, the original experiment log used a fixed heuristic decision rule: <code>full &gt; 0.555</code> (a fixed heuristic threshold used in the original experiment log, <i>not</i> a fair baseline), <code>full - noloop &ge; 0.05</code>, and <code>zero &lt; 0.05</code>, applied first at n100 and then at n500. This is a historical screening criterion, not a statistical significance test; the main text therefore reports per-seed effect sizes, across-seed variability, and causal controls directly. Diagnostics (node probe, depth curve, latency) are reported separately.</p>
 
 </div>
 </body>

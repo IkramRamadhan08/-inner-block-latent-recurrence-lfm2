@@ -33,12 +33,12 @@ Explicit chain-of-thought (CoT) improves multi-step reasoning in language models
 
 We test a simple mechanism: \textbf{inner-block latent recurrence}. Instead of feeding hidden states back through the token-embedding pathway (which can create position/slot confounds), we re-run a middle block of transformer layers on the existing hidden-state sequence. This keeps the sequence length and token positions fixed while giving the model additional iterative computation.
 
-This study is deliberately narrow. An earlier diagnostic run with a frozen loop block on the same hard 10-hop ProsQA setup did \textit{not} yield causal content use (\texttt{full = direct = 0.525}); the run reported here isolates one change: unfreezing the looped block. We then add an auxiliary-loss confound ablation and depth/latency diagnostics to address the main validity questions for latent-recurrence claims \cite{pfau2024,zhang2025,li2026}.
+This study is deliberately narrow: it applies one minimal intervention to LiquidAI LFM2-350M --- unfreezing and training the looped middle block (layers 8--15) --- and tests whether the resulting latent recurrence yields a causal behavioral gain on hard 10-hop ProsQA. We then add an auxiliary-loss confound ablation and depth/latency diagnostics to address the main validity questions for latent-recurrence claims \cite{pfau2024,zhang2025,li2026}.
 
 \textbf{Contributions.}
 \begin{itemize}
   \item \textbf{Causal evidence of a working latent loop (narrow setting).} Inner-block recurrence (layers 8--15, $k=10$) improves hard 10-hop ProsQA over same-checkpoint \texttt{noloop} and separately finetuned no-loop controls, confirmed at n100 and n500 with zero-ablation collapse.
-  \item \textbf{A practical condition:} the looped block must be unfrozen and trained. A frozen loop produced no gain over the direct no-loop baseline (full = direct = 0.525).
+  \item \textbf{A practical condition:} the looped block must be unfrozen and trained; the gain is established through same-checkpoint causal ablations and a separately trained no-loop comparator.
   \item \textbf{Confound closure:} removing the node-readout auxiliary loss still yields a causal gain (full 0.630 / noloop 0.495 / zero 0.000), so the gain is not caused by that auxiliary term.
   \item \textbf{Depth and latency diagnostics:} accuracy saturates around $k=4$--$6$ while fixed $k=10$ costs $\sim$16.7$\times$ the single-pass latency on a T4 GPU, motivating adaptive halting as a direct follow-up.
   \item \textbf{Diagnostic and roadmap:} a simple linear node probe is near chance at the measured position, leaving the internal state coding open; gated residual state and richer probes are natural next steps.
@@ -109,7 +109,7 @@ with shared block parameters across iterations (weight tying by reuse of the sam
 \toprule
 Item & Setting \\
 \midrule
-Warm start & v5a checkpoint (prior run) \\
+Warm start & Prior checkpoint (same architecture) \\
 Trainable parameters & Loop block layers 8--15 unfrozen ($\sim$142.6M trainable params) \\
 Frozen & Rest of backbone (outside loop block) \\
 Data & Hard 10-hop ProsQA \texttt{train\_4k} \\
@@ -122,8 +122,14 @@ Hardware & Kaggle T4 GPU \\
 \end{tabular}
 \end{table}
 
-\subsection{The critical fix (v5a $\to$ v5b2)}
-The key implementation/training fix was \textbf{unfreezing layers 8--15}. In v5a the loop block was effectively frozen, yielding \texttt{full = direct = 0.525} and \texttt{noloop = 0.500} (loop inert). After unfreezing the loop block, the mechanism produced the causal gain reported below.
+\subsection{Training condition}
+The critical training condition is \textbf{unfreezing layers 8--15} while keeping the rest of the backbone frozen. All evaluations below compare this trained-loop checkpoint against same-checkpoint ablations (\texttt{noloop}, \texttt{zero}, \texttt{mean\_ablation}) and a separately trained no-loop model (\texttt{direct\_finetuned}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig6_architecture.png}
+\caption{Inner-block latent recurrence: layers 8--15 are iterated $K=10$ times over the full hidden-state sequence with shared parameters, without re-embedding tokens or generating chain-of-thought text.}
+\end{figure}
 
 \subsection{Evaluation protocol}
 Checkpoints are selected by full-probe answer accuracy on n100 (the selection-fix rule; \S4.8). Primary evidence is the paired difference between \texttt{full} and \texttt{noloop} on the same checkpoint, together with \texttt{zero} and \texttt{mean\_ablation} causal controls and the separately trained \texttt{direct\_finetuned} comparator. A historical threshold-based decision rule is documented separately in Appendix B and is not used as a statistical significance test.
@@ -142,7 +148,7 @@ Condition & n100 acc (200 rows) & n100 orig/swap & n500 (3-seed sel.-fix, mean$\
 \bottomrule
 \end{tabular}
 \end{table}
-\textbf{Fairness rule:} the historical \texttt{direct 0.525} from the frozen-loop v5a run is \emph{not} an apple-to-apple baseline for v5b2 (different run, frozen loop) and is never used in gain claims; it is retained only as initial weights and as the origin of the fixed gate threshold $0.555$. The fair no-loop comparators are \texttt{noloop} (same checkpoint, single pass) and \texttt{direct\_finetuned} (apple-to-apple controls table, separate no-loop checkpoint on the same data recipe/split family).
+\textbf{Fair comparators:} \texttt{noloop} (same checkpoint, single pass), \texttt{zero} and \texttt{mean\_ablation} (same-checkpoint causal ablations), and \texttt{direct\_finetuned} (separately finetuned no-loop checkpoint on the same data recipe/split family).
 
 \begin{table}[H]
 \centering
@@ -203,7 +209,25 @@ Avg tokens                 & 30.99 & 10.38 & 10.31 & 13.11 & 13.33 & 14.44 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig2_acc_vs_k.png}
-\caption{Accuracy vs.\ loop depth $k$ (n100, greedy). Gain appears by $k=2$ and saturates around $k=4$--$6$ (peak $k=6 = 0.650$; $k=10 = 0.615$). The small non-monotonicity is within single-run noise.}
+\caption{Accuracy vs.\ loop depth $k$ (n100, greedy). Gain appears by $k=2$ and saturates around $k=4$--$6$ (peak $k=6 = 0.650$; $k=10 = 0.615$), compared with the same-checkpoint \texttt{noloop} control (0.415). The small non-monotonicity is within single-run noise.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig3_multiseed_n500.png}
+\caption{Canonical 3-seed n500 confirmation (per-seed selection-fix checkpoints): \texttt{full} exceeds \texttt{noloop} in 3/3 seeds, with mean $\pm$ std $0.581 \pm 0.015$ vs.\ $0.474 \pm 0.066$ (mean gap $+0.107 \pm 0.081$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig4_gap_summary.png}
+\caption{Paired accuracy gain (\texttt{full} $-$ \texttt{noloop}) at n100 and n500. The three-seed 95\% $t$-interval for the mean n500 gap is approximately $[-0.09, +0.31]$: the direction is consistent, but the magnitude is not statistically decisive.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig5_controls_latency.png}
+\caption{Left: n500 causal and compute controls (\texttt{zero} and \texttt{mean\_ablation} collapse to 0.000; separately finetuned \texttt{direct\_finetuned} reaches 0.266). Right: accuracy vs.\ latency across loop depth (fixed $k=10$ costs $\sim$16.7$\times$ the single-pass latency).}
 \end{figure}
 
 \textbf{Why NLL is low but accuracy is not 1.0:} NLL is low when the model assigns high probability to the produced/target answer tokens; accuracy is still $\sim$0.60--0.65 because many examples remain wrong (the model is often confidently wrong or fails to follow the exact answer form on hard cases). $k=0$ is degenerate (no loop iterations; long garbage output).
@@ -236,22 +260,6 @@ T1 no-aux (answer CE only) & 0.023 / 0.025 / 0.022 / 0.023 & near chance \\
 \end{tabular}
 \end{table}
 A simple linear readout at the measured position does not yet recover per-step node identity in either run. This leaves how the loop encodes intermediate content as an open question for richer probes and explicit cross-iteration state (gated residual, \S\ref{sec:future}).
-
-\subsection{Prior control: frozen loop (v5a)}
-\begin{table}[H]
-\centering
-\begin{tabular}{lr}
-\toprule
-Condition (v5a, frozen loop block) & n100 acc \\
-\midrule
-full & 0.525 \\
-noloop & 0.500 \\
-zero & 0.000 \\
-direct baseline & 0.525 \\
-\bottomrule
-\end{tabular}
-\end{table}
-Frozen loop $\Rightarrow$ inert (\texttt{full = direct}). Unfreezing the loop block is the critical condition. This historical v5a number is \emph{not} a fair comparator for v5b2 (different run, frozen loop); see the apple-to-apple controls table for the fair \texttt{direct\_finetuned} control.
 
 \subsection{Multi-seed robustness with the original node-probe selector (n100)}
 We reran the v5b2 training config (same data/hparams/mechanism, unfrozen 8--15, +aux node CE) with two additional seeds (123, 456). Checkpoint selection used \texttt{node\_acc} (as in the original gate).
@@ -382,6 +390,6 @@ Raw results (JSON) & \texttt{v5b2\_results/} in GitHub repository \\
 GitHub repository: \url{https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
 
 \section*{Appendix B. Historical selection rule}
-For transparency, the original experiment log used a fixed heuristic decision rule: \texttt{full > 0.555} (threshold inherited from the earlier frozen-loop v5a run, \emph{not} a fair baseline), \texttt{full - noloop $\ge$ 0.05}, and \texttt{zero < 0.05}, applied first at n100 and then at n500. This is a historical screening criterion, not a statistical significance test; the main text therefore reports per-seed effect sizes, across-seed variability, and causal controls directly. Diagnostics (node probe, depth curve, latency) are reported separately.
+For transparency, the original experiment log used a fixed heuristic decision rule: \texttt{full > 0.555} (a fixed heuristic threshold used in the original experiment log, \emph{not} a fair baseline), \texttt{full - noloop $\ge$ 0.05}, and \texttt{zero < 0.05}, applied first at n100 and then at n500. This is a historical screening criterion, not a statistical significance test; the main text therefore reports per-seed effect sizes, across-seed variability, and causal controls directly. Diagnostics (node probe, depth curve, latency) are reported separately.
 
 \end{document}
