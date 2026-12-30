@@ -49,8 +49,12 @@ def load_env() -> dict[str, str]:
     return data
 
 
-def repo_zip() -> Path:
+def repo_zip(rebuild: bool = False) -> Path:
     target = OUT / "v5b2-repo-snapshot.zip"
+    # The canonical zip is frozen and published in Zenodo v3; never overwrite it
+    # implicitly (even on --dry-run), so its MD5 stays equal to the public record.
+    if target.exists() and not rebuild:
+        return target
     skip_dirs = {".git", "out", "__pycache__"}
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(ROOT.rglob("*")):
@@ -65,17 +69,22 @@ def repo_zip() -> Path:
     return target
 
 
-def payload_files() -> list[Path]:
+def payload_files(rebuild_zip: bool = False) -> list[Path]:
     files = [
         ROOT / "paper" / "lfm2_looped_latent_hard10_v5b2.pdf",
         ROOT / "paper" / "lfm2_looped_latent_hard10_v5b2.tex",
         ROOT / "paper" / "figures" / "fig1_nll_vs_k.png",
         ROOT / "paper" / "figures" / "fig2_acc_vs_k.png",
+        ROOT / "paper" / "figures" / "fig3_multiseed_n500.png",
+        ROOT / "paper" / "figures" / "fig4_gap_summary.png",
+        ROOT / "paper" / "figures" / "fig5_controls_latency.png",
+        ROOT / "paper" / "figures" / "fig6_architecture.png",
+        ROOT / "paper" / "figures" / "visual_abstract.png",
     ]
     missing = [p for p in files if not p.exists()]
     if missing:
         raise SystemExit("Missing artifacts: " + ", ".join(str(p) for p in missing))
-    files.append(repo_zip())
+    files.append(repo_zip(rebuild=rebuild_zip))
     return files
 
 
@@ -115,10 +124,12 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="only show what would be uploaded")
     ap.add_argument("--sandbox", action="store_true", help="create draft on sandbox.zenodo.org")
     ap.add_argument("--live", action="store_true", help="create draft on zenodo.org")
+    ap.add_argument("--rebuild-zip", action="store_true",
+                    help="regenerate v5b2-repo-snapshot.zip (default: reuse frozen canonical zip)")
     args = ap.parse_args()
 
     env = load_env()
-    files = payload_files()
+    files = payload_files(rebuild_zip=args.rebuild_zip)
     meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
 
     print(f"Title : {meta.get('metadata', {}).get('title')}")

@@ -38,7 +38,7 @@ Outputs (JSON): `./artifacts/v5b2/results/hard10_loop_v5b2_4k/`
 
 Reference numbers (reported): `full=0.615, noloop=0.415, zero=0.0` (same checkpoint). Historical screening rule: `full > 0.555` (fixed threshold from the original experiment log), `full-noloop >= 0.05`, `zero < 0.05` (not a statistical significance test).
 
-> Note: training is stochastic (single seed=42 by default). Small variance is expected; the causal direction (full > noloop, zero collapsed) is the key check. Multi-seed n100 confirmations are recorded in `v5b2_results/`; n500 multiseed GPU runs are complete on Kaggle but result JSONs are pending pull/verification in this repo.
+> Note: training is stochastic (single seed=42 by default). Small variance is expected; the causal direction (full > noloop, zero collapsed) is the key check. Multi-seed n100 and canonical 3-seed n500 selection-fix confirmations are frozen in `v5b2_results/` (see `multiseed_n500_3seed_summary.json`).
 
 ## 3) Eval-only (use an existing checkpoint)
 ```bash
