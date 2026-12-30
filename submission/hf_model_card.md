@@ -87,24 +87,17 @@ This repository includes a canonical trained checkpoint (PyTorch):
 
 ## Citation
 
-- **DOI (Zenodo):** https://doi.org/10.5281/zenodo.25738263
+- **DOI (Zenodo, latest version):** https://doi.org/10.5281/zenodo.25704641
+- **Code / paper / frozen results:** https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2
 
-`ibtex
+```bibtex
 @misc{ramadhan2026innerblock,
   author = {Ramadhan, Ikram},
   title  = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year   = {2026},
-  doi    = {10.5281/zenodo.25738263},
-  url    = {https://doi.org/10.5281/zenodo.25738263},
+  doi    = {10.5281/zenodo.25704641},
+  url    = {https://doi.org/10.5281/zenodo.25704641},
   note   = {Technical report / proof-of-concept, not peer-reviewed}
-}
-`ibtex
-@misc{ramadhan2026latentloop,
-  author = {Ramadhan, Ikram},
-  title  = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
-  year   = {2026},
-  note   = {Technical report / proof-of-concept, not peer-reviewed. Zenodo DOI pending.},
-  url    = {https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2}
 }
 ```
 
