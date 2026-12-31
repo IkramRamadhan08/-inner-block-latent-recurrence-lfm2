@@ -1,4 +1,4 @@
-% arXiv-ready LaTeX source for the v5b2 technical report.
+﻿% arXiv-ready LaTeX source for the v5b2 technical report.
 % Upload this file together with figures/*.png to arXiv (cs.CL primary, cs.AI secondary).
 % Author/affiliation can be synchronized from submission/.env via submission/prepare_submission.py.
 \documentclass[11pt,a4paper]{article}
@@ -23,7 +23,7 @@
 \begin{abstract}
 Explicit chain-of-thought (CoT) improves multi-hop reasoning but externalizes intermediate computation as tokens. We test whether a compact model can obtain extra computation \emph{inside} its hidden states without emitting CoT tokens. We introduce \textbf{inner-block latent recurrence} on \textbf{LiquidAI LFM2-350M}: after a standard prompt pass, the hidden-state sequence is iterated $K=10$ times through middle layers 8--15, with no token re-embedding or appended latent tokens; only the looped block is unfrozen during training.
 
-On hard 10-hop ProsQA, a three-seed selection-fix evaluation gives \textbf{full 0.581 $\pm$ 0.015} vs.\ same-checkpoint single-pass \texttt{noloop} \textbf{0.474 $\pm$ 0.066} at n500 (1000 rows/seed; mean gap $+0.107 \pm 0.081$, direction 3/3), and \textbf{0.643 $\pm$ 0.030} vs.\ \textbf{0.487 $\pm$ 0.063} at n100 ($+0.157 \pm 0.038$). Zeroing the loop state and replacing it with its global mean both collapse accuracy to 0.000; a separately finetuned no-loop model reaches 0.266, and removing the auxiliary node-readout loss preserves the gain (+0.135 at n100). Answer NLL drops sharply by $k=2$, accuracy saturates near $k=4$--$6$, and fixed $k=10$ costs $\sim$16.7$\times$ single-pass latency.
+On hard 10-hop ProsQA, a three-seed selection-fix evaluation gives \textbf{full 0.581 $\pm$ 0.015} vs.\ same-checkpoint single-pass \texttt{noloop} \textbf{0.474 $\pm$ 0.066} at n500 (1000 rows/seed; mean gap $+0.107 \pm 0.081$, direction 3/3), and \textbf{0.643 $\pm$ 0.030} vs.\ \textbf{0.487 $\pm$ 0.063} at n100 ($+0.157 \pm 0.038$). Zeroing the loop state and replacing it with its global mean both collapse accuracy to 0.000; a clean same-protocol separately finetuned no-loop model reaches 0.448 (last-match; 0.548 first-match; a prior 0.266 figure was traced to a wrong CoT checkpoint artifact) at n500, and removing the auxiliary node-readout loss preserves the gain (+0.135 at n100). Answer NLL drops sharply by $k=2$, accuracy saturates near $k=4$--$6$, and fixed $k=10$ costs $\sim$16.7$\times$ single-pass latency.
 
 The n500 margin is modest and high-variance (95\% $t$-interval $[-0.09, +0.31]$), a linear node probe remains near chance, and evidence covers one model, one task family, and three seeds. We therefore present a \textbf{behavioral proof-of-concept rather than a general reasoning claim}, releasing code, frozen results, figures, and a reference checkpoint for replication.
 \end{abstract}
@@ -226,8 +226,8 @@ Avg tokens                 & 30.99 & 10.38 & 10.31 & 13.11 & 13.33 & 14.44 \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/fig5_controls_latency.png}
-\caption{Left: n500 causal and compute controls (\texttt{zero} and \texttt{mean\_ablation} collapse to 0.000; separately finetuned \texttt{direct\_finetuned} reaches 0.266). Right: accuracy vs.\ latency across loop depth (fixed $k=10$ costs $\sim$16.7$\times$ the single-pass latency).}
+\includegraphics[width=0.95\linewidth]{figures/fig5_controls_n500_corrected.png}
+\caption{Left: n500 causal and compute controls (\texttt{zero} and \texttt{mean\_ablation} collapse to 0.000; clean same-protocol \texttt{direct\_finetuned} reaches 0.448/0.548 last/first-match; prior 0.266 was a wrong CoT checkpoint artifact). Right: accuracy vs.\ latency across loop depth (fixed $k=10$ costs $\sim$16.7$\times$ the single-pass latency).}
 \end{figure}
 
 \textbf{Why NLL is low but accuracy is not 1.0:} NLL is low when the model assigns high probability to the produced/target answer tokens; accuracy is still $\sim$0.60--0.65 because many examples remain wrong (the model is often confidently wrong or fails to follow the exact answer form on hard cases). $k=0$ is degenerate (no loop iterations; long garbage output).
@@ -309,12 +309,14 @@ To verify that the gain comes from the \textit{content} of the recurrent hidden 
 Condition & n100 (200 rows) & n500 (1000 rows) & n500 avg tok & n500 trunc \\
 \midrule
 \texttt{mean\_ablation} & \textbf{0.000} & \textbf{0.000} & 32.0 & 1000 \\
-\texttt{direct\_finetuned} & \textbf{0.285} & \textbf{0.266} & 25.15 & 543 \\
+\texttt{direct\_finetuned} (clean) & \textbf{0.485} / 0.610 & \textbf{0.448} / 0.548 & 31.99 & 997 \\
 \textbf{full} (selection-fix confirm) & \textbf{0.675} & \textbf{0.578} & --- & --- \\
 \bottomrule
 \end{tabular}
+\vspace{2pt}
+{\footnotesize \texttt{direct\_finetuned} (clean): seed123, selected by \texttt{HARD\_VALID} (no test leakage), same prompt/normalization/greedy protocol. Reported as last-match / first-match; the model repeats the correct answer then hits the 32-token cap (997/1000 truncated), so last-match undercounts (first==last for \texttt{full}/\texttt{noloop}, which emit one answer). Prior 0.266 came from a wrong CoT-formatted checkpoint file.}
 \end{table}
-Both controls collapse or remain far below \texttt{full} at n500, supporting the causal role of the iterated hidden state. The canonical 3-seed n500 multiseed with per-seed selection-fix checkpoints (\texttt{seed42}$\to$\texttt{step400}, \texttt{seed123}$\to$\texttt{step200}, \texttt{seed456}$\to$\texttt{step300}) is reported in \S4.1 (mean full $0.581\pm0.015$, noloop $0.474\pm0.066$, gap $+0.107\pm0.081$; seed456 gap-miss +0.045). An earlier seed42 run that hardcoded \texttt{step200} produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
+At n500, \texttt{mean\_ablation} collapses to 0.000 and clean \texttt{direct\_finetuned} reaches 0.448/0.548 (last/first), in the same ballpark as same-checkpoint \texttt{noloop} (0.474 mean) but below \texttt{full} (0.581 mean). This supports the claim that the gain depends on \emph{contentful recurrent state}, not a static shortcut; the extra-depth-vs-loop margin is modest for this direct control and should be read alongside the primary same-checkpoint \texttt{full} vs.\ \texttt{noloop} result. The canonical 3-seed n500 multiseed with per-seed selection-fix checkpoints (\texttt{seed42}$\to$\texttt{step400}, \texttt{seed123}$\to$\texttt{step200}, \texttt{seed456}$\to$\texttt{step300}) is reported in \S4.1 (mean full $0.581\pm0.015$, noloop $0.474\pm0.066$, gap $+0.107\pm0.081$; seed456 gap-miss +0.045). An earlier seed42 run that hardcoded \texttt{step200} produced a degenerate \texttt{noloop} (971/1000 empty outputs) and is quarantined rather than reported.
 
 \section{Discussion}
 \textbf{What is supported.} As a proof of concept, inner-block latent recurrence causally improves hard 10-hop accuracy in this setting when the looped block is trained. The effect replicates n100$\to$n500, passes ablations, and survives removal of the auxiliary node-readout loss (T1), which closes the main confound.
@@ -328,7 +330,7 @@ Both controls collapse or remain far below \texttt{full} at n500, supporting the
 \section{Scope and Current Boundaries}
 \begin{itemize}
   \item \textbf{Focused validation.} Established on hard 10-hop ProsQA with LFM2-350M; broader task coverage (data mixture, general QA/math) is planned follow-up.
-  \item \textbf{Robustness and statistical scope.} Selection-fix stabilizes n100 across 3 seeds (gap $+0.157 \pm 0.038$). Canonical 3-seed n500 confirmation: \texttt{full} $0.581 \pm 0.015$, \texttt{noloop} $0.474 \pm 0.066$, gap $+0.107 \pm 0.081$ (direction 3/3; seed456 $+0.045$). Apple-to-apple n500 controls: \texttt{mean\_ablation} 0.000, \texttt{direct\_finetuned} 0.266. With only three seeds, the across-seed 95\% $t$-interval for the mean n500 gap is approximately $[-0.09, +0.31]$: the effect direction is consistent, but its magnitude is not statistically decisive, and the observed gap is confounded by seed42's unusually low \texttt{noloop} (0.380).
+  \item \textbf{Robustness and statistical scope.} Selection-fix stabilizes n100 across 3 seeds (gap $+0.157 \pm 0.038$). Canonical 3-seed n500 confirmation: \texttt{full} $0.581 \pm 0.015$, \texttt{noloop} $0.474 \pm 0.066$, gap $+0.107 \pm 0.081$ (direction 3/3; seed456 $+0.045$). Apple-to-apple n500 controls: \texttt{mean\_ablation} 0.000, clean \texttt{direct\_finetuned} 0.448 (last-match; 0.548 first-match; prior 0.266 was a wrong CoT checkpoint artifact). With only three seeds, the across-seed 95\% $t$-interval for the mean n500 gap is approximately $[-0.09, +0.31]$: the effect direction is consistent, but its magnitude is not statistically decisive, and the observed gap is confounded by seed42's unusually low \texttt{noloop} (0.380).
   \item \textbf{Fixed-depth compute.} Fixed $k=10$ measures $\sim$16.7$\times$ noloop ms/sample on T4; adaptive halting is planned to allocate depth on demand.
   \item \textbf{Probe coverage.} A linear probe at a single position does not capture nonlinear/distributed state; representational analysis remains open.
   \item \textbf{Status.} Technical report / proof-of-concept, not peer-reviewed.

@@ -6,7 +6,7 @@
 - [Loop architecture](paper/figures/fig6_architecture.png) · [Early-decode NLL](paper/figures/fig1_nll_vs_k.png) · [Accuracy vs. depth](paper/figures/fig2_acc_vs_k.png)
 - [3-seed n500 paired bars](paper/figures/fig3_multiseed_n500.png) · [Paired gap + 95% t-interval](paper/figures/fig4_gap_summary.png) · [Controls & latency](paper/figures/fig5_controls_latency.png)
 
-> **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581±0.015 / noloop 0.474±0.066 / zero 0.000` (gap `+0.107±0.081`, direction 3/3; seed456 `+0.045`), `mean_ablation 0.000`, `direct_finetuned 0.266`. **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
+> **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581±0.015 / noloop 0.474±0.066 / zero 0.000` (gap `+0.107±0.081`, direction 3/3; seed456 `+0.045`), `mean_ablation 0.000`, `direct_finetuned 0.448` (clean same-protocol control, seed123, valid-selected; first-answer 0.548; prior 0.266 was a wrong CoT checkpoint artifact). **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
 
 Proof-of-concept study of **inner-block latent recurrence** on `LiquidAI/LFM2-350M` (hybrid conv-attention, 350M).  
 We test whether looping middle layers in hidden-state space (no CoT tokens, no token re-embedding) causally improves hard 10-hop ProsQA.
@@ -78,7 +78,7 @@ Balanced evaluation: each example scored in original + swapped answer order (`n`
 | 42 (`step0400`) | 0.601 | 0.380 | +0.221 | full > noloop |
 | **Mean ± std** | **0.581 ± 0.015** | **0.474 ± 0.066** | **+0.107 ± 0.081** | 3/3 positive |
 
-**Fair deltas (n500, 3-seed mean):** `full - noloop = +0.107` (same-checkpoint ablation, mean). `full - direct_finetuned = +0.315` vs `direct_finetuned 0.266` (separate no-loop ckpt, same data recipe/split family).  
+**Fair deltas (n500, 3-seed mean):** `full - noloop = +0.107` (same-checkpoint ablation, mean). `full - direct_finetuned = +0.133` vs clean `direct_finetuned 0.448` (same-protocol no-loop ckpt, seed123 valid-selected; first-answer 0.548). Prior `0.266` was an evaluation artifact (wrong CoT checkpoint file).  
 **Gate (n500, 3-seed, historical rule):** `full > 0.555` holds (3/3) and mean gap `+0.107 >= 0.05`, but **per-seed gap is not uniform** (seed456 `+0.045`). `zero` collapse confirmed. Direction is consistent; margin is modest/high-variance.
 
 > **Reconciliation (two earlier n500 numbers):** `0.601/0.380` was seed42 (step400); `0.578/0.522` was seed123 (step200). Both are real selection-fix runs — different seeds, not a contradiction. The 3-seed table above is the canonical final n500.
@@ -90,11 +90,11 @@ Eval-only (no retrain), same HARD 10-hop splits/checkpoint family (`t4b seed123 
 | Condition | n100 acc (200 rows) | n100 orig/swap | n500 acc (1000 rows) | n500 orig/swap | n500 avg tok / trunc |
 |---|---:|---:|---:|---:|---|
 | `mean_ablation` (same v5b2 ckpt; loop states replaced by global mean, layers 8-15) | **0.000** | 0.00 / 0.00 | **0.000** | 0.000 / 0.000 | 32.0 / 1000 |
-| `direct_finetuned` (separate no-loop checkpoint, same data recipe/split family) | **0.285** | 0.26 / 0.31 | **0.266** | 0.266 / 0.266 | 25.15 / 543 |
+| `direct_finetuned` (clean same-protocol no-loop ckpt, seed123, valid-selected) | **0.485** (first 0.610) | 0.51 / 0.46 | **0.448** (first 0.548) | 0.448 / 0.448 | 31.99 / 997 |
 
-Both controls collapse or stay far below `full` at n500 (`full` 3-seed mean `0.581±0.015`, `direct_finetuned 0.266`), confirming the gain depends on the *content of the recurrent hidden state*, not a static mean shortcut or extra depth alone.
+Both controls fail to match `full` at n500 (`full` 3-seed mean `0.581?0.015`, clean `direct_finetuned 0.448` last-match / 0.548 first-match; `mean_ablation 0.000`). `direct_finetuned` is in the same ballpark as `noloop` (0.474 mean), consistent with "loop adds value over no-loop"; `mean_ablation` confirms the gain depends on *content*, not a static hidden-state shortcut.
 
-> Note: `noloop` in the main table is the **same checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (no-loop model finetuned separately on the same data recipe/split family).
+> Note: `noloop` in the main table is the **same checkpoint** run with a single pass (no repeated loop). `direct_finetuned` above is a **different checkpoint** (no-loop model finetuned separately on the same data recipe/split family). The prior `0.266` direct number was invalid (wrong CoT-formatted checkpoint file; confirmed by 6-prompt diag + native-vs-engine logit parity). Corrected clean control: `v5b2_results/direct_4k_clean/`.
 
 ### Mechanistic diagnostics
 
@@ -189,8 +189,8 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100
 
 ### Notes for replication
 
-- **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 apple-to-apple controls (`mean_ablation`, `direct_finetuned`), and 3-seed n500 multiseed (selection-fix) are included (`multiseed_n500_3seed_summary.json`).
-- **No-loop comparator:** `direct_finetuned` (0.285 n100 / 0.266 n500), separately trained on the same data recipe/split family.
+- **Robustness checks:** n100 3-seed sweep (T4/T4b), n500 apple-to-apple controls (`mean_ablation`, clean `direct_finetuned`), and 3-seed n500 multiseed (selection-fix) are included (`multiseed_n500_3seed_summary.json`).
+- **No-loop comparator:** clean `direct_finetuned` (0.485/0.448 last-match, 0.610/0.548 first-match; n100/n500), separately trained on the same data recipe/split family. (Prior 0.266 was a wrong CoT checkpoint artifact.)
 - **Environment:** Python 3.10+ with `torch`, `transformers`, `gdown` (see `requirements.txt`). Original reported runs: Kaggle T4.
 - **Data/checkpoint download:** handled by script/notebook via public `gdown` links (Internet required).
 - **Compute note:** n500 full eval is slow (hours on T4) because it scores 1000 variants across ablations.
@@ -204,7 +204,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 ## Scope and Current Boundaries
 
 - Focused validation on 1 task (synthetic hard 10-hop ProsQA) and 1 model (LFM2-350M); broader data mixture and general benchmarks are planned.
-- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038). Canonical 3-seed n500 multiseed (selection-fix) is complete: `full 0.581±0.015`, `noloop 0.474±0.066`, `gap +0.107±0.081` (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (`mean 0.000`, `direct_finetuned 0.266`).
+- Selection-fix stabilizes n100 across 3 seeds (+0.157±0.038). Canonical 3-seed n500 multiseed (selection-fix) is complete: `full 0.581±0.015`, `noloop 0.474±0.066`, `gap +0.107±0.081` (direction 3/3; seed456 gap +0.045 misses 0.05). Apple-to-apple n500 controls complete (`mean 0.000`, clean `direct_finetuned 0.448` last-match / 0.548 first-match; prior 0.266 was a wrong-checkpoint artifact).
 - Fixed k=10 measures ~16.7x noloop on T4; adaptive halting is planned to allocate depth on demand.
 - The linear probe covers one readout position and does not capture nonlinear/distributed state; representational analysis remains open.
 - Not peer-reviewed (technical report / proof-of-concept).

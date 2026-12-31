@@ -28,7 +28,7 @@ abstract: >-
   selection-fix evaluation gives full 0.581 +/- 0.015 vs same-checkpoint noloop
   0.474 +/- 0.066 at n500 (gap +0.107 +/- 0.081, direction 3/3) and 0.643 +/-
   0.030 vs 0.487 +/- 0.063 at n100; zero and mean-ablation controls collapse to
-  0.000 and a separately finetuned no-loop model reaches 0.266. With one model,
+  0.000 and a clean same-protocol separately finetuned no-loop model reaches 0.448 (last-match; 0.548 first-match) at n500 (prior 0.266 was a wrong CoT checkpoint artifact). With one model,
   one task family, and three seeds, the margin is modest and not statistically
   decisive. Report text/figures: CC BY 4.0; code: Apache-2.0. Not peer-reviewed.
 preferred-citation:

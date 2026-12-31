@@ -1,4 +1,4 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 artifacts/
 .venv/
@@ -12,3 +12,5 @@ v5b2_results/test.json
 v5b2_results/train_2k.json
 v5b2_results/train_4k.json
 v5b2_results/valid.json
+v5b2_results/direct_4k_clean/checkpoints/
+v5b2_results/direct_4k_clean/hard_prosqa_10hop/

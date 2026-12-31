@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-31",
+  "issue": "direct_finetuned 0.266/0.285 (n500/n100) was an evaluation artifact caused by using wrong checkpoint file (Drive 17x-0VYIN1Jnvwy7h2I5hj15DbmG8eeaU: CoT/####-style outputs under all prompt variants). Engine forward was verified exact (logit_maxdiff 0.0 native vs engine).",
+  "fix": "Trained clean same-protocol direct no-loop control (LFM2-350M base, HARD_TRAIN_4k, same prompt/suffix/CE/lr/grad_accum/normalization as v5b2_lib, seed123, 150 steps, best selected on HARD_VALID only = step100).",
+  "corrected": {
+    "n100": {
+      "acc_last_match": 0.485,
+      "acc_first_match": 0.61,
+      "orig_last": 0.51,
+      "swap_last": 0.46,
+      "n": 200,
+      "avg_tokens": 32.0,
+      "trunc": 200
+    },
+    "n500": {
+      "acc_last_match": 0.448,
+      "acc_first_match": 0.548,
+      "orig_last": 0.448,
+      "swap_last": 0.448,
+      "n": 1000,
+      "avg_tokens": 31.99,
+      "trunc": 997
+    }
+  },
+  "scoring_note": "Model repeats correct answer then hits 32-token cap; last-match (v5b2 canonical scorer) undercounts. v5b2 full/noloop emit exactly 1 answer so first==last for them.",
+  "supersedes": [
+    "v5b2_results/hard10_loop_v5b2_4k_n500_apple2apple_direct_finetuned.json",
+    "v5b2_results/hard10_loop_v5b2_4k_selfix_meanablation_n100_direct_finetuned.json"
+  ],
+  "artifacts": "v5b2_results/direct_4k_clean/"
+}

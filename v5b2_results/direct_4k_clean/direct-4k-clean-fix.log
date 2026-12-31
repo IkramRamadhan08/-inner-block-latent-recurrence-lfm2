@@ -1,0 +1,90 @@
+[{"stream_name":"stderr","time":7.384474951,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.384519981,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.389144365,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.38917299,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.389177787,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.389181558,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.995906738,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.995933228,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.995938447,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.995942153,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":28.748305334,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":28.748333235,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":28.748338293,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":28.748342046,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":46.868412015,"data":"\u001b[0mDEVICE= cuda:0 Tesla T4 VRAM GB= 14.56\n"}
+,{"stream_name":"stdout","time":49.987306984,"data":"data: 4000 300 500\n"}
+,{"stream_name":"stderr","time":50.282231541,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.282256045,"data":"\n"}
+,{"stream_name":"stderr","time":50.282262493,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":51.555527421,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":51.555556898,"data":"\n"}
+,{"stream_name":"stderr","time":51.555562169,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":58.339854052,"data":"vocab: 64403 model vocab: 65536 added: ['\u003cbot\u003e', '\u003ceot\u003e', '\u003cpause\u003e']\n"}
+,{"stream_name":"stderr","time":58.340836697,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.\n"}
+,{"stream_name":"stderr","time":58.340862508,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":58.340886377,"data":"\n"}
+,{"stream_name":"stderr","time":58.34089097,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.\n"}
+,{"stream_name":"stderr","time":58.340895701,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":58.998057726,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":58.998094457,"data":"\n"}
+,{"stream_name":"stderr","time":58.998099496,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":60.376787114,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stderr","time":60.376824021,"data":"\n"}
+,{"stream_name":"stderr","time":60.376829579,"data":"[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":60.488526296,"data":"sanity 'To' nocache_next 'To'\n"}
+,{"stream_name":"stdout","time":60.656249331,"data":"sanity 'To' nocache_next 'To'\n"}
+,{"stream_name":"stdout","time":60.812796992,"data":"sanity 'To' nocache_next 'To'\n"}
+,{"stream_name":"stdout","time":64.219988722,"data":"DirectDataset: 4000 skipped= 0\n"}
+,{"stream_name":"stdout","time":97.746622524,"data":"STEP 10/150 loss=1.1513 lr=9.79e-06 elapsed=18s\n"}
+,{"stream_name":"stdout","time":111.175505848,"data":"STEP 20/150 loss=0.1239 lr=9.09e-06 elapsed=31s\n"}
+,{"stream_name":"stdout","time":124.837351564,"data":"STEP 30/150 loss=0.1478 lr=8.39e-06 elapsed=45s\n"}
+,{"stream_name":"stdout","time":138.740669326,"data":"STEP 40/150 loss=0.0876 lr=7.69e-06 elapsed=59s\n"}
+,{"stream_name":"stdout","time":153.069881307,"data":"STEP 50/150 loss=0.1958 lr=6.99e-06 elapsed=73s\n"}
+,{"stream_name":"stdout","time":155.677608445,"data":"SAVED /kaggle/working/checkpoints/direct_4k_clean/step0050.pt\n"}
+,{"stream_name":"stdout","time":170.27480551,"data":"STEP 60/150 loss=0.1499 lr=6.29e-06 elapsed=90s\n"}
+,{"stream_name":"stdout","time":185.592701558,"data":"STEP 70/150 loss=0.1302 lr=5.59e-06 elapsed=106s\n"}
+,{"stream_name":"stdout","time":201.577493794,"data":"STEP 80/150 loss=0.1908 lr=4.90e-06 elapsed=122s\n"}
+,{"stream_name":"stdout","time":217.800309438,"data":"STEP 90/150 loss=0.1507 lr=4.20e-06 elapsed=138s\n"}
+,{"stream_name":"stdout","time":233.401956188,"data":"STEP 100/150 loss=0.1355 lr=3.50e-06 elapsed=153s\n"}
+,{"stream_name":"stdout","time":235.982927238,"data":"SAVED /kaggle/working/checkpoints/direct_4k_clean/step0100.pt\n"}
+,{"stream_name":"stdout","time":251.128098399,"data":"STEP 110/150 loss=0.0977 lr=2.80e-06 elapsed=171s\n"}
+,{"stream_name":"stdout","time":266.584423771,"data":"STEP 120/150 loss=0.1040 lr=2.10e-06 elapsed=187s\n"}
+,{"stream_name":"stdout","time":282.219784665,"data":"STEP 130/150 loss=0.1074 lr=1.40e-06 elapsed=202s\n"}
+,{"stream_name":"stdout","time":297.984055827,"data":"STEP 140/150 loss=0.0969 lr=6.99e-07 elapsed=218s\n"}
+,{"stream_name":"stdout","time":313.622261758,"data":"STEP 150/150 loss=0.0975 lr=0.00e+00 elapsed=234s\n"}
+,{"stream_name":"stdout","time":315.501248136,"data":"SAVED /kaggle/working/checkpoints/direct_4k_clean/step0150.pt\n"}
+,{"stream_name":"stdout","time":315.502134868,"data":"TRAIN_DONE 235.5 s\n"}
+,{"stream_name":"stdout","time":392.190227084,"data":"valid_step0050 50/100 acc=0.290 tok=31.3 elapsed=76s\n"}
+,{"stream_name":"stdout","time":468.504723398,"data":"valid_step0050 100/100 acc=0.350 tok=31.6 elapsed=152s\n"}
+,{"stream_name":"stdout","time":468.505605061,"data":"VALID 50 acc= 0.35 orig= 0.38 swap= 0.32 tok= 31.62\n"}
+,{"stream_name":"stdout","time":546.488725546,"data":"valid_step0100 50/100 acc=0.400 tok=32.0 elapsed=77s\n"}
+,{"stream_name":"stdout","time":622.427560604,"data":"valid_step0100 100/100 acc=0.400 tok=32.0 elapsed=153s\n"}
+,{"stream_name":"stdout","time":622.428428128,"data":"VALID 100 acc= 0.4 orig= 0.39 swap= 0.41 tok= 32.0\n"}
+,{"stream_name":"stdout","time":699.693927905,"data":"valid_step0150 50/100 acc=0.350 tok=32.0 elapsed=76s\n"}
+,{"stream_name":"stdout","time":775.62410496,"data":"valid_step0150 100/100 acc=0.330 tok=32.0 elapsed=152s\n"}
+,{"stream_name":"stdout","time":775.636470212,"data":"VALID 150 acc= 0.33 orig= 0.32 swap= 0.34 tok= 32.0\n"}
+,{"stream_name":"stdout","time":775.934412812,"data":"BEST_STEP 100 VALID_ACC 0.4\n"}
+,{"stream_name":"stdout","time":856.695263464,"data":"HARD_TEST_n100 50/100 acc=0.520 tok=32.0 elapsed=78s\n"}
+,{"stream_name":"stdout","time":932.524405929,"data":"HARD_TEST_n100 100/100 acc=0.485 tok=32.0 elapsed=154s\n"}
+,{"stream_name":"stdout","time":932.525451078,"data":"RESULT n100 acc= 0.485 orig= 0.51 swap= 0.46 avg_tokens= 32.0 trunc= 200 n= 200 saved= /kaggle/working/results/direct_4k_clean/direct_4k_clean_n100.json\n"}
+,{"stream_name":"stdout","time":1008.833944398,"data":"HARD_TEST_n500 50/500 acc=0.520 tok=32.0 elapsed=76s\n"}
+,{"stream_name":"stdout","time":1084.925682801,"data":"HARD_TEST_n500 100/500 acc=0.485 tok=32.0 elapsed=152s\n"}
+,{"stream_name":"stdout","time":1161.457508031,"data":"HARD_TEST_n500 150/500 acc=0.473 tok=32.0 elapsed=229s\n"}
+,{"stream_name":"stdout","time":1238.181728967,"data":"HARD_TEST_n500 200/500 acc=0.500 tok=32.0 elapsed=306s\n"}
+,{"stream_name":"stdout","time":1313.530548886,"data":"HARD_TEST_n500 250/500 acc=0.484 tok=32.0 elapsed=381s\n"}
+,{"stream_name":"stdout","time":1389.39528698,"data":"HARD_TEST_n500 300/500 acc=0.475 tok=32.0 elapsed=457s\n"}
+,{"stream_name":"stdout","time":1465.662875706,"data":"HARD_TEST_n500 350/500 acc=0.464 tok=32.0 elapsed=533s\n"}
+,{"stream_name":"stdout","time":1541.87639249,"data":"HARD_TEST_n500 400/500 acc=0.471 tok=32.0 elapsed=609s\n"}
+,{"stream_name":"stdout","time":1617.911672816,"data":"HARD_TEST_n500 450/500 acc=0.457 tok=32.0 elapsed=685s\n"}
+,{"stream_name":"stdout","time":1693.489286015,"data":"HARD_TEST_n500 500/500 acc=0.448 tok=32.0 elapsed=761s\n"}
+,{"stream_name":"stdout","time":1693.503626643,"data":"RESULT n500 acc= 0.448 orig= 0.448 swap= 0.448 avg_tokens= 31.99 trunc= 997 n= 1000 saved= /kaggle/working/results/direct_4k_clean/direct_4k_clean_n500.json\n"}
+,{"stream_name":"stderr","time":1699.285307514,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1699.285357031,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1699.456401959,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1699.456427429,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1700.273811876,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1700.396125491,"data":"[NbConvertApp] Writing 384914 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1702.993415656,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1703.593321505,"data":"[NbConvertApp] Writing 641460 bytes to __results__.html\n"}
+]

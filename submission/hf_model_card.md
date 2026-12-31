@@ -29,7 +29,7 @@ pipeline_tag: text-generation
 
 Explicit chain-of-thought (CoT) improves multi-hop reasoning but externalizes intermediate computation as tokens. We ask whether a compact hybrid language model can obtain extra computation *inside* its hidden states without emitting CoT tokens. We introduce **inner-block latent recurrence** on **LiquidAI LFM2-350M** (a 350M-parameter hybrid conv-attention model): after a standard prompt pass, the hidden-state sequence is iterated `K=10` times through middle layers **8-15**, with no token re-embedding or appended latent tokens; only the looped block is unfrozen during training.
 
-On **hard 10-hop ProsQA** (depth 10, distractor 6; balanced original/swapped answer order), a three-seed selection-fix evaluation gives `full 0.581 ± 0.015` vs. same-checkpoint single-pass `noloop 0.474 ± 0.066` at n500 (1000 rows/seed; mean gap `+0.107 ± 0.081`, direction 3/3) and `0.643 ± 0.030` vs. `0.487 ± 0.063` at n100 (`+0.157 ± 0.038`). Zeroing the loop state and replacing it with its global mean both collapse accuracy to `0.000`; a separately finetuned no-loop model reaches `0.266` at n500, and removing the auxiliary node-readout loss preserves the gain (`+0.135` at n100). Answer NLL drops sharply by `k=2`, accuracy saturates near `k=4-6`, and fixed `k=10` costs ~16.7x single-pass latency.
+On **hard 10-hop ProsQA** (depth 10, distractor 6; balanced original/swapped answer order), a three-seed selection-fix evaluation gives `full 0.581 ± 0.015` vs. same-checkpoint single-pass `noloop 0.474 ± 0.066` at n500 (1000 rows/seed; mean gap `+0.107 ± 0.081`, direction 3/3) and `0.643 ± 0.030` vs. `0.487 ± 0.063` at n100 (`+0.157 ± 0.038`). Zeroing the loop state and replacing it with its global mean both collapse accuracy to `0.000`; a clean same-protocol separately finetuned no-loop model reaches `0.448` (last-match; `0.548` first-match) at n500 (prior `0.266` was a wrong CoT checkpoint artifact), and removing the auxiliary node-readout loss preserves the gain (`+0.135` at n100). Answer NLL drops sharply by `k=2`, accuracy saturates near `k=4-6`, and fixed `k=10` costs ~16.7x single-pass latency.
 
 The n500 margin is modest and high-variance (one seed yields `+0.045`; with three seeds the across-seed 95% *t*-interval for the mean gap is approximately `[-0.09, +0.31]`), a linear node probe remains near chance, and evidence covers one model, one task family, and three seeds. We therefore present a **behavioral proof-of-concept rather than a general reasoning claim**, and release code, frozen results, figures, and a reference checkpoint for replication.
 
@@ -51,7 +51,7 @@ The n500 margin is modest and high-variance (one seed yields `+0.045`; with thre
 | `zero` (loop state zeroed) | 0.000 +/- 0.000 | 0.000 (confirmed) |
 
 - **Mean gap (full - noloop):** n100 `+0.157 +/- 0.038`; n500 `+0.107 +/- 0.081` (direction consistent 3/3 seeds).
-- **Causal/compute controls (n500):** `mean_ablation = 0.000`, `direct_finetuned = 0.266`.
+- **Causal/compute controls (n500):** `mean_ablation = 0.000`, clean `direct_finetuned = 0.448` (last-match; `0.548` first-match; prior `0.266` was a wrong CoT checkpoint artifact).
 - **Note:** n500 gap is modest and high-variance (seed456 `+0.045`; across-seed 95% *t*-interval for the mean gap ≈ `[-0.09, +0.31]`), so the effect direction is consistent across all 3 seeds but the magnitude is not statistically decisive.
 
 ## Available Checkpoint (Hugging Face)
@@ -83,7 +83,7 @@ This repository includes a canonical trained checkpoint (PyTorch):
 - Evidence is narrow: **1 task** (hard 10-hop ProsQA), **1 model** (LFM2-350M), n100 + n500 confirmation.
 - This is **not** a general reasoning claim and **not** a peer-reviewed result.
 - Per-step node readability remains an open question (linear node probe near chance at the measured position).
-- No legacy baseline is used; all comparisons are against `noloop`, `zero`, `mean_ablation`, and `direct_finetuned`.
+- No legacy baseline is used; all comparisons are against `noloop`, `zero`, `mean_ablation`, and clean `direct_finetuned` (corrected; see `v5b2_results/direct_4k_clean/`).
 
 ## Citation
 

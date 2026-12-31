@@ -7,7 +7,7 @@ This repo includes **plain Python scripts** so you can reproduce the core proof-
 - Prior warm-start checkpoint (public Google Drive folder, auto-downloaded): `1ndrIzBwYhMbl7YqS3HI-Mz8__BPZ5TBX`
 - Base model: `LiquidAI/LFM2-350M` (downloaded by `transformers`)
 
-**Initialization:** the public warm-start checkpoint supplies initial weights only; the reported gain comes from unfreezing layers 8–15 (`unfreeze_loop()` in `repro/v5b2_lib.py`) and training on hard 10-hop data. All reported comparisons evaluate `full / noloop / zero / mean_ablation` on the resulting checkpoint, plus the separately finetuned `direct_finetuned` no-loop model.
+**Initialization:** the public warm-start checkpoint supplies initial weights only; the reported gain comes from unfreezing layers 8–15 (`unfreeze_loop()` in `repro/v5b2_lib.py`) and training on hard 10-hop data. All reported comparisons evaluate `full / noloop / zero / mean_ablation` on the resulting checkpoint, plus a clean same-protocol separately finetuned `direct_finetuned` no-loop model (corrected control in `v5b2_results/direct_4k_clean/`; prior 0.266 was a wrong CoT checkpoint artifact).
 
 No Kaggle account, no private dataset, no Kaggle kernel attachment is required for the n100 gate reproduction.
 
@@ -49,7 +49,7 @@ python repro/reproduce_n100_gate.py --out_dir ./artifacts --eval_only --ckpt ./a
 Frozen reference outputs are committed under `v5b2_results/` (24 JSON files, plus 3 quarantined in `audit/`). These are the source of truth for the numbers reported in the paper/README:
 - n100 gate: `hard10_loop_v5b2_4k_n100_{full,noloop,zero,summary}.json`
 - n500 confirm (selection-fix): `hard10_loop_v5b2_4k_n500_selfix_{full,noloop,zero,summary}.json`
-- n500 apple-to-apple controls (GPU eval-only, same checkpoint/splits): `hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json`
+- n500 apple-to-apple controls (GPU eval-only, same checkpoint/splits): `hard10_loop_v5b2_4k_n500_apple2apple_{mean,direct_finetuned,fast_summary}.json` (legacy `direct_finetuned` file is the invalid 0.266 artifact; corrected clean control: `direct_4k_clean/results/direct_4k_clean/direct_4k_clean_n500.json`).
 - selection-fix 3 seeds (n100): `hard10_loop_v5b2_4k_t4b_{seed42,seed123,seed456}_selfix_summary.json`
 - depth/latency (T2+T3): `hard10_loop_v5b2_4k_t2t3_acc_latency_n100.json`
 - no-aux ablation (T1): `hard10_loop_v5b2_4k_noaux_n100_summary.json`
