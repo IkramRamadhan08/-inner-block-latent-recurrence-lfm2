@@ -2,9 +2,13 @@
 
 ![Visual abstract](paper/figures/visual_abstract.png)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IkramRamadhan08/-inner-block-latent-recurrence-lfm2/blob/main/notebooks/quickstart_colab.ipynb)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/ikramramadhan13/v5b2-latent-lfm2-quickstart)
+· [Frozen checkpoint + ready-to-use code on Hugging Face](https://huggingface.co/eightttttt/inner-block-latent-recurrence-lfm2) · [DOI 10.5281/zenodo.25822306](https://doi.org/10.5281/zenodo.25822306)
+
 **Figures (latest canonical results):**
 - [Loop architecture](paper/figures/fig6_architecture.png) · [Early-decode NLL](paper/figures/fig1_nll_vs_k.png) · [Accuracy vs. depth](paper/figures/fig2_acc_vs_k.png)
-- [3-seed n500 paired bars](paper/figures/fig3_multiseed_n500.png) · [Paired gap + 95% t-interval](paper/figures/fig4_gap_summary.png) · [Controls & latency](paper/figures/fig5_controls_latency.png)
+- [3-seed n500 paired bars](paper/figures/fig3_multiseed_n500.png) · [Paired gap + 95% t-interval](paper/figures/fig4_gap_summary.png) · [Controls (corrected) & latency](paper/figures/fig5_controls_n500_corrected.png)
 
 > **Headline (fair, apple-to-apple):** loop layers 8-15 (`k=10`, no CoT tokens) -> n100 `full 0.615 / noloop 0.415 / zero 0.000`; n500 3-seed selection-fix (canonical) `full 0.581±0.015 / noloop 0.474±0.066 / zero 0.000` (gap `+0.107±0.081`, direction 3/3; seed456 `+0.045`), `mean_ablation 0.000`, `direct_finetuned 0.448` (clean same-protocol control, seed123, valid-selected; first-answer 0.548; prior 0.266 was a wrong CoT checkpoint artifact). **Proof-of-concept, 1 task, 1 model, not peer-reviewed.**
 
