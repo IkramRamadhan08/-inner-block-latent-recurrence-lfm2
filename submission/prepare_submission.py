@@ -92,7 +92,7 @@ def main() -> None:
         "  paper/figures/fig2_acc_vs_k.png\n"
         "  paper/figures/fig3_multiseed_n500.png\n"
         "  paper/figures/fig4_gap_summary.png\n"
-        "  paper/figures/fig5_controls_latency.png\n"
+        "  paper/figures/fig5_controls_n500_corrected.png\n"
         "  (optional reference PDF: paper/lfm2_looped_latent_hard10_v5b2.pdf)\n"
     )
     (OUT / "arxiv_metadata.txt").write_text(arxiv_meta, encoding="utf-8")

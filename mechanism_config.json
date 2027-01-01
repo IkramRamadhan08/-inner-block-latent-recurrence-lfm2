@@ -1,0 +1,27 @@
+{
+  "name": "lfm2-350m-inner-block-latent-recurrence-v5b2",
+  "base_model": "LiquidAI/LFM2-350M",
+  "mechanism": "inner_block_latent_recurrence",
+  "loop_start": 8,
+  "loop_end": 15,
+  "k": 10,
+  "max_new": 32,
+  "task": "hard 10-hop ProsQA (depth=10, distractor=6, balanced orig/swap)",
+  "checkpoint": "checkpoints/seed123_selfix_k10_step0200.pt",
+  "checkpoint_sha256": "09461317c5759836c400d69eb65811dc62ccdc5c56ee700d6f11ab3529ee9404",
+  "checkpoint_size_bytes": 1413623023,
+  "seed": 123,
+  "selection": "selection-fix (full-probe answer acc on HARD_VALID, step0200)",
+  "zenodo_version_doi": "10.5281/zenodo.25822306",
+  "zenodo_concept_doi": "10.5281/zenodo.25704641",
+  "canonical_n500_3seed": {
+    "full": 0.581,
+    "full_std": 0.015,
+    "noloop": 0.474,
+    "noloop_std": 0.066,
+    "gap": 0.107,
+    "gap_std": 0.081,
+    "direction": "3/3"
+  },
+  "status": "technical report / behavioral proof-of-concept (not peer-reviewed)"
+}

@@ -1,4 +1,4 @@
-﻿---
+---
 language:
 - en
 license: apache-2.0
@@ -17,86 +17,115 @@ library_name: transformers
 pipeline_tag: text-generation
 ---
 
-# Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA
+# Inner-Block Latent Recurrence — LFM2-350M (v5b2, ready to use & test)
 
-**Technical report / behavioral proof-of-concept (not peer-reviewed)**
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IkramRamadhan08/-inner-block-latent-recurrence-lfm2/blob/main/notebooks/quickstart_colab.ipynb)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/scriptcontent/ikramramadhan13/v5b2-latent-lfm2-quickstart)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25822306.svg)](https://doi.org/10.5281/zenodo.25822306)
 
-> **Status:** Independent technical report / proof-of-concept (**not peer-reviewed**). This repository documents an experiment and reproduction artifact, not a production model release.
+**Technical report / behavioral proof-of-concept (not peer-reviewed).** A **frozen, ready-to-run checkpoint** plus standalone inference/eval code and interactive Colab + Kaggle notebooks: no extra training, no Google Drive downloads needed to test.
 
-![Visual abstract](paper/figures/visual_abstract.png)
+> **What this is:** `LiquidAI/LFM2-350M` with middle layers **8-15** iterated `K=10` times in hidden-state space (`full`), without chain-of-thought tokens or token re-embedding. The looped block was unfrozen and trained on hard 10-hop ProsQA (`train_4k`). This checkpoint is seed123, selection-fix step 200 — the canonical n500 reference checkpoint.
 
-## Abstract
+## Quickstart (3 commands, GPU or CPU)
 
-Explicit chain-of-thought (CoT) improves multi-hop reasoning but externalizes intermediate computation as tokens. We ask whether a compact hybrid language model can obtain extra computation *inside* its hidden states without emitting CoT tokens. We introduce **inner-block latent recurrence** on **LiquidAI LFM2-350M** (a 350M-parameter hybrid conv-attention model): after a standard prompt pass, the hidden-state sequence is iterated `K=10` times through middle layers **8-15**, with no token re-embedding or appended latent tokens; only the looped block is unfrozen during training.
+```bash
+pip install -r code/requirements.txt
+python code/cli.py --prompt "Maya is a blorpus. Every yumpus is a rorppus. ... Is Maya a zumpus or a grompus?"
+python code/cli.py --data data/valid.json --n 20 --compare --sweep
+```
 
-On **hard 10-hop ProsQA** (depth 10, distractor 6; balanced original/swapped answer order), a three-seed selection-fix evaluation gives `full 0.581 ± 0.015` vs. same-checkpoint single-pass `noloop 0.474 ± 0.066` at n500 (1000 rows/seed; mean gap `+0.107 ± 0.081`, direction 3/3) and `0.643 ± 0.030` vs. `0.487 ± 0.063` at n100 (`+0.157 ± 0.038`). Zeroing the loop state and replacing it with its global mean both collapse accuracy to `0.000`; a clean same-protocol separately finetuned no-loop model reaches `0.448` (last-match; `0.548` first-match) at n500 (prior `0.266` was a wrong CoT checkpoint artifact), and removing the auxiliary node-readout loss preserves the gain (`+0.135` at n100). Answer NLL drops sharply by `k=2`, accuracy saturates near `k=4-6`, and fixed `k=10` costs ~16.7x single-pass latency.
+Or from Python (any Colab / Kaggle / local GPU):
 
-The n500 margin is modest and high-variance (one seed yields `+0.045`; with three seeds the across-seed 95% *t*-interval for the mean gap is approximately `[-0.09, +0.31]`), a linear node probe remains near chance, and evidence covers one model, one task family, and three seeds. We therefore present a **behavioral proof-of-concept rather than a general reasoning claim**, and release code, frozen results, figures, and a reference checkpoint for replication.
+```python
+from huggingface_hub import hf_hub_download
+import sys, json
+sys.path.insert(0, "/content")  # or /kaggle/working
+hf_hub_download("eightttttt/inner-block-latent-recurrence-lfm2", "code/engine.py",
+                local_dir="/content")
+import engine
+eng, tok = engine.load_engine()          # downloads the frozen checkpoint automatically
+examples = json.load(open("/content/data/valid.json", encoding="utf-8"))
+print(engine.generate(eng, tok, examples[0]["question"], k=10, ablate="full"))
+for mode in ("full", "noloop", "zero"):
+    r = engine.evaluate(eng, tok, examples, n=20, k=10, ablate=mode)
+    print(mode, r["acc"], r["acc_orig"], r["acc_swap"])
+```
 
-## Method (at a glance)
+**Interactive testing:** use `python code/cli.py --interactive` (type any ProsQA question, switch `k=2` / `k=6` / `k=10`), or run the one-click notebooks:
 
-- **Base model:** `LiquidAI/LFM2-350M`
-- **Looped block:** layers 8-15, `k=10` inner iterations, latent-state refinement (no CoT tokens)
-- **Training condition:** looped block unfrozen/trained; all comparisons use same-checkpoint ablations and a separately trained no-loop model
-- **Task:** hard 10-hop ProsQA (`depth=10`, `distractor=6`)
-- **Evaluation:** balanced original+swapped answer order, greedy decode (`max_new=32`), n100 gate + n500 3-seed confirmation
-- **Controls/ablations:** `noloop` (same checkpoint, single pass), `zero`, `mean_ablation`, `direct_finetuned`
+| Platform | Notebook | What it does |
+|---|---|---|
+| **Google Colab** | [`notebooks/quickstart_colab.ipynb`](notebooks/quickstart_colab.ipynb) ([Open in Colab](https://colab.research.google.com/github/IkramRamadhan08/-inner-block-latent-recurrence-lfm2/blob/main/notebooks/quickstart_colab.ipynb)) | T4 GPU, load frozen checkpoint, compare `full/noloop/zero`, k-depth NLL sweep, edit-your-own question |
+| **Kaggle** | [`notebooks/quickstart_kaggle.ipynb`](notebooks/quickstart_kaggle.ipynb) / [Kaggle kernel](https://www.kaggle.com/kernels/scriptcontent/ikramramadhan13/v5b2-latent-lfm2-quickstart) | Same on Kaggle T4 (enable GPU + Internet in kernel settings); full canonical gate notebooks also linked below |
+| **Local / CLI** | [`code/cli.py`](code/cli.py) | `--prompt`, `--compare`, `--sweep`, `--interactive`, `--json-out` |
 
-## Main Results (canonical, selection-fix)
+`data/valid.json` is the **HARD_VALID** demo split (300 hard 10-hop examples) bundled so the quickstart works offline from Drive; it is not used to claim test numbers.
+
+## Canonical Results (v5b2, selection-fix)
+
+Balanced original + swapped answer order, greedy decode `max_new=32`, layers 8-15, `k=10`.
 
 | Condition | n100 (3-seed, 200 rows/seed) | n500 (3-seed, 1000 rows/seed) |
 |---|---:|---:|
-| `full` (loop k=10, layers 8-15) | **0.643 +/- 0.030** | **0.581 +/- 0.015** |
-| `noloop` (same ckpt, single pass) | 0.487 +/- 0.063 | 0.474 +/- 0.066 |
-| `zero` (loop state zeroed) | 0.000 +/- 0.000 | 0.000 (confirmed) |
+| `full` (loop k=10) | **0.643 ± 0.030** | **0.581 ± 0.015** |
+| `noloop` (same ckpt, single pass) | 0.487 ± 0.063 | 0.474 ± 0.066 |
+| `zero` (loop state zeroed) | 0.000 ± 0.000 | 0.000 (confirmed) |
 
-- **Mean gap (full - noloop):** n100 `+0.157 +/- 0.038`; n500 `+0.107 +/- 0.081` (direction consistent 3/3 seeds).
-- **Causal/compute controls (n500):** `mean_ablation = 0.000`, clean `direct_finetuned = 0.448` (last-match; `0.548` first-match; prior `0.266` was a wrong CoT checkpoint artifact).
-- **Note:** n500 gap is modest and high-variance (seed456 `+0.045`; across-seed 95% *t*-interval for the mean gap ≈ `[-0.09, +0.31]`), so the effect direction is consistent across all 3 seeds but the magnitude is not statistically decisive.
+- **Mean gap (full − noloop):** n100 `+0.157 ± 0.038`; n500 `+0.107 ± 0.081` (direction consistent **3/3** seeds; seed456 `+0.045`).
+- **Apple-to-apple n500 controls:** `mean_ablation = 0.000`; clean same-protocol `direct_finetuned = 0.448` (last-match) / `0.548` (first-match). *A prior `0.266` direct figure was an invalid wrong-CoT-checkpoint artifact and is only mentioned as such, never used as a result.*
+- **Depth/latency diagnostics:** answer NLL `9.575 → 0.192 → 0.091 → 0.077` at `k=0,2,4,6`; accuracy saturates near `k=4-6`; fixed `k=10` costs `15656 ms/sample` vs `936 ms/sample` for `noloop` (~16.7×, T4, batch=1).
+- **Confound closure:** removing the auxiliary node-readout loss still gives `full 0.630 / noloop 0.495 / zero 0.000` (+0.135 at n100); linear node probe remains near chance.
 
-## Available Checkpoint (Hugging Face)
-
-This repository includes a canonical trained checkpoint (PyTorch):
-
-- `checkpoints/seed123_selfix_k10_step0200.pt` — seed123, selection-fix, step 200, k=10 (canonical n500 reference checkpoint)
-
-> The checkpoint is a research/reproduction artifact. Loading requires the code from the GitHub repository and the base model `LiquidAI/LFM2-350M` (subject to upstream license).
-
-## Visualizations (canonical results)
-
+![Visual abstract](paper/figures/visual_abstract.png)
 ![Loop architecture](paper/figures/fig6_architecture.png)
-![3-seed n500](paper/figures/fig3_multiseed_n500.png)
-![Paired gap and 95% t-interval](paper/figures/fig4_gap_summary.png)
-![Controls and latency](paper/figures/fig5_controls_latency.png)
-![Early-decode NLL](paper/figures/fig1_nll_vs_k.png)
+![Canonical 3-seed n500](paper/figures/fig3_multiseed_n500.png)
+![Controls (corrected) and latency](paper/figures/fig5_controls_n500_corrected.png)
+![Answer NLL vs depth](paper/figures/fig1_nll_vs_k.png)
 ![Accuracy vs depth](paper/figures/fig2_acc_vs_k.png)
 
-## Paper and Reproduce
+## Repository Contents (frozen release)
 
-- **Full report (PDF):** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf) (LaTeX source and figures also included in this repository)
-- **Code / paper / frozen results:** https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2
-- **Quick gate:** `python repro/reproduce_n100_gate.py --out_dir ./artifacts --n 100` (see `REPRODUCE.md`)
-- **Release/tag:** `v0.1-poc`
+```text
+checkpoints/seed123_selfix_k10_step0200.pt   # frozen canonical checkpoint (sha256 09461317...)
+mechanism_config.json                        # loop config, checkpoint hash, canonical metrics
+code/engine.py                               # self-contained inference + eval engine
+code/cli.py                                  # interactive / batch CLI
+code/v5b2_lib.py, prosqa_proto.py, reproduce_n100_gate.py  # full canonical reproduction source
+code/requirements.txt
+data/valid.json                              # HARD_VALID demo split (interactive testing)
+notebooks/quickstart_colab.ipynb             # one-click Colab
+notebooks/quickstart_kaggle.ipynb            # Kaggle T4
+paper/lfm2_looped_latent_hard10_v5b2.pdf|.tex|.html
+paper/figures/*.png                          # canonical figures (incl. fig5_controls_n500_corrected.png)
+LICENSE (Apache-2.0 code), NOTICE (CC BY 4.0 report)
+```
+
+Checkpoint integrity: `seed123_selfix_k10_step0200.pt`, 1,413,623,023 bytes, SHA-256 `09461317c5759836c400d69eb65811dc62ccdc5c56ee700d6f11ab3529ee9404` (LFS frozen; identical to the file used for the canonical results).
+
+## Full reproduction / paper
+
+- **Full report:** [`paper/lfm2_looped_latent_hard10_v5b2.pdf`](paper/lfm2_looped_latent_hard10_v5b2.pdf)
+- **GitHub (scripts, raw frozen JSON results, gate notebooks):** https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2
+- **Kaggle canonical gate notebooks:** `ikramramadhan13/v5b2-latent-lfm2`, `v5b2-latent-lfm2-n500`, `v5b2-latent-lfm2-t2t3`, `v5b2-latent-lfm2-t1-noaux`
+- **Zenodo (canonical results):** https://doi.org/10.5281/zenodo.25822306 (version DOI; concept DOI `10.5281/zenodo.25704641`)
 
 ## Scope and Limitations
 
-- Evidence is narrow: **1 task** (hard 10-hop ProsQA), **1 model** (LFM2-350M), n100 + n500 confirmation.
-- This is **not** a general reasoning claim and **not** a peer-reviewed result.
-- Per-step node readability remains an open question (linear node probe near chance at the measured position).
-- No legacy baseline is used; all comparisons are against `noloop`, `zero`, `mean_ablation`, and clean `direct_finetuned` (corrected; see `v5b2_results/direct_4k_clean/`).
+- **Narrow evidence:** 1 model (LFM2-350M), 1 task family (hard 10-hop ProsQA), 3 seeds. Not a general reasoning claim and not peer-reviewed.
+- The n500 margin is modest and high-variance (across-seed 95% *t*-interval for the mean gap ≈ `[-0.09, +0.31]`); the direction is consistent but magnitude is not statistically decisive.
+- Per-step node readability is unresolved (linear node probe near chance at the measured position).
+- Adaptive halting and gated residual state are **planned follow-up work**, not features of this checkpoint.
 
 ## Citation
-
-- **DOI (Zenodo, latest version):** https://doi.org/10.5281/zenodo.25704641
-- **Code / paper / frozen results:** https://github.com/IkramRamadhan08/-inner-block-latent-recurrence-lfm2
 
 ```bibtex
 @misc{ramadhan2026innerblock,
   author = {Ramadhan, Ikram},
   title  = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year   = {2026},
-  doi    = {10.5281/zenodo.25704641},
-  url    = {https://doi.org/10.5281/zenodo.25704641},
+  doi    = {10.5281/zenodo.25822306},
+  url    = {https://doi.org/10.5281/zenodo.25822306},
   note   = {Technical report / proof-of-concept, not peer-reviewed}
 }
 ```
@@ -105,4 +134,4 @@ This repository includes a canonical trained checkpoint (PyTorch):
 
 - **Code / reproduction kit:** Apache-2.0.
 - **Paper / report text and figures:** CC BY 4.0.
-- **Third-party assets:** no `LiquidAI/LFM2-350M` base weights and no ProsQA dataset files are redistributed here. Base model and dataset remain subject to their upstream licenses.
+- **Third-party assets:** `LiquidAI/LFM2-350M` base weights are not redistributed here and remain subject to the upstream license; bundled `data/valid.json` is a derived ProsQA evaluation split (Coconut / ProsQA upstream license applies).

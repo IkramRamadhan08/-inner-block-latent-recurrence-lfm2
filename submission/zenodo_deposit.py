@@ -77,7 +77,7 @@ def payload_files(rebuild_zip: bool = False) -> list[Path]:
         ROOT / "paper" / "figures" / "fig2_acc_vs_k.png",
         ROOT / "paper" / "figures" / "fig3_multiseed_n500.png",
         ROOT / "paper" / "figures" / "fig4_gap_summary.png",
-        ROOT / "paper" / "figures" / "fig5_controls_latency.png",
+        ROOT / "paper" / "figures" / "fig5_controls_n500_corrected.png",
         ROOT / "paper" / "figures" / "fig6_architecture.png",
         ROOT / "paper" / "figures" / "visual_abstract.png",
     ]

@@ -22,9 +22,9 @@ Hasil di `submission/out/`:
 
 ## 3) Zenodo
 Rilis **v3 sudah terbit**:
-- Version DOI: `10.5281/zenodo.25776110` → https://zenodo.org/records/25776110
+- Version DOI: `10.5281/zenodo.25822306` → https://zenodo.org/records/25822306
 - Concept DOI (sitasi stabil): `10.5281/zenodo.25704641` → https://doi.org/10.5281/zenodo.25704641
-- 10 file final: `fig1_nll_vs_k.png`, `fig2_acc_vs_k.png`, `fig3_multiseed_n500.png`, `fig4_gap_summary.png`, `fig5_controls_latency.png`, `fig6_architecture.png`, `visual_abstract.png`, `lfm2_looped_latent_hard10_v5b2.pdf`, `lfm2_looped_latent_hard10_v5b2.tex`, `v5b2-repo-snapshot.zip`
+- 10 file final: `fig1_nll_vs_k.png`, `fig2_acc_vs_k.png`, `fig3_multiseed_n500.png`, `fig4_gap_summary.png`, `fig5_controls_n500_corrected.png`, `fig6_architecture.png`, `visual_abstract.png`, `lfm2_looped_latent_hard10_v5b2.pdf`, `lfm2_looped_latent_hard10_v5b2.tex`, `v5b2-repo-snapshot.zip`
 - Lisensi: **kode Apache-2.0** (`LICENSE`, termasuk patent grant); **paper & figure CC BY 4.0** (`ZENODO_LICENSE=cc-by-4.0`). Base model `LiquidAI/LFM2-350M` dan ProQA tidak di-bundel; cek lisensi upstream sebelum rilis bobot turunan.
 
 Untuk membuat **draft versi berikutnya** lewat API:

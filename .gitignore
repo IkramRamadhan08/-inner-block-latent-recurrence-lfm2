@@ -14,3 +14,6 @@ v5b2_results/train_4k.json
 v5b2_results/valid.json
 v5b2_results/direct_4k_clean/checkpoints/
 v5b2_results/direct_4k_clean/hard_prosqa_10hop/
+# local HF upload staging (contains hardlinked 1.4GB LFS checkpoint)
+hf_release/
+v6_results/hf_repo/

@@ -218,7 +218,7 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
 
 ## Citation
 
-- **DOI (Zenodo, latest version):** https://doi.org/10.5281/zenodo.25704641
+- **DOI (Zenodo, latest version):** https://doi.org/10.5281/zenodo.25822306
 - **Hugging Face:** https://huggingface.co/eightttttt/inner-block-latent-recurrence-lfm2
 
 ```bibtex
@@ -226,8 +226,8 @@ Rule used: n100 first; n500 only as confirm after n100 behavioral/causal pass. N
   author = {Ikram Ramadhan},
   title = {Causal Behavioral Evidence for Inner-Block Latent Recurrence in LFM2-350M on Hard 10-Hop ProsQA},
   year = {2026},
-  doi = {10.5281/zenodo.25704641},
-  url = {https://doi.org/10.5281/zenodo.25704641},
+  doi = {10.5281/zenodo.25822306},
+  url = {https://doi.org/10.5281/zenodo.25822306},
   note = {Technical report / proof-of-concept, not peer-reviewed. v0.1-poc.}
 }
 ```
